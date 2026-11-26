@@ -7,154 +7,451 @@
 <meta name="description" content="Genii gives real estate businesses an AI-powered operating system and transaction network. You fund the marketing or pay for qualified leads. We turn opportunities into customers and completed transactions, and we earn an agreed share of the revenue we generate for you.">
 <style>
   :root{
-    --ink:#14181d;
-    --ink-soft:#4a545e;
-    --paper:#fbfaf7;
-    --panel:#ffffff;
-    --line:#e4e0d8;
-    --accent:#1f5f4e;
-    --accent-soft:#e8f0ec;
-    --warn:#8a5a12;
-    --warn-soft:#fdf5e6;
-    --radius:14px;
-    --maxw:1080px;
+    --forest:#2F4A3D;
+    --forest-deep:#22382D;
+    --forest-ink:#182720;
+    --ivory:#F4EFE1;
+    --ivory-soft:#FAF6EA;
+    --panel:#FFFDF6;
+    --ink:#1C2921;
+    --muted:#47584D;
+    --line:rgba(47,74,61,.16);
+    --line-strong:rgba(47,74,61,.28);
+    --moss:#35614A;
+    --gold:#B98A44;
+    --gold-soft:#F3E8D2;
+    --radius:16px;
+    --maxw:1140px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   body{
     margin:0;
-    background:var(--paper);
+    background:var(--ivory);
     color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-family:var(--sans);
     font-size:17px;
-    line-height:1.6;
+    line-height:1.62;
   }
+  ::selection{background:var(--forest);color:var(--ivory)}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+  /* ---------------- header ---------------- */
   header.site{
+    position:sticky;top:0;z-index:20;
+    background:rgba(244,239,225,.88);
+    -webkit-backdrop-filter:saturate(1.4) blur(12px);
+    backdrop-filter:saturate(1.4) blur(12px);
     border-bottom:1px solid var(--line);
-    background:var(--panel);
-    position:sticky;top:0;z-index:10;
   }
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;flex-wrap:wrap}
-  .mark{font-weight:700;font-size:20px;letter-spacing:-0.01em;text-decoration:none;color:var(--ink)}
-  nav.site{display:flex;gap:20px;flex-wrap:wrap}
-  nav.site a{color:var(--ink-soft);text-decoration:none;font-size:15px}
-  nav.site a:hover{color:var(--ink)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:12px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--forest)}
+  .brand svg{display:block;width:34px;height:34px}
+  .wordmark{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-0.02em;line-height:1}
+  nav.site{display:flex;gap:26px}
+  nav.site a{
+    color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:550;
+    letter-spacing:.005em;transition:color .15s ease;
+  }
+  nav.site a:hover{color:var(--forest)}
+
+  /* ---------------- buttons ---------------- */
   .btn{
-    display:inline-block;
-    background:var(--accent);
-    color:#fff;
-    text-decoration:none;
-    font-weight:600;
-    font-size:16px;
-    padding:13px 22px;
-    border-radius:10px;
-    border:1px solid var(--accent);
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--forest);color:var(--ivory);
+    text-decoration:none;font-weight:600;font-size:15.5px;
+    padding:12px 22px;border-radius:999px;border:1px solid var(--forest);
+    transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+    box-shadow:0 1px 0 rgba(24,39,32,.25);
+    white-space:nowrap;
   }
-  .btn.ghost{background:transparent;color:var(--accent)}
-  .btn:hover{opacity:.93}
-  .hero{padding:64px 0 52px;border-bottom:1px solid var(--line)}
+  .btn:hover{background:var(--forest-deep);transform:translateY(-1px);box-shadow:0 6px 18px -6px rgba(24,39,32,.45)}
+  .btn:active{transform:translateY(0)}
+  .btn.ghost{background:transparent;color:var(--forest);border-color:rgba(47,74,61,.5);box-shadow:none}
+  .btn.ghost:hover{background:rgba(47,74,61,.07);box-shadow:none}
+  .btn.small{padding:9px 18px;font-size:14.5px}
+  .btn.on-dark{background:var(--ivory);color:var(--forest);border-color:var(--ivory)}
+  .btn.on-dark:hover{background:#fff}
+  .btn.ghost.on-dark{background:transparent;color:var(--ivory);border-color:rgba(244,239,225,.4)}
+  .btn.ghost.on-dark:hover{background:rgba(244,239,225,.1)}
+
+  /* ---------------- hero ---------------- */
+  .hero{
+    position:relative;overflow:hidden;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(1100px 520px at 88% -10%, rgba(62,107,82,.16), transparent 62%),
+      radial-gradient(700px 420px at -8% 8%, rgba(185,138,68,.10), transparent 60%),
+      var(--ivory);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(47,74,61,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(47,74,61,.05) 1px, transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(900px 480px at 70% 0%, #000 0%, transparent 78%);
+    mask-image:radial-gradient(900px 480px at 70% 0%, #000 0%, transparent 78%);
+  }
+  .hero-grid{
+    position:relative;display:grid;gap:44px;align-items:center;
+    padding-top:76px;padding-bottom:72px;
+  }
   .eyebrow{
-    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--ink-soft);font-weight:700;margin:0 0 14px;
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--moss);margin:0 0 18px;
   }
-  h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-0.025em;margin:0 0 18px;max-width:16ch}
-  .lede{font-size:clamp(18px,2.3vw,21px);color:var(--ink-soft);max-width:62ch;margin:0 0 26px}
-  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-  .under{font-size:15px;color:var(--ink-soft);margin:0 0 8px}
-  .trust{font-size:15px;color:var(--ink-soft);border-left:3px solid var(--accent);padding-left:14px;max-width:60ch}
-  section{padding:52px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;letter-spacing:-0.02em;margin:0 0 14px;max-width:24ch}
-  .lead{font-size:18px;color:var(--ink-soft);max-width:66ch;margin:0 0 26px}
-  h3{font-size:19px;margin:0 0 6px;letter-spacing:-0.01em}
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--moss);display:inline-block}
+  h1{
+    font-family:var(--serif);
+    text-wrap:balance;
+    font-size:clamp(40px,7.2vw,66px);
+    line-height:1.04;letter-spacing:-0.028em;font-weight:700;
+    color:var(--forest-ink);
+    margin:0 0 20px;max-width:11ch;
+  }
+  h1 em{font-style:italic;color:var(--moss)}
+  .lede{font-size:clamp(17.5px,2.2vw,20px);color:var(--muted);max-width:56ch;margin:0 0 30px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .under{font-size:14.5px;color:#3D4E43;font-weight:500;margin:0;display:flex;align-items:center;gap:9px}
+  .under svg{flex:0 0 auto}
+
+  /* entrance motion: base state always visible; animation is enhancement only */
+  .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1)}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}}
+  @media (prefers-reduced-motion:reduce){.rise{animation:none}}
+
+  /* ---------------- hero product mock ---------------- */
+  .mock-wrap{position:relative}
+  .mock{
+    position:relative;
+    background:linear-gradient(160deg,#243A2F 0%, var(--forest-ink) 78%);
+    border:1px solid rgba(244,239,225,.14);
+    border-radius:20px;
+    box-shadow:
+      0 32px 64px -36px rgba(24,39,32,.45),
+      0 2px 0 rgba(244,239,225,.06) inset;
+    color:#E9E4D4;
+    padding:0 0 16px;
+    overflow:hidden;
+  }
+  .mock-bar{
+    display:flex;align-items:center;gap:8px;
+    padding:13px 16px;border-bottom:1px solid rgba(244,239,225,.1);
+  }
+  .dot{width:9px;height:9px;border-radius:50%;background:rgba(244,239,225,.22)}
+  .mock-title{
+    margin-left:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
+    color:rgba(233,228,212,.72);
+  }
+  .mock-live{
+    margin-left:auto;display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:#9DC3A8;
+  }
+  .pulse{width:7px;height:7px;border-radius:50%;background:#6FA582;box-shadow:0 0 0 0 rgba(111,165,130,.7);animation:pulse 2.4s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 7px rgba(111,165,130,0)}100%{box-shadow:0 0 0 0 rgba(111,165,130,0)}}
+  .mock-head{padding:20px 18px 6px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .mock-head h3{margin:0;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.01em;color:#F4EFE1}
+  .mock-head .sub{font-size:12.5px;color:rgba(233,228,212,.72);font-family:var(--mono);letter-spacing:.02em}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;
+    border-radius:999px;padding:4px 10px;line-height:1.4;white-space:nowrap;
+  }
+  .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .chip.done{color:#8FC7A0;background:rgba(111,165,130,.14)}
+  .chip.review{color:#E4C07E;background:rgba(185,138,68,.18)}
+  .chip.queue{color:#A9B7AE;background:rgba(233,228,212,.1)}
+  .mock-progress{padding:12px 18px 4px}
+  .track{height:6px;border-radius:999px;background:rgba(244,239,225,.16);overflow:hidden}
+  .fill{height:100%;width:72%;border-radius:999px;background:linear-gradient(90deg,#6FA582,#9DC3A8)}
+  .mock-list{list-style:none;margin:10px 8px 0;padding:0}
+  .mock-list li{
+    display:flex;align-items:center;gap:12px;
+    padding:11px 12px;border-radius:12px;
+  }
+  .mock-list li + li{margin-top:2px}
+  .mock-list li.hot{background:rgba(244,239,225,.06);outline:1px solid rgba(244,239,225,.09)}
+  .tick-ico{
+    flex:0 0 auto;width:22px;height:22px;border-radius:8px;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:rgba(111,165,130,.16);color:#8FC7A0;
+  }
+  .tick-ico.dim{background:rgba(233,228,212,.08);color:rgba(233,228,212,.68)}
+  .mock-task{font-size:14px;font-weight:550;color:#EDE8D8;flex:1 1 auto;min-width:0}
+  .mock-task small{display:block;font-weight:400;font-size:12px;color:rgba(233,228,212,.68)}
+  .mock-note{
+    margin:12px 16px 0;padding:11px 13px;border-radius:12px;
+    background:rgba(111,165,130,.1);border:1px solid rgba(111,165,130,.22);
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .mock-note p{margin:0;font-size:12.5px;line-height:1.5;color:rgba(233,228,212,.78)}
+  .mock-note b{color:#BFE0C9;font-weight:650}
+  .mock-foot{
+    margin-top:14px;padding:10px 18px 0;border-top:1px solid rgba(244,239,225,.09);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(233,228,212,.58);
+  }
+  .mock-shadow{
+    position:absolute;inset:auto 8% -26px 8%;height:44px;z-index:-1;
+    background:radial-gradient(50% 100% at 50% 0%, rgba(24,39,32,.25), transparent 75%);
+  }
+
+  /* ---------------- sections ---------------- */
+  section{padding:76px 0;border-bottom:1px solid var(--line)}
+  .sec-head{max-width:720px;margin-bottom:40px}
+  h2{
+    font-family:var(--serif);
+    text-wrap:balance;
+    font-size:clamp(29px,4.4vw,42px);
+    line-height:1.12;letter-spacing:-0.022em;font-weight:700;
+    color:var(--forest-ink);margin:0 0 14px;
+  }
+  .lead{font-size:18px;color:var(--muted);max-width:64ch;margin:0}
   .grid{display:grid;gap:16px}
   .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
   .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-  .card p{margin:0;color:var(--ink-soft);font-size:16px}
-  .list{margin:0;padding:0;list-style:none}
-  .list li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
-  .list li:last-child{border-bottom:0}
-  .list .tick{color:var(--accent);font-weight:700;flex:0 0 auto}
-  .steps{counter-reset:s;display:grid;gap:14px}
-  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
-  .step h3 span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
-  .step p{margin:0;color:var(--ink-soft)}
-  .note{background:var(--accent-soft);border:1px solid #cfe0d8;border-radius:var(--radius);padding:20px 22px;margin:22px 0}
-  .note p{margin:0 0 8px}
+  .card{
+    background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--radius);
+    padding:24px;box-shadow:0 1px 2px rgba(24,39,32,.06),0 10px 26px -18px rgba(24,39,32,.25);
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(24,39,32,.35);border-color:var(--line-strong)}
+  .card h3{font-family:var(--serif);font-size:19.5px;margin:0 0 7px;letter-spacing:-0.012em;color:var(--forest-ink)}
+  .card p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
+  .card .num{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--moss);
+    display:block;margin-bottom:12px;text-transform:uppercase;
+  }
+
+  /* category cards */
+  .cat{display:flex;gap:14px;align-items:flex-start}
+  .cat svg{flex:0 0 auto;margin-top:2px;color:var(--moss)}
+  .cat h3{margin-bottom:4px}
+
+  /* steps */
+  .steps{display:grid;gap:14px;counter-reset:s}
+  .step{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 26px;display:grid;gap:8px;
+  }
+  .step .kick{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--moss);font-weight:600;
+  }
+  .step h3{font-family:var(--serif);font-size:21px;margin:0;letter-spacing:-.012em;color:var(--forest-ink)}
+  .step p{margin:0;color:var(--muted);font-size:15.5px;max-width:70ch}
+
+  .note{
+    background:#EAE6D2;border:1px solid var(--line-strong);border-radius:var(--radius);
+    padding:22px 24px;margin-top:26px;
+  }
+  .note p{margin:0 0 8px;color:var(--ink);font-size:15.5px}
   .note p:last-child{margin:0}
-  .gate{background:var(--warn-soft);border:2px dashed #d9b26a;border-radius:var(--radius);padding:22px;margin:22px 0}
+
+  .callout{
+    margin-top:34px;border-radius:var(--radius);padding:26px 28px;
+    background:var(--forest);color:var(--ivory);
+    display:grid;gap:8px;position:relative;overflow:hidden;
+  }
+  .callout::after{
+    content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle, rgba(244,239,225,.14), transparent 70%);
+  }
+  .callout h3{font-family:var(--serif);font-size:21px;margin:0;color:var(--ivory);letter-spacing:-.01em}
+  .callout p{margin:0;color:rgba(244,239,225,.85);font-size:15.5px;max-width:70ch}
+
+  .gate{
+    background:var(--gold-soft);border:2px dashed var(--gold);
+    border-radius:var(--radius);padding:24px 26px;margin-top:28px;
+  }
   .gate .tag{
-    display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
-    background:#8a5a12;color:#fff;border-radius:6px;padding:4px 9px;font-weight:700;margin-bottom:12px;
+    display:inline-block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+    background:#7A5410;color:#fff;border-radius:999px;padding:5px 12px;font-weight:700;margin-bottom:14px;
   }
-  .gate p{margin:0 0 10px;color:#5c3d0c}
+  .gate p{margin:0 0 10px;color:#4A3408;font-size:15.5px;max-width:72ch}
   .gate p:last-child{margin:0}
-  .cta-band{background:var(--ink);color:#f3f1ec}
-  .cta-band h2{color:#fff;max-width:20ch}
-  .cta-band .lead{color:#c9d0d6}
-  .form{background:var(--panel);color:var(--ink);border-radius:var(--radius);padding:22px;border:1px solid var(--line)}
-  label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
-  input,select,textarea{
-    width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);
-    border-radius:9px;background:#fff;color:var(--ink);margin:0 0 16px;
-  }
-  textarea{min-height:96px;resize:vertical}
-  .confirmation{display:none;border:1px solid #cfe0d8;background:var(--accent-soft);border-radius:10px;padding:14px;margin:0 0 16px}
-  .confirmation.show{display:block}
-  footer.site{padding:36px 0 52px;background:var(--panel)}
-  footer.site p{color:var(--ink-soft);font-size:15px;max-width:72ch}
-  .fine{font-size:14px;color:var(--ink-soft)}
-  details{border-top:1px solid var(--line);padding:16px 0}
+
+  .list{margin:0;padding:0;list-style:none;max-width:780px}
+  .list li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:16px}
+  .list li:last-child{border-bottom:0}
+  .list .dash{color:var(--moss);font-weight:700;flex:0 0 auto}
+
+  details{border-top:1px solid var(--line);padding:18px 0;max-width:780px}
   details:last-of-type{border-bottom:1px solid var(--line)}
-  summary{cursor:pointer;font-weight:600;font-size:17px}
-  details p{margin:10px 0 0;color:var(--ink-soft);max-width:70ch}
-  @media (max-width:860px){
-    .g3{grid-template-columns:1fr}
-    .g2{grid-template-columns:1fr}
-    .hero{padding:44px 0 38px}
-    section{padding:40px 0}
+  summary{cursor:pointer;font-weight:600;font-size:17.5px;font-family:var(--serif);letter-spacing:-.008em;color:var(--forest-ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:var(--sans);font-weight:400;font-size:22px;color:var(--moss);transition:transform .18s ease}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin:12px 0 0;color:var(--muted);max-width:68ch;font-size:15.5px}
+
+  /* dark band */
+  .cta-band{
+    background:
+      radial-gradient(900px 400px at 85% -20%, rgba(111,165,130,.18), transparent 65%),
+      linear-gradient(170deg, var(--forest) 0%, var(--forest-ink) 90%);
+    color:var(--ivory);border-bottom:0;
+  }
+  .cta-band .eyebrow{color:#9DC3A8}
+  .cta-band .eyebrow::before{background:#9DC3A8}
+  .cta-band h2{color:var(--ivory)}
+  .cta-band .lead{color:rgba(244,239,225,.75)}
+  .cta-band .split{display:grid;gap:36px;margin-top:8px}
+  .form{
+    background:var(--ivory-soft);color:var(--ink);border-radius:20px;padding:26px;
+    border:1px solid rgba(244,239,225,.2);
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.5);
+  }
+  label{display:block;font-size:13.5px;font-weight:650;margin:0 0 6px;color:var(--forest-ink);letter-spacing:.01em}
+  input,select,textarea{
+    width:100%;font:inherit;font-size:15.5px;padding:11px 13px;
+    border:1px solid var(--line-strong);border-radius:10px;
+    background:#fff;color:var(--ink);margin:0 0 15px;
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--moss);outline-offset:1px;border-color:var(--moss)}
+  textarea{min-height:92px;resize:vertical}
+  .confirmation{display:none;border:1px solid #BFD6C5;background:#E4EEE6;border-radius:10px;padding:13px 15px;margin:0 0 15px;font-size:14.5px;color:var(--forest-deep)}
+  .confirmation.show{display:block}
+  .form .btn{width:100%;margin-top:2px}
+  .fine{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+  .after h3{font-family:var(--serif);font-size:23px;margin:0 0 12px;color:var(--ivory);letter-spacing:-.01em}
+  .after p{color:rgba(244,239,225,.78);font-size:16px;margin:0 0 16px;max-width:52ch}
+  .after .seal{
+    display:inline-flex;align-items:center;gap:10px;margin-top:6px;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:#9DC3A8;border:1px solid rgba(157,195,168,.35);border-radius:999px;padding:8px 15px;
+  }
+
+  footer.site{padding:44px 0 56px;background:var(--forest-ink);color:rgba(244,239,225,.72)}
+  footer.site .brand{color:var(--ivory)}
+  footer.site .foot-grid{display:grid;gap:24px}
+  footer.site p{font-size:14px;max-width:76ch;margin:0;color:rgba(244,239,225,.6)}
+  footer.site .tagline{font-size:15px;color:rgba(244,239,225,.85);font-family:var(--serif);font-style:italic}
+
+  /* ---------------- responsive ---------------- */
+  @media (min-width:960px){
+    .hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:56px;padding-top:96px;padding-bottom:92px}
+    .cta-band .split{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+    footer.site .foot-grid{grid-template-columns:auto 1fr;align-items:start;gap:60px}
+  }
+  @media (max-width:959px){
+    .mock{max-width:560px;margin:0 auto}
+  }
+  @media (max-width:760px){
     nav.site{display:none}
+    section{padding:56px 0}
+    .hero-grid{padding-top:56px;padding-bottom:60px;gap:40px}
+    .g2,.g3{grid-template-columns:1fr}
+    .actions .btn{flex:1 1 auto}
+    .card{padding:20px}
+    .step{padding:20px 22px}
   }
 </style>
 </head>
 <body>
 <header class="site">
   <div class="wrap bar">
-    <a class="mark" href="#top">genii<span aria-hidden="true">✳</span></a>
+    <a class="brand" href="#top" aria-label="Genii — back to top">
+      <svg viewBox="0 0 48 48" role="img" aria-label="Genii house mark" focusable="false">
+        <path d="M24 5 45 21v19a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V21Z" fill="#2F4A3D" stroke="#2F4A3D" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M29.9 25A8.2 8.2 0 1 0 29.9 37" fill="none" stroke="#F4EFE1" stroke-width="3.7" stroke-linecap="round"/>
+        <path d="M24 31h7" fill="none" stroke="#F4EFE1" stroke-width="3.7" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">genii</span>
+    </a>
     <nav class="site" aria-label="Page sections">
-      <a href="#what">What Genii is</a>
-      <a href="#who">Who it is for</a>
-      <a href="#work">How we work</a>
-      <a href="#money">Where the money comes from</a>
-      <a href="#compliance">Compliance</a>
+      <a href="#what">What it is</a>
+      <a href="#who">Who it&rsquo;s for</a>
+      <a href="#work">How it works</a>
+      <a href="#money">The money</a>
     </nav>
-    <a class="btn" href="#apply">Apply</a>
+    <a class="btn small" href="#apply">Apply</a>
   </div>
 </header>
 
 <main id="top">
 
   <div class="hero">
-    <div class="wrap">
-      <p class="eyebrow">AI-powered business operating system + transaction network</p>
-      <h1>We get paid when you do.</h1>
-      <p class="lede">You fund the marketing or pay for qualified leads. Genii turns those opportunities into customers and completed transactions, and we earn an agreed share of the revenue we generate for you.</p>
-      <div class="actions">
-        <a class="btn" href="#apply">Apply to have us build your growth engine</a>
-        <a class="btn ghost" href="#work">See how the money works</a>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow rise d1">AI-powered operating system and transaction network</p>
+        <h1 class="rise d2">We get paid <em>when you do.</em></h1>
+        <p class="lede rise d3">You fund the marketing or pay for qualified leads. Genii turns those opportunities into customers and completed transactions, and we earn an agreed share of the revenue we generate for you.</p>
+        <div class="actions rise d4">
+          <a class="btn" href="#apply">Apply</a>
+          <a class="btn ghost" href="#work">See how it works</a>
+        </div>
+        <p class="under rise d5">
+          <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 5v6l-6 3.5L2 11V5Z" fill="none" stroke="#3E6B52" stroke-width="1.4" stroke-linejoin="round"/><path d="m5.4 8 1.8 1.8 3.4-3.6" fill="none" stroke="#3E6B52" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          You fund demand. We work it. Terms are set per partner, in writing.
+        </p>
       </div>
-      <p class="under">There is no mandatory upfront software subscription for the initial partner offering.</p>
-      <p class="trust">The percentage, attribution method, and settlement terms are set by written agreement for each partner. Genii does not publish a universal rate.</p>
+
+      <div class="mock-wrap rise d3" aria-hidden="true">
+        <div class="mock">
+          <div class="mock-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="mock-title">genii / operations</span>
+            <span class="mock-live"><span class="pulse"></span>Live</span>
+          </div>
+          <div class="mock-head">
+            <div>
+              <h3>Mariposa Street duplex</h3>
+              <span class="sub">deal room · purchase</span>
+            </div>
+            <span class="chip done">On track</span>
+          </div>
+          <div class="mock-progress"><div class="track"><div class="fill"></div></div></div>
+          <ul class="mock-list">
+            <li>
+              <span class="tick-ico"><svg width="11" height="11" viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="mock-task">Purchase agreement drafted<small>prepared for your review and signature</small></span>
+              <span class="chip done">Signed</span>
+            </li>
+            <li>
+              <span class="tick-ico"><svg width="11" height="11" viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="mock-task">Inspection booked with licensed inspector<small>matched under written coverage policy</small></span>
+              <span class="chip done">Booked</span>
+            </li>
+            <li class="hot">
+              <span class="tick-ico dim"><svg width="11" height="11" viewBox="0 0 12 12"><circle cx="6" cy="6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              <span class="mock-task">Title review with counsel<small>human gate — attorney approval required</small></span>
+              <span class="chip review">In review</span>
+            </li>
+            <li>
+              <span class="tick-ico dim"><svg width="11" height="11" viewBox="0 0 12 12"><circle cx="6" cy="6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              <span class="mock-task">Closing disclosure prepared<small>queued behind title review</small></span>
+              <span class="chip queue">Queued</span>
+            </li>
+          </ul>
+          <div class="mock-note">
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style="flex:0 0 auto;margin-top:1px"><circle cx="8" cy="8" r="6.4" fill="none" stroke="#8FC7A0" stroke-width="1.5"/><path d="M8 4.8v3.4l2.2 1.6" fill="none" stroke="#8FC7A0" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <p><b>Genii moved this forward.</b> Inspection confirmed, documents routed, and the next step assigned — recorded with provenance, so the result can be shown rather than asserted.</p>
+          </div>
+          <div class="mock-foot">
+            <span>Every step recorded</span>
+            <span>Human gates on</span>
+          </div>
+        </div>
+        <div class="mock-shadow"></div>
+      </div>
     </div>
   </div>
 
   <section id="what">
     <div class="wrap">
-      <p class="eyebrow">What Genii is</p>
-      <h2>The system that runs your business, and the network that completes the work.</h2>
-      <p class="lead">Genii is an AI-native operating layer for the real estate ecosystem. It is not a seat-based tool you log into and leave. It holds the context of your business, decides what happens next, and carries the work through to a finished job or a signed transaction.</p>
-      <div class="grid g2">
+      <div class="sec-head">
+        <p class="eyebrow">What Genii is</p>
+        <h2>The system that runs your business, and the network that completes the work.</h2>
+        <p class="lead">Genii is an AI-native operating layer for the real estate ecosystem. It is not a seat-based tool you log into and leave. It holds the context of your business, decides what happens next, and carries the work through to a finished job or a signed transaction.</p>
+      </div>
+      <div class="grid g3">
         <article class="card">
           <h3>It owns the business context</h3>
           <p>Policy, permissions, orchestration and verification live inside Genii rather than scattered across tools your team has to remember to use.</p>
@@ -185,41 +482,51 @@
 
   <section id="who">
     <div class="wrap">
-      <p class="eyebrow">Who it is for</p>
-      <h2>Eight kinds of business. One way of working together.</h2>
-      <p class="lead">The model is the same for every category below. You fund demand, Genii works the opportunities, and we share in what we produce.</p>
+      <div class="sec-head">
+        <p class="eyebrow">Who it is for</p>
+        <h2>Eight kinds of business. One way of working together.</h2>
+        <p class="lead">The model is the same for every category below. You fund demand, Genii works the opportunities, and we share in what we produce.</p>
+      </div>
       <div class="grid g2">
-        <article class="card">
-          <h3>Real estate agents and brokerages</h3>
-          <p>Keep your pipeline and follow-up in one record, and fund demand instead of buying seats for every person on the team.</p>
+        <article class="card cat">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 17.5 8v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 17V8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <div><h3>Real estate agents and brokerages</h3>
+          <p>Keep your pipeline and follow-up in one record, and fund demand instead of buying seats for every person on the team.</p></div>
         </article>
-        <article class="card">
-          <h3>General contractors</h3>
-          <p>Turn inbound inquiries into scoped work with a real price, without carrying a software bill to get there.</p>
+        <article class="card cat">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h14M5 17V9l5-4 5 4v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 17v-4h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <div><h3>General contractors</h3>
+          <p>Turn inbound inquiries into scoped work with a real price, without carrying a software bill to get there.</p></div>
         </article>
-        <article class="card">
-          <h3>Specialty contractors</h3>
-          <p>Win the jobs that match your trade and coverage, with the qualification happening before anyone calls you.</p>
+        <article class="card cat">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <div><h3>Specialty contractors</h3>
+          <p>Win the jobs that match your trade and coverage, with the qualification happening before anyone calls you.</p></div>
         </article>
-        <article class="card">
-          <h3>Wholesalers and investors</h3>
-          <p>Move a deal from contract to close with the handoffs, documents and deadlines held in one place.</p>
+        <article class="card cat">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h14v9H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 7.5v-2a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <div><h3>Wholesalers and investors</h3>
+          <p>Move a deal from contract to close with the handoffs, documents and deadlines held in one place.</p></div>
         </article>
-        <article class="card">
-          <h3>Mortgage lenders and brokers</h3>
-          <p>Connect borrower demand to the right licensed path, with referral and settlement arrangements structured lawfully.</p>
+        <article class="card cat">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16.5h12M4 13.5h12M5.5 13.5v-6M10 13.5v-6M14.5 13.5v-6M3.5 7.5 10 3l6.5 4.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><h3>Mortgage lenders and brokers</h3>
+          <p>Connect borrower demand to the right licensed path, with referral and settlement arrangements structured lawfully.</p></div>
         </article>
-        <article class="card">
-          <h3>Property managers</h3>
-          <p>Run maintenance, turns and vendor work across a portfolio without the work living in text messages.</p>
+        <article class="card cat">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 8h7M6.5 11h7M6.5 14h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <div><h3>Property managers</h3>
+          <p>Run maintenance, turns and vendor work across a portfolio without the work living in text messages.</p></div>
         </article>
-        <article class="card">
-          <h3>Developers</h3>
-          <p>Coordinate budgets, permits, schedules and trade partners around the project rather than around the spreadsheet.</p>
+        <article class="card cat">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 10 3l7 14M6.4 12h7.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><h3>Developers</h3>
+          <p>Coordinate budgets, permits, schedules and trade partners around the project rather than around the spreadsheet.</p></div>
         </article>
-        <article class="card">
-          <h3>Landscapers, window companies, and home services</h3>
-          <p>Fill the calendar with work that fits your service area and capacity, and pay only for the demand you take on.</p>
+        <article class="card cat">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.5c4-2.5 6.5-5.5 6.5-9a6.5 6.5 0 0 0-13 0c0 3.5 2.5 6.5 6.5 9Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="8.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <div><h3>Landscapers, window companies, and home services</h3>
+          <p>Fill the calendar with work that fits your service area and capacity, and pay only for the demand you take on.</p></div>
         </article>
       </div>
     </div>
@@ -227,23 +534,29 @@
 
   <section id="work">
     <div class="wrap">
-      <p class="eyebrow">How we work together</p>
-      <h2>Four steps, and we get paid at the end of them.</h2>
+      <div class="sec-head">
+        <p class="eyebrow">How we work together</p>
+        <h2>Four steps, and we get paid at the end of them.</h2>
+      </div>
       <div class="steps">
         <article class="step">
-          <h3><span>Step one</span>You fund the demand</h3>
+          <span class="kick">Step one</span>
+          <h3>You fund the demand</h3>
           <p>You put budget behind marketing, or you buy qualified leads from the Genii marketplace. That spend is yours and it buys demand, not a software licence.</p>
         </article>
         <article class="step">
-          <h3><span>Step two</span>We work the opportunity</h3>
+          <span class="kick">Step two</span>
+          <h3>We work the opportunity</h3>
           <p>Genii qualifies each request, matches it to the right provider or partner under written policy, and moves it toward a booked job or a signed transaction.</p>
         </article>
         <article class="step">
-          <h3><span>Step three</span>We record what happened</h3>
+          <span class="kick">Step three</span>
+          <h3>We record what happened</h3>
           <p>Every opportunity is tracked from request to assignment to outcome, so attribution is a fact in the record rather than an argument afterwards.</p>
         </article>
         <article class="step">
-          <h3><span>Step four</span>We take our agreed share</h3>
+          <span class="kick">Step four</span>
+          <h3>We take our agreed share</h3>
           <p>We earn an agreed share of the revenue we generate for you. The percentage, attribution method, and settlement terms are set by written agreement for each partner. Genii does not publish a universal rate.</p>
         </article>
       </div>
@@ -256,18 +569,22 @@
 
   <section id="subscription">
     <div class="wrap">
-      <p class="eyebrow">There is no mandatory subscription</p>
-      <h2>You are not asked to buy software first and prove it later.</h2>
-      <p class="lead">There is no mandatory upfront software subscription for the initial partner offering. The initial arrangement is: you fund demand, we earn our agreed share of what we produce for you.</p>
-      <p>That changes later, and it changes on purpose. As your business comes to depend on Genii day to day, the operating work moves in with you — customer records, communications, project and property management, accounting and finance workflows, scheduling, documents, and eventually autonomous operations. Those capabilities are priced in the same written agreement, as a separate line, and only when they are actually live for you.</p>
+      <div class="sec-head">
+        <p class="eyebrow">There is no mandatory subscription</p>
+        <h2>You are not asked to buy software first and prove it later.</h2>
+        <p class="lead">There is no mandatory upfront software subscription for the initial partner offering. The initial arrangement is: you fund demand, we earn our agreed share of what we produce for you.</p>
+      </div>
+      <p style="max-width:70ch;color:var(--muted);margin:0">That changes later, and it changes on purpose. As your business comes to depend on Genii day to day, the operating work moves in with you — customer records, communications, project and property management, accounting and finance workflows, scheduling, documents, and eventually autonomous operations. Those capabilities are priced in the same written agreement, as a separate line, and only when they are actually live for you.</p>
     </div>
   </section>
 
   <section id="money">
     <div class="wrap">
-      <p class="eyebrow">Where the money comes from</p>
-      <h2>Five streams. Each one is described the way it actually works.</h2>
-      <div class="grid g2">
+      <div class="sec-head">
+        <p class="eyebrow">Where the money comes from</p>
+        <h2>Five streams. Each one is described the way it actually works.</h2>
+      </div>
+      <div class="grid g3">
         <article class="card">
           <h3>Advertising budgets</h3>
           <p>Customer-funded. Your budget buys advertising for your business. Advertising funds are not Genii revenue.</p>
@@ -278,7 +595,7 @@
         </article>
         <article class="card">
           <h3>Revenue share</h3>
-          <p>Where an agreement allows it, we take a share of the revenue we generate for you. The percentage, attribution method, and settlement terms are set by written agreement for each partner. Genii does not publish a universal rate.</p>
+          <p>Where an agreement allows it, we take a share of the revenue we generate for you, on terms defined in writing before the work begins.</p>
         </article>
         <article class="card">
           <h3>Progressive adoption</h3>
@@ -293,18 +610,24 @@
           <p>We do not take a cut of your whole business, and we do not take a percentage of revenue we did not help create. That boundary is written into the agreement.</p>
         </article>
       </div>
+      <div class="callout">
+        <h3>Why there is no published rate card</h3>
+        <p>The percentage, attribution method, and settlement terms are set by written agreement for each partner. Genii does not publish a universal rate. The economics of a brokerage, a roofing company and a lender are different, and the agreement reflects that rather than flattening it.</p>
+      </div>
     </div>
   </section>
 
   <section id="compliance">
     <div class="wrap">
-      <p class="eyebrow">Compliance and legal scope</p>
-      <h2>How we get paid is limited by law, not only by contract.</h2>
+      <div class="sec-head">
+        <p class="eyebrow">Compliance and legal scope</p>
+        <h2>How we get paid is limited by law, not only by contract.</h2>
+      </div>
       <ul class="list">
-        <li><span class="tick" aria-hidden="true">—</span><span>Mortgage, settlement-service, brokerage and referral compensation each carry legal requirements that differ by state and by activity.</span></li>
-        <li><span class="tick" aria-hidden="true">—</span><span>Not every form of referral, brokerage, or mortgage revenue share is legally permitted in every jurisdiction. Those arrangements are reviewed before we use them.</span></li>
-        <li><span class="tick" aria-hidden="true">—</span><span>An LLM never decides who receives a lead, what it is priced at, or which arrangement is legal. Those run on written policy, licensing checks, consent and geography rules.</span></li>
-        <li><span class="tick" aria-hidden="true">—</span><span>Where we receive a client through the Genii network, that relationship is Genii's. We tell you plainly when it is, and we do not spray your information across unrelated providers.</span></li>
+        <li><span class="dash" aria-hidden="true">—</span><span>Mortgage, settlement-service, brokerage and referral compensation each carry legal requirements that differ by state and by activity.</span></li>
+        <li><span class="dash" aria-hidden="true">—</span><span>Not every form of referral, brokerage, or mortgage revenue share is legally permitted in every jurisdiction. Those arrangements are reviewed before we use them.</span></li>
+        <li><span class="dash" aria-hidden="true">—</span><span>An LLM never decides who receives a lead, what it is priced at, or which arrangement is legal. Those run on written policy, licensing checks, consent and geography rules.</span></li>
+        <li><span class="dash" aria-hidden="true">—</span><span>Where we receive a client through the Genii network, that relationship is Genii's. We tell you plainly when it is, and we do not spray your information across unrelated providers.</span></li>
       </ul>
       <div class="gate">
         <span class="tag">Attorney gate — unresolved</span>
@@ -317,31 +640,37 @@
 
   <section id="acquire">
     <div class="wrap">
-      <p class="eyebrow">How we acquire businesses</p>
-      <h2>We acquire businesses by helping them make money.</h2>
-      <p class="lead">That is the whole strategy. Genii grows into a business by making that business worth more, and the arrangement on this page is the same arrangement we would put on the table to buy a business that is doing well and running on people.</p>
-      <p>We are not asking you to buy software. We are asking to be paid on the result, in a way your accountant can read. If that means buying the business later, so be it, as long as the economics work for both sides.</p>
+      <div class="sec-head">
+        <p class="eyebrow">How we acquire businesses</p>
+        <h2>We acquire businesses by helping them make money.</h2>
+        <p class="lead">That is the whole strategy. Genii grows into a business by making that business worth more, and the arrangement on this page is the same arrangement we would put on the table to buy a business that is doing well and running on people.</p>
+      </div>
+      <p style="max-width:70ch;color:var(--muted);margin:0">We are not asking you to buy software. We are asking to be paid on the result, in a way your accountant can read. If that means buying the business later, so be it, as long as the economics work for both sides.</p>
     </div>
   </section>
 
   <section id="honest">
     <div class="wrap">
-      <p class="eyebrow">What we do not claim</p>
-      <h2>The list is short because we mean it.</h2>
+      <div class="sec-head">
+        <p class="eyebrow">What we do not claim</p>
+        <h2>The list is short because we mean it.</h2>
+      </div>
       <ul class="list">
-        <li><span class="tick" aria-hidden="true">—</span><span>We do not publish a universal rate for anything we earn, and we will not quote you one before we understand the business.</span></li>
-        <li><span class="tick" aria-hidden="true">—</span><span>We do not treat your advertising budget as our revenue. It is your marketing money.</span></li>
-        <li><span class="tick" aria-hidden="true">—</span><span>We do not claim that every revenue-share structure is permitted everywhere. Some are not, and we check first.</span></li>
-        <li><span class="tick" aria-hidden="true">—</span><span>We do not control your pricing, your licence, or your closing. We do control our own work.</span></li>
-        <li><span class="tick" aria-hidden="true">—</span><span>Genii is being built and deployed in stages. Some capabilities described here are in development and are not yet available to every partner.</span></li>
+        <li><span class="dash" aria-hidden="true">—</span><span>We do not publish a universal rate for anything we earn, and we will not quote you one before we understand the business.</span></li>
+        <li><span class="dash" aria-hidden="true">—</span><span>We do not treat your advertising budget as our revenue. It is your marketing money.</span></li>
+        <li><span class="dash" aria-hidden="true">—</span><span>We do not claim that every revenue-share structure is permitted everywhere. Some are not, and we check first.</span></li>
+        <li><span class="dash" aria-hidden="true">—</span><span>We do not control your pricing, your licence, or your closing. We do control our own work.</span></li>
+        <li><span class="dash" aria-hidden="true">—</span><span>Genii is being built and deployed in stages. Some capabilities described here are in development and are not yet available to every partner.</span></li>
       </ul>
     </div>
   </section>
 
   <section id="questions">
     <div class="wrap">
-      <p class="eyebrow">Questions worth answering first</p>
-      <h2>Before you apply.</h2>
+      <div class="sec-head">
+        <p class="eyebrow">Questions worth answering first</p>
+        <h2>Before you apply.</h2>
+      </div>
       <details>
         <summary>Do I have to buy software first?</summary>
         <p>No. There is no mandatory upfront software subscription for the initial partner offering. You fund the marketing or pay for qualified leads, and we earn an agreed share of the revenue we generate for you.</p>
@@ -367,10 +696,12 @@
 
   <section id="apply" class="cta-band">
     <div class="wrap">
-      <p class="eyebrow">Next step</p>
-      <h2>Apply to have us build your growth engine.</h2>
-      <p class="lead">Tell us what you run, what you want funded, and what a good month looks like. We will come back with whether this model fits, and what it would take.</p>
-      <div class="grid g2">
+      <div class="sec-head">
+        <p class="eyebrow">Next step</p>
+        <h2>Apply to have us build your growth engine.</h2>
+        <p class="lead">Tell us what you run, what you want funded, and what a good month looks like. We will come back with whether this model fits, and what it would take.</p>
+      </div>
+      <div class="split">
         <form class="form" id="apply-form">
           <p id="apply-confirm" class="confirmation" role="status">Your application summary is on your clipboard. Send it to your Genii contact and we will take it from there.</p>
           <label for="apply-name">Name</label>
@@ -401,10 +732,14 @@
           <button class="btn" type="submit">Send my application</button>
           <p class="fine">This form prepares your application and copies it to your clipboard so you can send it to your Genii contact. Nothing is submitted anywhere else.</p>
         </form>
-        <div>
+        <div class="after">
           <h3>What happens after you apply</h3>
           <p>We read it. We look at your market, your capacity and the demand that can realistically be funded. Then we tell you plainly whether the model fits, what the arrangement would look like on paper, and what we would need to prove before we take a share.</p>
           <p>Nothing on this page is a guarantee of results, a commitment of funding, or an offer of a specific percentage.</p>
+          <span class="seal">
+            <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 5v6l-6 3.5L2 11V5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m5.4 8 1.8 1.8 3.4-3.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Read by a person · answered in writing
+          </span>
         </div>
       </div>
     </div>
@@ -413,11 +748,22 @@
 </main>
 
 <footer class="site">
-  <div class="wrap">
-    <p class="mark">genii<span aria-hidden="true">✳</span></p>
-    <p>The operating system and network for the real estate ecosystem.</p>
-    <p class="fine">Genii is being built and deployed in stages. Some capabilities described here are in development and are not yet available to every partner. Nothing on this page is a guarantee of results, a commitment of funding, or an offer of a specific percentage.</p>
-    <p class="fine">The compliance section on this page is marked as pending legal review and must be resolved before publication.</p>
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="#top" aria-label="Genii — back to top" style="margin-bottom:14px">
+        <svg viewBox="0 0 48 48" role="img" aria-label="Genii house mark" focusable="false" width="30" height="30">
+          <path d="M24 5 45 21v19a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V21Z" fill="#F4EFE1" stroke="#F4EFE1" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M29.9 25A8.2 8.2 0 1 0 29.9 37" fill="none" stroke="#182720" stroke-width="3.7" stroke-linecap="round"/>
+          <path d="M24 31h7" fill="none" stroke="#182720" stroke-width="3.7" stroke-linecap="round"/>
+        </svg>
+        <span class="wordmark">genii</span>
+      </a>
+      <p class="tagline">The operating system and network for the real estate ecosystem.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+      <p>Genii is being built and deployed in stages. Some capabilities described here are in development and are not yet available to every partner. Nothing on this page is a guarantee of results, a commitment of funding, or an offer of a specific percentage.</p>
+      <p>The compliance section on this page is marked as pending legal review and must be resolved before publication.</p>
+    </div>
   </div>
 </footer>
 
