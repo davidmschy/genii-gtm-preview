@@ -325,7 +325,15 @@
   textarea{min-height:92px;resize:vertical}
   .confirmation{display:none;border:1px solid #BFD6C5;background:#E4EEE6;border-radius:10px;padding:13px 15px;margin:0 0 15px;font-size:14.5px;color:var(--forest-deep)}
   .confirmation.show{display:block}
+  .form-error{display:none;border:1px solid #D9BFA8;background:#F6ECE1;border-radius:10px;padding:13px 15px;margin:0 0 15px;font-size:14.5px;color:#5A3A1E;white-space:pre-wrap;word-break:break-word}
+  .form-error.show{display:block}
+  .consent{margin:2px 0 16px}
+  .consent .check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:500;color:var(--muted);margin:0;line-height:1.5}
+  .consent .check input{width:auto;flex:none;margin:2px 0 0;accent-color:var(--moss)}
+  .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#A8643A;box-shadow:0 0 0 1px #A8643A inset}
   .form .btn{width:100%;margin-top:2px}
+  .form .btn[disabled]{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
   .fine{font-size:13.5px;color:var(--muted);margin:12px 0 0}
   .after h3{font-family:var(--serif);font-size:23px;margin:0 0 12px;color:var(--ivory);letter-spacing:-.01em}
   .after p{color:rgba(244,239,225,.78);font-size:16px;margin:0 0 16px;max-width:52ch}
@@ -737,8 +745,9 @@
         <p class="lead">Tell us about the file or the business you want covered. We will come back with whether the coordinator fits, and what hiring it looks like on paper.</p>
       </div>
       <div class="split">
-        <form class="form" id="apply-form">
-          <p id="apply-confirm" class="confirmation" role="status">Your application summary is on your clipboard. Send it to your Genii contact and we will take it from there.</p>
+        <form class="form" id="apply-form" novalidate>
+          <p id="apply-confirm" class="confirmation" role="status" aria-live="polite"></p>
+          <p id="apply-error" class="form-error" role="alert" aria-live="assertive"></p>
           <label for="apply-name">Name</label>
           <input id="apply-name" name="name" type="text" autocomplete="name" required>
           <label for="apply-business">Business</label>
@@ -765,8 +774,21 @@
           </select>
           <label for="apply-note">Anything else</label>
           <textarea id="apply-note" name="note" placeholder="The file you want covered, your timeline, and what a clean close looks like."></textarea>
+
+          <div class="consent">
+            <label class="check" for="apply-consent">
+              <input id="apply-consent" name="consent" type="checkbox" required>
+              <span>I agree Genii may contact me about this request.</span>
+            </label>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="apply-website">Website</label>
+            <input id="apply-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
           <button class="btn" type="submit">Send my application</button>
-          <p class="fine">This form prepares your application and copies it to your clipboard so you can send it to your Genii contact. Nothing is submitted anywhere else.</p>
+          <p class="fine">This form submits your application to Genii so we can reply in writing. If submission fails, we copy a summary to your clipboard as a backup.</p>
         </form>
         <div class="after">
           <h3>What happens after you apply</h3>
@@ -807,33 +829,229 @@
   (function () {
     var form = document.getElementById("apply-form");
     var box = document.getElementById("apply-confirm");
+    var errorBox = document.getElementById("apply-error");
     if (!form || !box) { return; }
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      var data = new FormData(form);
+
+    var ENDPOINT_URL = "https://api.agnt.gg/webhook/tc-apply-lead-intake";
+    var REQUEST_TIMEOUT_MS = 12000;
+
+    var SUCCESS_MESSAGE = "Your application was received. We will reply in writing.";
+    var SUBMIT_LABEL = "Send my application";
+    var BUSY_LABEL = "Sending\u2026";
+
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var inFlight = false;
+    var submitted = false;
+
+    var FIELDS = [
+      { id: "apply-name", label: "name", kind: "text" },
+      { id: "apply-business", label: "business", kind: "text" },
+      { id: "apply-email", label: "email address", kind: "email" },
+      { id: "apply-consent", label: "permission to contact you", kind: "checkbox" }
+    ];
+
+    function setBusy(busy) {
+      if (!submitBtn) { return; }
+      submitBtn.disabled = !!busy;
+      submitBtn.textContent = busy ? BUSY_LABEL : SUBMIT_LABEL;
+      submitBtn.setAttribute("aria-busy", busy ? "true" : "false");
+    }
+
+    function clearSuccess() {
+      box.textContent = "";
+      box.classList.remove("show");
+    }
+
+    function clearError() {
+      if (!errorBox) { return; }
+      errorBox.textContent = "";
+      errorBox.classList.remove("show");
+    }
+
+    function clearMessages() {
+      clearSuccess();
+      clearError();
+      FIELDS.forEach(function (field) {
+        var el = document.getElementById(field.id);
+        if (el) { el.removeAttribute("aria-invalid"); }
+      });
+    }
+
+    function showSuccess(message) {
+      clearError();
+      box.classList.add("show");
+      box.textContent = message;
+    }
+
+    function showError(message, detail) {
+      clearSuccess();
+      if (!errorBox) { return; }
+      errorBox.classList.add("show");
+      errorBox.textContent = detail ? message + " " + detail : message;
+    }
+
+    function buildSummary(data) {
       var lines = [
         "Genii coordinator application",
-        "Name: " + data.get("name"),
-        "Business: " + data.get("business"),
-        "Email: " + data.get("email"),
-        "Category: " + data.get("category"),
-        "Hiring: " + data.get("hire"),
+        "Name: " + (data.get("name") || ""),
+        "Business: " + (data.get("business") || ""),
+        "Email: " + (data.get("email") || ""),
+        "Category: " + (data.get("category") || ""),
+        "Hiring: " + (data.get("hire") || ""),
         "Notes: " + (data.get("note") || "none")
       ];
-      var summary = lines.join("\n");
-      var done = function () {
-        box.classList.add("show");
-        box.textContent = "Your application summary is on your clipboard. Send it to your Genii contact and we will take it from there.";
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(summary).then(done, function () {
-          box.classList.add("show");
-          box.textContent = summary;
-        });
-      } else {
-        box.classList.add("show");
-        box.textContent = summary;
+      return lines.join("\n");
+    }
+
+    function copyToClipboard(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return Promise.resolve(navigator.clipboard.writeText(text));
+        }
+      } catch (e) {
+        return Promise.reject(e);
       }
+      return Promise.reject(new Error("Clipboard unavailable"));
+    }
+
+    function getUtmParams() {
+      var out = {};
+      try {
+        var search = new URLSearchParams(window.location.search || "");
+        ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (k) {
+          var v = search.get(k);
+          if (v) { out[k] = v; }
+        });
+      } catch (e) { /* location may be unavailable */ }
+      return out;
+    }
+
+    function validate() {
+      var labels = [];
+      var firstBad = null;
+      FIELDS.forEach(function (field) {
+        var el = document.getElementById(field.id);
+        if (!el) { return; }
+        var ok;
+        if (field.kind === "checkbox") {
+          ok = !!el.checked;
+        } else {
+          var value = (el.value || "").trim();
+          ok = value !== "";
+          if (ok && field.kind === "email") {
+            ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+          }
+        }
+        if (!ok) {
+          el.setAttribute("aria-invalid", "true");
+          labels.push(field.label);
+          if (!firstBad) { firstBad = el; }
+        }
+      });
+      if (!labels.length) { return null; }
+      return { labels: labels, first: firstBad };
+    }
+
+    // Once an application has been accepted, editing the form retires the old
+    // success message so the page never claims a receipt that is not current.
+    form.addEventListener("input", function () {
+      if (submitted) {
+        submitted = false;
+        clearSuccess();
+      }
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      // One in-flight request at a time: a second submit (Enter key, double
+      // click, scripted dispatch) must not send a second application.
+      if (inFlight) { return; }
+
+      // Always start from a clean slate so no stale success text survives.
+      clearMessages();
+
+      var invalid = validate();
+      if (invalid) {
+        showError("Please check these fields before sending: " + invalid.labels.join(", ") + ".");
+        if (invalid.first && typeof invalid.first.focus === "function") { invalid.first.focus(); }
+        return;
+      }
+
+      var data = new FormData(form);
+
+      // Honeypot: if a bot fills this, silently accept without sending.
+      if ((data.get("website") || "").toString().trim() !== "") {
+        showSuccess(SUCCESS_MESSAGE);
+        submitted = true;
+        form.reset();
+        return;
+      }
+
+      var summary = buildSummary(data);
+      var payload = {
+        name: (data.get("name") || "").toString().trim(),
+        business: (data.get("business") || "").toString().trim(),
+        email: (data.get("email") || "").toString().trim(),
+        category: (data.get("category") || "").toString().trim(),
+        hire: (data.get("hire") || "").toString().trim(),
+        note: (data.get("note") || "").toString().trim(),
+        consent: data.get("consent") === "on",
+        source: "gtm-preview",
+        page: window.location && window.location.href ? window.location.href : "",
+        utm: getUtmParams()
+      };
+
+      inFlight = true;
+      setBusy(true);
+
+      var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var timeoutId = controller
+        ? setTimeout(function () { controller.abort(); }, REQUEST_TIMEOUT_MS)
+        : null;
+
+      var options = {
+        method: "POST",
+        mode: "cors",
+        credentials: "omit",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      };
+      if (controller) { options.signal = controller.signal; }
+
+      fetch(ENDPOINT_URL, options)
+        .then(function (res) {
+          if (timeoutId) { clearTimeout(timeoutId); }
+          if (!res || !res.ok) {
+            var err = new Error("Request failed with status " + (res ? res.status : 0));
+            err.status = res ? res.status : 0;
+            throw err;
+          }
+          return true;
+        })
+        .then(function () {
+          inFlight = false;
+          setBusy(false);
+          showSuccess(SUCCESS_MESSAGE);
+          submitted = true;
+          form.reset();
+        })
+        .catch(function (err) {
+          inFlight = false;
+          setBusy(false);
+          var timedOut = !!(err && err.name === "AbortError");
+          var lead = timedOut
+            ? "We could not reach Genii in time."
+            : "We could not submit right now.";
+          // The clipboard is a fallback only, and it runs exactly once.
+          copyToClipboard(summary).then(function () {
+            showError(lead, "We copied a summary to your clipboard as a backup.");
+          }, function () {
+            showError(lead, "The clipboard was not available, so your details are below. Please send them to your Genii contact. " + summary);
+          });
+        });
     });
   })();
 </script>
