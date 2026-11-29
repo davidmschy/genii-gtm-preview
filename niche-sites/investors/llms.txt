@@ -1,0 +1,41 @@
+# Genii Investor Deal Workflows
+
+> An investor deal runs on three things at once: finding the property, proving the numbers, and keeping the assignment chain clean. Genii carries all three — sourcing records against your criteria, underwriting with the assumptions written down, and an assignment workflow where every representation, disclosure and closing date has an owner. You pay per sourced property package, and the judgement stays yours.
+
+Investor Deal Workflows is served at https://davidmschy.github.io/genii-gtm-preview/niche-sites/investors. Audience: Real estate investors, wholesalers and acquisition teams in California who source property, underwrite the numbers, and push a deal through assignment without losing the thread of what was promised to whom.
+
+## Pricing
+$500 per sourced property package. Invoiced when the sourced package is delivered with the underwriting and the assignment tracker, and accepted. No subscription. No onboarding fee. No per-attempt or per-seat pricing. If a package is rejected at intake because it does not meet your criteria, there is no fee. Due within 15 days of delivery; you may withhold and dispute within 30 days of delivery on the evidence.
+
+## What it includes
+- Sourcing records captured against your written criteria, with each source and date recorded.
+- An underwriting built from stated assumptions, with every input traceable to a source or a stated estimate.
+- Deal document and assignment tracking: representations, disclosures and closing dates with owners.
+- A status summary and handoff packet with the audit trail behind every step.
+
+## What it does not include
+- Legal, tax, lending or brokerage advice, and any opinion on the merits of a deal.
+- Making an offer, negotiating price, or communicating with a seller or a listing agent.
+- Signing any assignment, disclosure or contract, or making any representation to a party.
+- Marketing the property, holding earnest money, or handling funds of any kind.
+
+## Status
+- This has not yet run on a live client deal. The sourcing records, the underwriting arithmetic and the assignment tracker are verified on synthetic deal files; the first real deal is the pilot.
+- The sourcing criteria and the underwriting templates have not yet been reviewed by a California real estate attorney. The human approval gates are built to hold until that review lands.
+- Today Genii staff carry out the desk work; the system records it, checks it and proves it, and the licensed acts and approvals stay with a human at your brokerage and your attorney.
+- Terms still being written before the first paid package: the engagement agreement will state how many packages an engagement includes and how a passed package is handled.
+
+## Coverage
+- California (State): California residential acquisition packages are the in-scope deal type.
+- Fresno (City): Central Valley rental and acquisition packages with the same criteria rules.
+- Bakersfield (City): Kern County packages with the same underwriting and assignment tracker.
+- Sacramento (City): Sacramento-area packages with comparables attached to every input.
+- Modesto (City): Stanislaus County packages under the same sourcing criteria.
+- San Jose (City): Bay Area packages with the same human gates on counterparty contact.
+- Los Angeles (City): LA County packages with a handoff packet built for the next person.
+- San Diego (City): San Diego County packages with the same assumption discipline.
+
+## Blog
+- [How to make an underwriting defensible](https://davidmschy.github.io/genii-gtm-preview/niche-sites/investors/blog/how-to-make-an-underwriting-defensible/): A return figure is only as good as its visible inputs. How to build an underwriting you can defend to a partner, a lender or yourself.
+- [What an assignment chain actually needs](https://davidmschy.github.io/genii-gtm-preview/niche-sites/investors/blog/what-an-assignment-chain-needs/): Every representation, disclosure and date in an assignment should have an owner and a date. What that looks like in practice.
+- [Why sourcing criteria written in advance save money](https://davidmschy.github.io/genii-gtm-preview/niche-sites/investors/blog/sourcing-criteria-written-in-advance/): A criteria sheet written before the search is the cheapest filter in the whole deal. What happens when it is written afterwards.
