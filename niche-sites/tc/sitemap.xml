@@ -28,22 +28,4 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url>
-    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/tc/blog/california-transaction-coordinator-requirements/</loc>
-    <lastmod>2026-11-29T12:00:00.000Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/tc/blog/hire-transaction-coordinator/</loc>
-    <lastmod>2026-11-29T12:00:00.000Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/tc/blog/tc-vs-virtual-assistant/</loc>
-    <lastmod>2026-11-29T12:00:00.000Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
 </urlset>
