@@ -1,0 +1,41 @@
+# Genii Client Communication Management
+
+> Most transactions do not fail on the deal. They fail on the silence. Genii runs the client communication for a file: every expected update is tracked, every gap is detected, every message goes out on your voice with the facts that are actually recorded, and every reply is logged against the file. You pay per coordinated file, and you keep the relationship with the client.
+
+Client Communication Management is served at https://davidmschy.github.io/genii-gtm-preview/niche-sites/communications. Audience: California real estate agents and brokerages whose clients are waiting for an update they should have received, and whose communication is spread across inboxes, texts and portals nobody reconciles.
+
+## Pricing
+$400 per coordinated file. Invoiced when the communication file reaches closed status with the log delivered. No subscription. No onboarding fee. No per-message pricing. If the file is withdrawn before the communication plan starts, there is no fee. Due within 15 days of close; you may withhold and dispute within 30 days of delivery on the evidence.
+
+## What it includes
+- One file's client communication coordinated from intake to close.
+- A communication plan and cadence generated from the transaction type.
+- Message drafting against recorded facts, with approval routing where required.
+- Sending, logging and reply handling, plus an escalation path for a client who does not reply.
+
+## What it does not include
+- Legal, tax or brokerage advice to the client.
+- Negotiation, price concession, or any commitment on your behalf.
+- Marketing, advertising or lead generation outreach.
+- Any communication that is not supported by a recorded fact in the file.
+
+## Status
+- This has not yet run on a live client file. The cadence engine, the fact-check and the log are verified on a synthetic California residential file; the first real file is the pilot.
+- The communication content rules have not yet been reviewed by a California real estate attorney. The human approval gates are built to hold until that review lands.
+- Today Genii staff carry out the communication work; the system records it, checks it and proves it, and the licensed acts and approvals stay with a human at your brokerage.
+- Terms still being written before the first paid file: the engagement agreement will state how a partial communication cycle is treated and what falls outside the standard scope.
+
+## Coverage
+- California (State): California residential files are the coordinated transaction type.
+- Fresno (City): Central Valley files with the same communication cadence.
+- Bakersfield (City): Kern County files with the same gap detection.
+- Sacramento (City): Sacramento-area files with a full message and reply log.
+- Modesto (City): Stanislaus County files under the same communication plan.
+- San Jose (City): Bay Area files with the same approval routing.
+- Los Angeles (City): LA County files with escalation for a client who stops replying.
+- San Diego (City): San Diego County files with the same log format.
+
+## Blog
+- [What a client message has to prove before it goes out](https://davidmschy.github.io/genii-gtm-preview/niche-sites/communications/blog/what-a-client-message-has-to-prove/): Every client update states only what the file already establishes. Here is why that rule matters more than it sounds.
+- [Catching a communication gap before the client does](https://davidmschy.github.io/genii-gtm-preview/niche-sites/communications/blog/catching-a-communication-gap-before-the-client-does/): Gap detection is the difference between a service and a mailing list. How a cadence catches what a reminder never would.
+- [The log is the real deliverable](https://davidmschy.github.io/genii-gtm-preview/niche-sites/communications/blog/the-log-is-the-deliverable/): A communication service is judged on what it can prove afterwards. Why the message and reply log is the part worth paying for.
