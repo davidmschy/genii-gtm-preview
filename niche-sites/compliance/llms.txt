@@ -1,0 +1,41 @@
+# Genii File Compliance Review
+
+> A file reaches the brokerage's file room having been assembled by several people under time pressure. Genii reviews the whole file against a fixed, jurisdiction-specific checklist — required documents present, signatures where they belong, dates consistent with the contract — and returns a findings list with the gap, the document and the severity attached. You pay per reviewed file, and every finding is traceable to the document it came from.
+
+File Compliance Review is served at https://davidmschy.github.io/genii-gtm-preview/niche-sites/compliance. Audience: California real estate brokerages, transaction coordinators and compliance administrators who need a transaction file reviewed against a fixed checklist before it reaches the brokerage's file room.
+
+## Pricing
+$250 per reviewed file. Invoiced when the review is completed and the findings list is delivered. No subscription. No onboarding fee. No per-document or per-hour pricing. If the file is withdrawn before the review starts, there is no fee. Due within 15 days of delivery; you may withhold and dispute within 30 days of delivery on the evidence.
+
+## What it includes
+- One transaction file reviewed against the jurisdiction-specific checklist for its transaction type.
+- A document inventory with presence, signature and date checks on each required item.
+- Cross-document consistency checks on dates, party names and amounts.
+- A findings list with severity, the document each finding came from, and an audit trail.
+
+## What it does not include
+- Legal advice, legal opinion, or any conclusion about the law.
+- Fixing the file, chasing the parties, or completing missing documents on your behalf.
+- Reviewing a file that is outside the supported transaction types.
+- Brokerage record retention, archiving or file-room administration.
+
+## Status
+- This has not yet run on a live client file. The checklist engine and the deterministic checks are verified on synthetic transaction files; the first real review is the pilot.
+- The compliance checklist has not yet been reviewed by a California real estate attorney. The approval gates are built to hold until that review lands.
+- Today Genii staff perform the review; the system applies the checklist, records the checks and proves them, and every closure stays with a person at your brokerage.
+- Terms still being written before the first paid review: the engagement agreement will state how many rounds of re-review are included and how a mid-engagement checklist change is handled.
+
+## Coverage
+- California (State): California residential transaction files are the supported file type.
+- Fresno (City): Central Valley files reviewed against the California residential checklist.
+- Bakersfield (City): Kern County files with the same required-document list.
+- Sacramento (City): Sacramento-area files with cross-document consistency checks enabled.
+- Modesto (City): Stanislaus County files under the same checklist version.
+- San Jose (City): Bay Area files reviewed on the same fixed list, applied consistently.
+- Los Angeles (City): LA County files with the same severity grading on every finding.
+- San Diego (City): San Diego County files with the same findings format.
+
+## Blog
+- [What a file review should actually check](https://davidmschy.github.io/genii-gtm-preview/niche-sites/compliance/blog/what-a-file-review-should-actually-check/): Presence, signature, date and cross-document consistency — the four checks that separate a real review from a folder listing.
+- [Why presence is not completeness](https://davidmschy.github.io/genii-gtm-preview/niche-sites/compliance/blog/why-presence-is-not-completeness/): A file can contain every document and still be incomplete. What separates a folder from a file.
+- [Grading findings so a team can act on them](https://davidmschy.github.io/genii-gtm-preview/niche-sites/compliance/blog/grading-findings-so-a-team-can-act/): Severity grading is what makes a findings list usable — and why the grader, not the grader's tool, has to be right.

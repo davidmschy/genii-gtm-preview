@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/compliance/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/compliance/blog/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/compliance/blog/what-a-file-review-should-actually-check/</loc>
+    <lastmod>2026-12-06T12:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/compliance/blog/why-presence-is-not-completeness/</loc>
+    <lastmod>2026-12-08T12:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/compliance/blog/grading-findings-so-a-team-can-act/</loc>
+    <lastmod>2026-12-10T12:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>
