@@ -1,0 +1,41 @@
+# Genii Listing Coordination
+
+> The seller-side work is what makes a listing a listing: preparation, launch, vendor scheduling, disclosure collection, inspection and appraisal chasing, and the file that reaches closing. Genii carries all of it against a checklist and a deadline register, with every step recorded and every approval held by a human at your brokerage. You pay per listing, and you keep the client relationship.
+
+Listing Coordination is served at https://davidmschy.github.io/genii-gtm-preview/niche-sites/listings. Audience: California real estate agents and teams that take on seller-side work — listing preparation, launch, disclosure collection, vendor coordination and the file through to close — and want that work carried without adding payroll.
+
+## Pricing
+$600 per listing. Invoiced when the listing file reaches delivered status and the brokerage's acceptance is recorded. No subscription. No onboarding fee. No per-seat or per-email pricing. If the listing is withdrawn before launch, there is no fee. Due within 15 days of delivery; you may withhold and dispute within 30 days of delivery on the evidence.
+
+## What it includes
+- One listing file coordinated from the accepted listing agreement through delivery.
+- Checklist generation, deadline computation, vendor and vendor-appointment coordination, document chasing and status summaries.
+- Human-gated approvals at disclosure handling, out-of-scope exceptions and final file acceptance.
+- The sealed, immutable audit trail for the engagement.
+
+## What it does not include
+- Legal, tax or brokerage advice to the client.
+- Pricing strategy, valuation opinions or negotiation with any party.
+- Marketing spend, photography, staging or print production costs.
+- Signing, representing the seller, or anything that requires a real estate license.
+
+## Status
+- This has not yet run on a live client listing. The engine is verified on a synthetic California residential listing; the first real listing is the pilot.
+- The deadline bases have not yet been reviewed by a California real estate attorney. The human approval gates are built to hold until that review lands.
+- Today Genii staff carry out the coordination; the system records it, checks it and proves it, and the licensed acts and approvals stay with a human at your brokerage.
+- Terms still being written before the first paid listing: the engagement agreement will state how cancellations are treated, what unusual complexity means, and how out-of-scope work is handled.
+
+## Coverage
+- California (State): California residential listings are the in-scope listing type.
+- Fresno (City): Central Valley listings, coordinated against the California deadline policy pack.
+- Bakersfield (City): Kern County listings with the same preparation checklist.
+- Sacramento (City): Sacramento-area listings with vendor scheduling on the register.
+- Modesto (City): Stanislaus County listings under the same coordinator workflow.
+- San Jose (City): Bay Area listings with disclosure collection on a fixed document list.
+- Los Angeles (City): LA County listings with human gates at file acceptance.
+- San Diego (City): San Diego County listings with the same delivery process.
+
+## Blog
+- [What a listing coordinator is actually accountable for](https://davidmschy.github.io/genii-gtm-preview/niche-sites/listings/blog/what-a-listing-coordinator-is-accountable-for/): The seller-side work behind a coordinated California listing — preparation, vendors, disclosures and delivery — and which parts stay with a licensed human.
+- [How listing deadlines are computed](https://davidmschy.github.io/genii-gtm-preview/niche-sites/listings/blog/how-listing-deadlines-are-computed/): 9 base deadlines, each carrying the clause or rule that produced it — and why a date nobody can explain is a date nobody trusts.
+- [What listing coordination costs, and what the price includes](https://davidmschy.github.io/genii-gtm-preview/niche-sites/listings/blog/what-listing-coordination-costs/): $600 per listing, no subscription and no onboarding fee — plus the licensing constraint that decides who can be sold to.

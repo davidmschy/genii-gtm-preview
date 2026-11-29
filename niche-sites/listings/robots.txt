@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://davidmschy.github.io/genii-gtm-preview/niche-sites/listings/sitemap.xml
