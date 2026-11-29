@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/property-managers/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/property-managers/blog/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/property-managers/blog/why-a-work-order-should-not-close-on-a-text-message/</loc>
+    <lastmod>2026-12-21T12:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/property-managers/blog/a-rent-report-built-from-records/</loc>
+    <lastmod>2026-12-23T12:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/property-managers/blog/what-an-empty-unit-costs-you-to-notice/</loc>
+    <lastmod>2026-12-25T12:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>

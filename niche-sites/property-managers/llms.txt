@@ -1,0 +1,41 @@
+# Genii Property Management Operations
+
+> A portfolio leaks work in three places: listings that take too long to lease, maintenance requests that sit unanswered, and rent reporting that gets built by hand every month. Genii runs all three — listing preparation and showing coordination, maintenance intake through to completion, and the monthly rent and occupancy report — with a record behind every step. You pay per unit per month, and the landlord relationship stays yours.
+
+Property Management Operations is served at https://davidmschy.github.io/genii-gtm-preview/niche-sites/property-managers. Audience: California property managers and small residential portfolios that need leasing, maintenance and rent reporting carried out consistently, without adding a coordinator to every property.
+
+## Pricing
+$12 per unit per month. Charged monthly for each unit under management for that month. No setup fee and no separate per-work-order or per-tenant charge. A unit removed from the portfolio is not charged from the month it is removed. Due within 15 days of the monthly invoice; you may withhold and dispute within 30 days of delivery on the evidence.
+
+## What it includes
+- Leasing coordination: listing preparation, showing scheduling and application status tracking.
+- Maintenance intake, triage, vendor scheduling and completion tracking against a repair record.
+- Rent and occupancy reporting built from recorded transactions, delivered monthly.
+- A status record for every request and every unit, readable at any moment.
+
+## What it does not include
+- Legal advice, eviction proceedings, notices to vacate or any landlord-tenant dispute.
+- Rent collection, rent increases, deposits, leases and the signing of any tenancy document.
+- Repairs performed, licensed trades dispatched on your behalf, or any entry onto a property.
+- Accounting, tax preparation and the financial statements of your company.
+
+## Status
+- This has not yet run on a live client portfolio. The leasing tracker, the maintenance record and the reporting logic are verified on synthetic portfolios; the first real portfolio is the pilot.
+- The maintenance triage rules and the reporting definitions have not yet been reviewed by a California property management attorney. The human approval gates are built to hold until that review lands.
+- Today Genii staff carry out the operations work; the system records it, checks it and proves it, and the landlord-tenant decisions stay with a person at your company.
+- Terms still being written before the first managed month: the engagement agreement will state how a unit added mid-month is charged and how a portfolio sale is handled.
+
+## Coverage
+- California (State): California residential portfolios are the in-scope portfolio type.
+- Fresno (City): Central Valley portfolios with the same maintenance triage rules.
+- Bakersfield (City): Kern County portfolios with the same leasing tracker.
+- Sacramento (City): Sacramento-area portfolios with the monthly rent and occupancy report.
+- Modesto (City): Stanislaus County portfolios under the same unit status record.
+- San Jose (City): Bay Area portfolios with applications in progress tracked per unit.
+- Los Angeles (City): LA County portfolios with exceptions surfaced rather than aggregated.
+- San Diego (City): San Diego County portfolios with the same recorded completion rule.
+
+## Blog
+- [Why a work order should not close on a text message](https://davidmschy.github.io/genii-gtm-preview/niche-sites/property-managers/blog/why-a-work-order-should-not-close-on-a-text-message/): A request marked done by a contractor message with no confirmation is how the complaints get made. What completion has to mean.
+- [What changes when the rent report is built from records](https://davidmschy.github.io/genii-gtm-preview/niche-sites/property-managers/blog/a-rent-report-built-from-records/): A report assembled from recorded transactions shows the exceptions per unit. A spreadsheet shows a total.
+- [What an empty unit costs you to notice](https://davidmschy.github.io/genii-gtm-preview/niche-sites/property-managers/blog/what-an-empty-unit-costs-you-to-notice/): Vacancy is only expensive when you find out late. What a leasing tracker has to show to make it visible early.
