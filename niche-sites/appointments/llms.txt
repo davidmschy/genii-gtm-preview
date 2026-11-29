@@ -1,0 +1,41 @@
+# Genii Appointment Setting
+
+> You are not buying a list. You are buying a booked appointment. Genii works every inbound against your criteria, reaches out on the channels you approve, qualifies the conversation, and books a real appointment onto your calendar — with the transcript and the criteria it passed attached. You pay per booked appointment, priced above the per-lead rate, because a booked appointment is worth more than a name.
+
+Appointment Setting is served at https://davidmschy.github.io/genii-gtm-preview/niche-sites/appointments. Audience: California real estate agents, teams and service businesses that need booked appointments rather than raw leads, and that would rather pay for conversations that happened than for impressions.
+
+## Pricing
+$300 per booked appointment. Invoiced for each appointment that is confirmed on your calendar and accepted by you. No fee for an inbound that does not qualify, does not connect, or does not book. The ad and outreach budget you fund is paid by you, directly, to the platform. A per-campaign setup fee is quoted in the engagement agreement before the campaign starts.
+
+## What it includes
+- Inbound handling against your criteria, on the channels you approve.
+- Qualification conversation carried far enough to establish that the appointment is wanted.
+- Scheduling into your calendar with the confirmation and reminders handled.
+- The handoff record: transcript, criterion passed, and what was agreed on the call.
+
+## What it does not include
+- Any advertising or outreach budget — that is funded by you, directly.
+- Brokerage representation, agency relationships or licensed advice to the client.
+- Any activity that does not relate to the agreed criteria for the appointment.
+- Medical, legal or financial advice of any kind.
+
+## Status
+- This has not yet run on a live client transaction or campaign. The booking machinery is verified on synthetic campaign data; the first real campaign is the pilot.
+- The criteria that define a qualified appointment and the outreach language have not yet been reviewed by an advertising attorney. The gates hold until that review lands.
+- Today Genii staff carry the outreach work; the system records it, checks it and proves it, and the accept-or-reject decision stays with a person at your brokerage.
+- The engagement agreement is still being written before the first campaign: it will state how cancellations, no-shows and reschedules are handled.
+
+## Coverage
+- California (State): Appointments set statewide against criteria you write per market.
+- Fresno (City): Central Valley appointments, same criteria match and acceptance gate.
+- Bakersfield (City): Kern County appointments with the published rate unless the agreement states otherwise.
+- Sacramento (City): Sacramento-area appointments booked onto your own calendar.
+- Modesto (City): Stanislaus County appointments under the same three gates.
+- San Jose (City): Bay Area appointments with tighter criteria to protect your calendar.
+- Los Angeles (City): LA County appointments, one record per booking from inbound to slot.
+- San Diego (City): San Diego County appointments with the same acceptance gate.
+
+## Blog
+- [What makes an appointment worth your calendar](https://davidmschy.github.io/genii-gtm-preview/niche-sites/appointments/blog/what-makes-an-appointment-worth-your-calendar/): An appointment is worth more than a lead, and it costs more to earn. What has to be true before a slot is worth blocking out.
+- [Why appointment setting costs more than a lead](https://davidmschy.github.io/genii-gtm-preview/niche-sites/appointments/blog/why-appointment-setting-costs-more-than-a-lead/): The price gap between a lead and a booked appointment is not a markup. It is the difference between a name and a conversation that ended in a yes.
+- [Keeping qualification criteria from drifting](https://davidmschy.github.io/genii-gtm-preview/niche-sites/appointments/blog/keeping-qualification-criteria-from-drifting/): Criteria written before the campaign and held for the term are worth more than criteria adjusted every month to make the numbers look better.

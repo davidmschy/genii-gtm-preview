@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/appointments/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/appointments/blog/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/appointments/blog/what-makes-an-appointment-worth-your-calendar/</loc>
+    <lastmod>2026-12-01T12:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/appointments/blog/why-appointment-setting-costs-more-than-a-lead/</loc>
+    <lastmod>2026-12-03T12:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/appointments/blog/keeping-qualification-criteria-from-drifting/</loc>
+    <lastmod>2026-12-05T12:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>
