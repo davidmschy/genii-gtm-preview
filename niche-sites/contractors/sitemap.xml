@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/contractors/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/contractors/blog/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/contractors/blog/how-to-make-a-change-order-defensible/</loc>
+    <lastmod>2026-12-15T12:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/contractors/blog/why-the-scope-register-beats-the-schedule/</loc>
+    <lastmod>2026-12-17T12:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/contractors/blog/the-daily-record-replaces-ten-conversations/</loc>
+    <lastmod>2026-12-19T12:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>

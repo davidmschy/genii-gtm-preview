@@ -1,0 +1,41 @@
+# Genii Project Coordination
+
+> The margin on a renovation lives in the scope, the schedule and the change orders. Genii carries all three: the scope broken into trackable line items, the schedule with its dependencies and hold points, and every change documented with its cause, its cost and its approval. You pay per project, and the crew still does the work.
+
+Project Coordination is served at https://davidmschy.github.io/genii-gtm-preview/niche-sites/contractors. Audience: California general contractors, renovation firms and specialty trades who run residential projects where the scope, the schedule and the change orders are the whole job.
+
+## Pricing
+$750 per project. Invoiced when the project file is delivered with the closed scope register and change log, and accepted. No subscription. No onboarding fee. No per-trade or per-change-order pricing. If the project is cancelled before the schedule is issued, there is no fee. Due within 15 days of delivery; you may withhold and dispute within 30 days of delivery on the evidence.
+
+## What it includes
+- One project coordinated from signed scope through final handoff.
+- Scope broken into a trackable line-item register with its dependencies.
+- A schedule with hold points, sequenced around the trades that are actually available.
+- A daily record, an issue log and a change log with cause, cost and approval on every change.
+
+## What it does not include
+- Estimating, bidding or the pricing of the work.
+- Contracting, bonding, licensing, insurance or any legal advice.
+- Supervising the work in person, or the judgement of your foreman on site.
+- Permits, inspections and any representation to a client about code or entitlement.
+
+## Status
+- This has not yet run on a live client project. The scope register, the schedule logic and the change log are verified on synthetic project files; the first real project is the pilot.
+- The scope templates and the change-control rules have not yet been reviewed by a California contractor attorney. The human approval gates are built to hold until that review lands.
+- Today Genii staff carry out the coordination work; the system records it, checks it and proves it, and the licensed acts and approvals stay with a human at your firm.
+- Terms still being written before the first paid project: the engagement agreement will state how many projects an engagement includes and how a paused project is treated.
+
+## Coverage
+- California (State): California residential projects are the in-scope project type.
+- Fresno (City): Central Valley residential projects with the same scope register.
+- Bakersfield (City): Kern County projects with the same change-control rules.
+- Sacramento (City): Sacramento-area projects with hold points marked on the schedule.
+- Modesto (City): Stanislaus County projects under the same daily record.
+- San Jose (City): Bay Area projects with a single daily record instead of scattered notes.
+- Los Angeles (City): LA County projects with issues escalated to a named owner.
+- San Diego (City): San Diego County projects with the same close-out file.
+
+## Blog
+- [How to make a change order defensible](https://davidmschy.github.io/genii-gtm-preview/niche-sites/contractors/blog/how-to-make-a-change-order-defensible/): A change becomes expensive when nobody can say what caused it. What to record so the conversation is about the work, not the memory.
+- [Why the scope register beats the schedule](https://davidmschy.github.io/genii-gtm-preview/niche-sites/contractors/blog/why-the-scope-register-beats-the-schedule/): A schedule tells you when. The scope register tells you what changed. Which one to build first.
+- [The daily record replaces ten conversations](https://davidmschy.github.io/genii-gtm-preview/niche-sites/contractors/blog/the-daily-record-replaces-ten-conversations/): One log a day, read by whoever needs it. Why a written daily record beats a site visit and a memory.
