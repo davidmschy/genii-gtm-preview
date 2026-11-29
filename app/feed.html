@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Genii — Home Feed (Demo Preview)</title>
+<meta name="description" content="Genii app home feed — design preview with fully synthetic demo data.">
+<style>
+/* ============================================================
+   GENII SHARED STYLE — one product language for the app preview
+   Dark navy canvas, glowing teal genie accent, card-based,
+   mobile-first. Inlined into each page so every file is
+   self-contained with zero external requests.
+   ============================================================ */
+:root{
+  --bg:#0B1426;
+  --bg-2:#0E1A30;
+  --card:#121F3A;
+  --card-2:#172748;
+  --line:rgba(140,163,199,.16);
+  --text:#EAF2FF;
+  --muted:#8CA3C7;
+  --teal:#2EE6A8;
+  --teal-dim:rgba(46,230,168,.12);
+  --teal-glow:rgba(46,230,168,.45);
+  --amber:#FFC24B;
+  --violet:#9B8CFF;
+  --red:#FF6B81;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(120% 60% at 80% -10%, rgba(46,230,168,.10), transparent 55%),
+    radial-gradient(100% 50% at 0% 0%, rgba(155,140,255,.08), transparent 50%),
+    var(--bg);
+  line-height:1.45;
+}
+.app{max-width:480px;margin:0 auto;padding:0 16px 96px}
+h1{font-size:20px;letter-spacing:.2px}
+h2{font-size:15px;letter-spacing:.2px}
+em{font-style:normal;color:var(--muted);font-size:11px}
+
+/* demo banner */
+.demo-banner{
+  margin:12px 0 4px;padding:8px 12px;border-radius:12px;
+  background:var(--teal-dim);border:1px solid rgba(46,230,168,.35);
+  color:var(--teal);font-size:11px;font-weight:700;letter-spacing:.8px;
+  text-transform:uppercase;text-align:center;
+}
+.demo-banner span{color:var(--muted);font-weight:500;text-transform:none;letter-spacing:0}
+
+/* header */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 12px}
+.brand{display:flex;align-items:center;gap:9px}
+.brand .word{font-size:20px;font-weight:800;letter-spacing:.4px}
+.brand .word i{font-style:normal;color:var(--teal);text-shadow:0 0 14px var(--teal-glow)}
+.icon-btn{
+  position:relative;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--muted);
+}
+.icon-btn .dot{
+  position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;
+  background:var(--teal);box-shadow:0 0 8px var(--teal-glow);
+}
+
+/* search */
+.search{
+  display:flex;align-items:center;gap:9px;margin:6px 0 14px;padding:12px 14px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--muted);
+}
+.search input{
+  flex:1;background:none;border:0;outline:0;color:var(--text);font-size:14px;
+}
+.search input::placeholder{color:var(--muted)}
+
+/* cards */
+.card{
+  background:linear-gradient(160deg,var(--card-2),var(--card));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-bottom:14px;
+  box-shadow:0 8px 24px rgba(2,8,20,.35);
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tag{
+  font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 8px;
+}
+.tag.teal{color:var(--teal);border-color:rgba(46,230,168,.4);background:var(--teal-dim)}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:0;border-radius:14px;padding:13px 18px;font-size:14px;font-weight:700;
+  cursor:pointer;color:#062116;background:linear-gradient(135deg,#3DF0B4,#1FCB90);
+  box-shadow:0 0 0 1px rgba(46,230,168,.5),0 6px 20px rgba(46,230,168,.25);
+  text-decoration:none;
+}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{
+  background:transparent;color:var(--teal);border:1px solid rgba(46,230,168,.45);box-shadow:none;
+}
+.linkbtn{
+  background:none;border:0;color:var(--teal);font-size:12px;font-weight:700;cursor:pointer;
+  padding:2px 0;
+}
+
+/* bottom tab nav */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:10;
+  display:flex;justify-content:center;
+  background:rgba(11,20,38,.92);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+}
+.tabbar .tabs{display:flex;width:100%;max-width:480px}
+.tab{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:9px 0 12px;color:var(--muted);font-size:10px;font-weight:600;
+  text-decoration:none;border:0;background:none;cursor:pointer;
+}
+.tab.active{color:var(--teal)}
+.tab.active svg{filter:drop-shadow(0 0 6px var(--teal-glow))}
+
+/* ---- feed-specific ---- */
+.pv-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.pv-value{font-size:30px;font-weight:800;letter-spacing:.3px}
+.pv-delta{color:var(--teal);font-size:12px;font-weight:700;margin-top:2px}
+.spark{flex-shrink:0}
+.pills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.pill{
+  background:rgba(11,20,38,.6);border:1px solid var(--line);border-radius:12px;
+  padding:9px 6px;text-align:center;
+}
+.pill b{display:block;font-size:15px}
+.pill span{font-size:10px;color:var(--muted)}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 10px}
+
+.agent-card .ac-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.agent-card .ac-icon{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;
+  background:var(--teal-dim);border:1px solid rgba(46,230,168,.35);color:var(--teal);
+}
+.agent-card .ac-icon.violet{background:rgba(155,140,255,.12);border-color:rgba(155,140,255,.4);color:var(--violet)}
+.agent-card .ac-icon.amber{background:rgba(255,194,75,.12);border-color:rgba(255,194,75,.4);color:var(--amber)}
+.ac-title{font-size:14px;font-weight:800}
+.ac-sub{font-size:11px;color:var(--muted)}
+.ac-status{margin-left:auto;font-size:10px;font-weight:700;color:var(--teal);display:flex;align-items:center;gap:5px}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal-glow)}
+.progress{height:6px;border-radius:999px;background:rgba(140,163,199,.15);overflow:hidden;margin:4px 0 8px}
+.progress i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#1FCB90,#3DF0B4);box-shadow:0 0 10px var(--teal-glow)}
+.ac-meta{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted)}
+.ac-meta b{color:var(--text)}
+.partner{
+  font-size:10px;font-weight:700;color:var(--muted);border:1px dashed var(--line);
+  border-radius:8px;padding:3px 7px;
+}
+
+.feed-item{display:flex;gap:11px;padding:11px 0;border-top:1px solid var(--line)}
+.feed-item:first-of-type{border-top:0}
+.feed-ic{
+  width:32px;height:32px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;
+  background:rgba(11,20,38,.7);border:1px solid var(--line);color:var(--teal);
+}
+.feed-body{flex:1;min-width:0}
+.feed-text{font-size:13px}
+.feed-text b{font-weight:700}
+.feed-time{font-size:10px;color:var(--muted);margin-top:2px}
+.feed-actions{display:flex;gap:10px;margin-top:6px}
+
+.cta{
+  text-align:center;padding:22px 16px;
+  background:
+    radial-gradient(120% 140% at 50% -30%, rgba(46,230,168,.22), transparent 60%),
+    linear-gradient(160deg,var(--card-2),var(--card));
+  border:1px solid rgba(46,230,168,.4);
+}
+.cta h2{font-size:17px;margin-bottom:6px}
+.cta p{font-size:12px;color:var(--muted);margin-bottom:14px}
+.cta .fine{font-size:10px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="demo-banner">Demo preview <span>— every number, name and status on this screen is synthetic</span></div>
+
+  <!-- 1. Header -->
+  <header class="topbar">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 3c1.8 2.6 2.6 4.4 2.6 6.1 0 1.6-1.1 2.9-2.6 2.9s-2.6-1.3-2.6-2.9c0-1.7.8-3.5 2.6-6.1z" fill="#2EE6A8"/>
+        <path d="M7 15.5c0-.8.7-1.5 1.5-1.5h15c.8 0 1.5.7 1.5 1.5S24.3 17 23.5 17h-.6c.3 1 .5 2 .5 3.1 0 4.6-3.3 7.9-7.4 7.9s-7.4-3.3-7.4-7.9c0-1.1.2-2.1.5-3.1h-.6C7.7 17 7 16.3 7 15.5z" fill="#2EE6A8" opacity=".85"/>
+        <circle cx="13.2" cy="20.4" r="1.3" fill="#0B1426"/>
+        <circle cx="18.8" cy="20.4" r="1.3" fill="#0B1426"/>
+        <path d="M13.6 24c1.5 1 3.3 1 4.8 0" stroke="#0B1426" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span class="word">gen<i>ii</i></span>
+    </div>
+    <button class="icon-btn" type="button" aria-label="Notifications (demo)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+      </svg>
+      <span class="dot"></span>
+    </button>
+  </header>
+
+  <!-- 2. Search -->
+  <label class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+    </svg>
+    <input type="search" placeholder="Search addresses, projects, or agent tasks..." aria-label="Search (demo)">
+  </label>
+
+  <!-- 3. Portfolio overview -->
+  <section class="card portfolio" aria-label="Portfolio overview (demo data)">
+    <div class="card-head"><h2>Portfolio Overview</h2><span class="tag">Demo data</span></div>
+    <div class="pv-row">
+      <div>
+        <div class="pv-value">$1.24M</div>
+        <div class="pv-delta">&#9650; 6.2% this month <em>(synthetic)</em></div>
+      </div>
+      <svg class="spark" width="120" height="44" viewBox="0 0 120 44" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2EE6A8" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#2EE6A8" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M2 36 L16 32 L30 34 L44 26 L58 28 L72 18 L86 20 L100 10 L118 6 L118 44 L2 44 Z" fill="url(#sg)"/>
+        <path d="M2 36 L16 32 L30 34 L44 26 L58 28 L72 18 L86 20 L100 10 L118 6" stroke="#2EE6A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="118" cy="6" r="3" fill="#2EE6A8"/>
+      </svg>
+    </div>
+    <div class="pills">
+      <div class="pill"><b>4</b><span>Active flips</span></div>
+      <div class="pill"><b>3</b><span>Open projects</span></div>
+      <div class="pill"><b>12</b><span>Pipeline</span></div>
+      <div class="pill"><b>$86K</b><span>Liquidity</span></div>
+    </div>
+  </section>
+
+  <!-- 4. Active AI Agents & Campaigns -->
+  <div class="section-head"><h2>Active AI Agents &amp; Campaigns</h2><span class="tag">Synthetic status</span></div>
+
+  <section class="card agent-card" aria-label="Acquisitions agent (demo)">
+    <div class="ac-top">
+      <div class="ac-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v3l2 2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="ac-title">Acquisitions &mdash; Scout-6</div>
+        <div class="ac-sub">Scanning 3 markets against your buy box</div>
+      </div>
+      <div class="ac-status"><span class="pulse"></span>LIVE</div>
+    </div>
+    <div class="progress"><i style="width:62%"></i></div>
+    <div class="ac-meta">
+      <span><b>2</b> pending offers &middot; <b>14</b> matches this week</span>
+      <span class="partner">partner: Zillow (demo)</span>
+    </div>
+  </section>
+
+  <section class="card agent-card" aria-label="Financing agent (demo)">
+    <div class="ac-top">
+      <div class="ac-icon violet">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/>
+        </svg>
+      </div>
+      <div>
+        <div class="ac-title">Financing &mdash; Rate-Watch</div>
+        <div class="ac-sub">Monitoring lender quotes for 2 deals</div>
+      </div>
+      <div class="ac-status"><span class="pulse"></span>LIVE</div>
+    </div>
+    <div class="progress"><i style="width:40%"></i></div>
+    <div class="ac-meta">
+      <span><b>1</b> quote to review &middot; pre-approval on file</span>
+      <span class="partner">partner: Rocket Mortgage (demo)</span>
+    </div>
+  </section>
+
+  <section class="card agent-card" aria-label="Operations and remodel agent (demo)">
+    <div class="ac-top">
+      <div class="ac-icon amber">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-2.1 2.7-2.5z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="ac-title">Operations &amp; Remodel &mdash; Build-Bot</div>
+        <div class="ac-sub">Coordinating 2 contractor bids</div>
+      </div>
+      <div class="ac-status"><span class="pulse"></span>LIVE</div>
+    </div>
+    <div class="progress"><i style="width:78%"></i></div>
+    <div class="ac-meta">
+      <span><b>1</b> bid awaiting approval &middot; on schedule</span>
+      <span class="partner">partner: Angi (demo)</span>
+    </div>
+  </section>
+
+  <!-- 5. Activity feed -->
+  <div class="section-head"><h2>Activity Feed</h2><span class="tag">Demo events</span></div>
+  <section class="card" aria-label="Activity feed (demo events)">
+
+    <div class="feed-item">
+      <div class="feed-ic">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </div>
+      <div class="feed-body">
+        <div class="feed-text"><b>Scout-6</b> flagged 3 off-market duplexes matching your buy box <em>(123 Demo St &middot; sample addresses)</em></div>
+        <div class="feed-time">12 min ago &middot; agent &rarr; you</div>
+        <div class="feed-actions">
+          <button class="linkbtn" type="button">[Review]</button>
+          <button class="linkbtn" type="button">[View]</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="feed-item">
+      <div class="feed-ic">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+      </div>
+      <div class="feed-body">
+        <div class="feed-text"><b>TC agent</b> drafted the escrow checklist for the sample transaction and asked <b>Rate-Watch</b> for loan status</div>
+        <div class="feed-time">48 min ago &middot; agent &rarr; agent</div>
+        <div class="feed-actions">
+          <button class="linkbtn" type="button">[View]</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="feed-item">
+      <div class="feed-ic">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 3-2 4.5-3 6H8c-1-1.5-3-3-3-6a7 7 0 0 1 7-7z"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+      </div>
+      <div class="feed-body">
+        <div class="feed-text"><b>Claude</b> (your connected agent) summarized an inspection report into the project file</div>
+        <div class="feed-time">2 h ago &middot; external agent &rarr; Genii</div>
+        <div class="feed-actions">
+          <button class="linkbtn" type="button">[Review]</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="feed-item">
+      <div class="feed-ic">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v8"/><path d="M15.5 11.5c0 1.9-1.6 3-3.5 3s-3.5-1.1-3.5-3"/><circle cx="12" cy="12" r="10"/></svg>
+      </div>
+      <div class="feed-body">
+        <div class="feed-text"><b>Rate-Watch</b> found 2 lender quotes within your target range</div>
+        <div class="feed-time">5 h ago &middot; agent &rarr; you</div>
+        <div class="feed-actions">
+          <button class="linkbtn" type="button">[Review]</button>
+          <button class="linkbtn" type="button">[View]</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 6. Hire CTA -->
+  <section class="card cta" aria-label="Hire an autonomous agent">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true" style="margin-bottom:8px">
+      <path d="M16 3c1.8 2.6 2.6 4.4 2.6 6.1 0 1.6-1.1 2.9-2.6 2.9s-2.6-1.3-2.6-2.9c0-1.7.8-3.5 2.6-6.1z" fill="#2EE6A8"/>
+      <path d="M7 15.5c0-.8.7-1.5 1.5-1.5h15c.8 0 1.5.7 1.5 1.5S24.3 17 23.5 17h-.6c.3 1 .5 2 .5 3.1 0 4.6-3.3 7.9-7.4 7.9s-7.4-3.3-7.4-7.9c0-1.1.2-2.1.5-3.1h-.6C7.7 17 7 16.3 7 15.5z" fill="#2EE6A8" opacity=".85"/>
+    </svg>
+    <h2>HIRE AUTONOMOUS AGENT</h2>
+    <p>Launch a mission &mdash; acquisitions, financing, or a full remodel run. Outcome-based commission: you pay only on success.</p>
+    <a class="btn" href="onboarding.html">Launch a mission</a>
+    <div class="fine">Demo preview &mdash; missions, pricing and payouts shown are illustrative only.</div>
+  </section>
+
+  <!-- 7. Bottom tab nav -->
+  <nav class="tabbar" aria-label="Primary">
+    <div class="tabs">
+      <a class="tab active" href="feed.html" aria-current="page">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+        Home
+      </a>
+      <button class="tab" type="button" title="Demo preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3z"/><path d="M9 7v13"/><path d="M15 4v13"/></svg>
+        Properties
+      </button>
+      <button class="tab" type="button" title="Demo preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-2.1 2.7-2.5z"/></svg>
+        Projects
+      </button>
+      <button class="tab" type="button" title="Demo preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+        Finance
+      </button>
+      <a class="tab" href="onboarding.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9.5" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13" r="1" fill="currentColor" stroke="none"/></svg>
+        Agents
+      </a>
+    </div>
+  </nav>
+
+</div>
+</body>
+</html>

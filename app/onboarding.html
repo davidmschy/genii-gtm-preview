@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Genii — Onboarding: Three Trainings (Demo Preview)</title>
+<meta name="description" content="Genii three-step onboarding walkthrough — design preview with fully synthetic demo data.">
+<style>
+/* ============================================================
+   GENII SHARED STYLE — one product language for the app preview
+   Dark navy canvas, glowing teal genie accent, card-based,
+   mobile-first. Inlined into each page so every file is
+   self-contained with zero external requests.
+   ============================================================ */
+:root{
+  --bg:#0B1426;
+  --bg-2:#0E1A30;
+  --card:#121F3A;
+  --card-2:#172748;
+  --line:rgba(140,163,199,.16);
+  --text:#EAF2FF;
+  --muted:#8CA3C7;
+  --teal:#2EE6A8;
+  --teal-dim:rgba(46,230,168,.12);
+  --teal-glow:rgba(46,230,168,.45);
+  --amber:#FFC24B;
+  --violet:#9B8CFF;
+  --red:#FF6B81;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(120% 60% at 80% -10%, rgba(46,230,168,.10), transparent 55%),
+    radial-gradient(100% 50% at 0% 0%, rgba(155,140,255,.08), transparent 50%),
+    var(--bg);
+  line-height:1.45;
+}
+.app{max-width:480px;margin:0 auto;padding:0 16px 40px}
+h1{font-size:20px;letter-spacing:.2px}
+h2{font-size:15px;letter-spacing:.2px}
+em{font-style:normal;color:var(--muted);font-size:11px}
+
+/* demo banner */
+.demo-banner{
+  margin:12px 0 4px;padding:8px 12px;border-radius:12px;
+  background:var(--teal-dim);border:1px solid rgba(46,230,168,.35);
+  color:var(--teal);font-size:11px;font-weight:700;letter-spacing:.8px;
+  text-transform:uppercase;text-align:center;
+}
+.demo-banner span{color:var(--muted);font-weight:500;text-transform:none;letter-spacing:0}
+
+/* header */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 12px}
+.brand{display:flex;align-items:center;gap:9px}
+.brand .word{font-size:20px;font-weight:800;letter-spacing:.4px}
+.brand .word i{font-style:normal;color:var(--teal);text-shadow:0 0 14px var(--teal-glow)}
+.icon-btn{
+  position:relative;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--muted);
+}
+
+/* cards */
+.card{
+  background:linear-gradient(160deg,var(--card-2),var(--card));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-bottom:14px;
+  box-shadow:0 8px 24px rgba(2,8,20,.35);
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tag{
+  font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 8px;
+}
+.tag.teal{color:var(--teal);border-color:rgba(46,230,168,.4);background:var(--teal-dim)}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:0;border-radius:14px;padding:13px 18px;font-size:14px;font-weight:700;
+  cursor:pointer;color:#062116;background:linear-gradient(135deg,#3DF0B4,#1FCB90);
+  box-shadow:0 0 0 1px rgba(46,230,168,.5),0 6px 20px rgba(46,230,168,.25);
+  text-decoration:none;
+}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{
+  background:transparent;color:var(--teal);border:1px solid rgba(46,230,168,.45);box-shadow:none;
+}
+.btn.plain{
+  background:transparent;color:var(--muted);border:1px solid var(--line);box-shadow:none;
+}
+.linkbtn{
+  background:none;border:0;color:var(--teal);font-size:12px;font-weight:700;cursor:pointer;
+  padding:2px 0;
+}
+
+/* ---- onboarding-specific ---- */
+.hero{text-align:center;padding:10px 8px 2px}
+.hero h1{margin:6px 0 6px}
+.hero p{font-size:12.5px;color:var(--muted)}
+
+.stepper{margin:16px 0 6px}
+.stepper .meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:7px}
+.stepper .meta b{color:var(--teal)}
+.segs{display:flex;gap:6px}
+.seg{flex:1;height:6px;border-radius:999px;background:rgba(140,163,199,.18);overflow:hidden}
+.seg i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#1FCB90,#3DF0B4);box-shadow:0 0 10px var(--teal-glow);transition:width .35s ease}
+.seg.done i{width:100%}
+
+.step{display:none}
+.step.current{display:block}
+.step-title{display:flex;align-items:center;gap:10px;margin:14px 2px 4px}
+.step-num{
+  width:30px;height:30px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;
+  background:var(--teal-dim);border:1px solid rgba(46,230,168,.4);color:var(--teal);
+  font-weight:800;font-size:13px;
+}
+.step-title h1{font-size:17px}
+.step-lede{font-size:12.5px;color:var(--muted);margin:0 2px 14px}
+
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px}
+.field input,.field select{
+  width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(11,20,38,.65);color:var(--text);font-size:14px;outline:none;
+}
+.field input:focus,.field select:focus{border-color:rgba(46,230,168,.55)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);
+  border-radius:999px;padding:7px 12px;background:rgba(11,20,38,.6);cursor:pointer;
+}
+.chip.on{color:var(--teal);border-color:rgba(46,230,168,.5);background:var(--teal-dim)}
+.hint{font-size:11px;color:var(--muted);margin-top:10px}
+.hint b{color:var(--teal)}
+
+.hired{
+  display:none;text-align:center;padding:18px 14px;
+  border:1px solid rgba(46,230,168,.45);border-radius:var(--radius);
+  background:radial-gradient(120% 140% at 50% -30%, rgba(46,230,168,.18), transparent 60%),linear-gradient(160deg,var(--card-2),var(--card));
+}
+.hired.show{display:block}
+.hired .ok{
+  width:44px;height:44px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;
+  background:var(--teal-dim);border:1px solid rgba(46,230,168,.5);color:var(--teal);
+  box-shadow:0 0 22px var(--teal-glow);
+}
+.hired h2{font-size:15px;margin-bottom:5px}
+.hired p{font-size:12px;color:var(--muted)}
+
+.conn{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid var(--line)}
+.conn:first-of-type{border-top:0}
+.conn-ic{
+  width:36px;height:36px;border-radius:11px;flex-shrink:0;display:grid;place-items:center;
+  background:rgba(11,20,38,.7);border:1px solid var(--line);color:var(--teal);
+}
+.conn-name{font-size:13.5px;font-weight:700}
+.conn-sub{font-size:11px;color:var(--muted)}
+.conn-btn{
+  margin-left:auto;flex-shrink:0;font-size:12px;font-weight:700;cursor:pointer;
+  border-radius:10px;padding:8px 13px;border:1px solid rgba(46,230,168,.45);
+  background:transparent;color:var(--teal);
+}
+.conn-btn.connected{
+  background:var(--teal-dim);border-color:rgba(46,230,168,.5);color:var(--teal);
+}
+
+.agent-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.agent-tile{
+  border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;
+  background:rgba(11,20,38,.6);cursor:pointer;
+}
+.agent-tile.on{border-color:rgba(46,230,168,.55);background:var(--teal-dim)}
+.agent-tile b{display:block;font-size:13px;margin-top:6px}
+.agent-tile span{font-size:10px;color:var(--muted)}
+
+.snippet{
+  margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:rgba(7,13,26,.85);
+}
+.snippet .snip-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 11px;border-bottom:1px solid var(--line);
+  font-size:11px;font-weight:700;color:var(--muted);
+}
+.snippet pre{
+  padding:11px;font-size:11px;line-height:1.55;color:#BFE9D8;overflow-x:auto;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;
+}
+.copybtn{
+  font-size:11px;font-weight:700;cursor:pointer;border-radius:8px;padding:5px 10px;
+  border:1px solid rgba(46,230,168,.45);background:transparent;color:var(--teal);
+}
+.copybtn.copied{background:var(--teal-dim)}
+
+.explain{
+  display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px;
+  border:1px dashed rgba(46,230,168,.4);border-radius:12px;background:var(--teal-dim);
+}
+.explain p{font-size:12px;color:var(--text)}
+.explain p em{display:block;margin-top:3px}
+
+.stepnav{
+  position:sticky;bottom:0;display:flex;gap:10px;padding:14px 0 10px;
+  background:linear-gradient(transparent, var(--bg) 30%);
+}
+.stepnav .btn{flex:1}
+.stepnav .btn.plain{flex:0 0 auto;padding:13px 16px}
+
+.finish{display:none;text-align:center;padding:18px 14px}
+.finish.show{display:block}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="demo-banner">Demo preview <span>— all connectors, snippets and states are synthetic UI only</span></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 3c1.8 2.6 2.6 4.4 2.6 6.1 0 1.6-1.1 2.9-2.6 2.9s-2.6-1.3-2.6-2.9c0-1.7.8-3.5 2.6-6.1z" fill="#2EE6A8"/>
+        <path d="M7 15.5c0-.8.7-1.5 1.5-1.5h15c.8 0 1.5.7 1.5 1.5S24.3 17 23.5 17h-.6c.3 1 .5 2 .5 3.1 0 4.6-3.3 7.9-7.4 7.9s-7.4-3.3-7.4-7.9c0-1.1.2-2.1.5-3.1h-.6C7.7 17 7 16.3 7 15.5z" fill="#2EE6A8" opacity=".85"/>
+        <circle cx="13.2" cy="20.4" r="1.3" fill="#0B1426"/>
+        <circle cx="18.8" cy="20.4" r="1.3" fill="#0B1426"/>
+        <path d="M13.6 24c1.5 1 3.3 1 4.8 0" stroke="#0B1426" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span class="word">gen<i>ii</i></span>
+    </div>
+    <a class="icon-btn" href="feed.html" aria-label="Skip to app home (demo)" title="Skip to feed">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </a>
+  </header>
+
+  <div class="hero">
+    <h1>Three quick trainings</h1>
+    <p>Hire your first agent, pre-set your transaction coordinator, and connect the AI agents you already use. About two minutes each.</p>
+  </div>
+
+  <!-- Step indicator + progress -->
+  <div class="stepper" aria-label="Onboarding progress">
+    <div class="meta"><span>Step <b id="stepNow">1</b> of 3</span><span id="stepName">Hire your first agent</span></div>
+    <div class="segs">
+      <div class="seg done" id="seg1"><i></i></div>
+      <div class="seg" id="seg2"><i></i></div>
+      <div class="seg" id="seg3"><i></i></div>
+    </div>
+  </div>
+
+  <!-- ============ STEP 1 — HIRE YOUR FIRST AGENT ============ -->
+  <section class="step current" id="step-1" data-step="1">
+    <div class="step-title"><span class="step-num">1</span><h1>Hire your first Genii agent</h1></div>
+    <p class="step-lede">Your Buyer's Agent. Define your buy box once &mdash; it searches until a property is <b style="color:var(--teal)">under contract</b>.</p>
+
+    <div class="card" id="buybox">
+      <div class="card-head"><h2>Your buy box</h2><span class="tag">Demo form</span></div>
+      <div class="field">
+        <label for="budget">Budget</label>
+        <input id="budget" type="text" inputmode="numeric" placeholder="e.g. $350,000 max" value="$350,000">
+      </div>
+      <div class="field">
+        <label for="markets">Markets</label>
+        <input id="markets" type="text" placeholder="e.g. Fresno CA, Bakersfield CA" value="Fresno CA, Bakersfield CA">
+      </div>
+      <div class="field">
+        <label for="roi">ROI threshold</label>
+        <input id="roi" type="text" placeholder="e.g. 15% min projected" value="15% min projected">
+      </div>
+      <div class="field">
+        <label>Property types</label>
+        <div class="chips">
+          <button class="chip on" type="button">Single-family</button>
+          <button class="chip on" type="button">Duplex</button>
+          <button class="chip" type="button">Small multifamily</button>
+          <button class="chip" type="button">Land</button>
+          <button class="chip" type="button">Commercial</button>
+        </div>
+      </div>
+      <button class="btn" type="button" id="hireBtn" style="width:100%">Hire Scout &mdash; start searching</button>
+      <p class="hint">Outcome-based: the agent keeps working <b>until a property is under contract</b>. Demo only &mdash; no agent is actually hired from this preview.</p>
+    </div>
+
+    <div class="hired" id="hiredCard">
+      <div class="ok">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+      </div>
+      <h2>Scout-7 is on it <em>(demo)</em></h2>
+      <p>Searching Fresno + Bakersfield against your buy box. It will surface matches in your feed and keep going <b style="color:var(--teal)">until one is under contract</b> &mdash; then your TC takes over.</p>
+    </div>
+  </section>
+
+  <!-- ============ STEP 2 — PRE-SET YOUR TC ============ -->
+  <section class="step" id="step-2" data-step="2">
+    <div class="step-title"><span class="step-num">2</span><h1>Pre-set your Transaction Coordinator</h1></div>
+    <p class="step-lede">Connect your tools once. The moment a deal goes under contract, your TC is already inside it &mdash; from the start.</p>
+
+    <div class="card">
+      <div class="card-head"><h2>Connect your stack</h2><span class="tag">Demo states</span></div>
+
+      <div class="conn">
+        <div class="conn-ic">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+        </div>
+        <div><div class="conn-name">Email</div><div class="conn-sub">Deal threads flow into the file</div></div>
+        <button class="conn-btn" type="button">Connect</button>
+      </div>
+
+      <div class="conn">
+        <div class="conn-ic">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        </div>
+        <div><div class="conn-name">SkySlope</div><div class="conn-sub">Brokerage transaction files</div></div>
+        <button class="conn-btn" type="button">Connect</button>
+      </div>
+
+      <div class="conn">
+        <div class="conn-ic">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0-9-9"/><path d="M3 12a9 9 0 0 0 9 9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+        </div>
+        <div><div class="conn-name">Dotloop</div><div class="conn-sub">Loops &amp; e-sign status</div></div>
+        <button class="conn-btn" type="button">Connect</button>
+      </div>
+
+      <div class="conn">
+        <div class="conn-ic">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M17.5 14a6.5 6.5 0 0 1 4 6"/></svg>
+        </div>
+        <div><div class="conn-name">CRM</div><div class="conn-sub">Contacts, clients &amp; pipeline</div></div>
+        <button class="conn-btn" type="button">Connect</button>
+      </div>
+
+      <div class="conn">
+        <div class="conn-ic">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15v-6"/><path d="M7 12h3.5a2 2 0 0 0 0-4H7"/><path d="M14 9h3"/><path d="M14 12h3"/><path d="M14 15h3"/></svg>
+        </div>
+        <div><div class="conn-name">QuickBooks</div><div class="conn-sub">Costs &amp; commissions reconcile</div></div>
+        <button class="conn-btn" type="button">Connect</button>
+      </div>
+
+      <p class="hint">Buttons show <b>UI states only</b> in this preview &mdash; no account is actually linked. Real connections are authorized per-tool after sign-up.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Already mid-deal?</h2><span class="tag">Demo</span></div>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px">Hand off an existing transaction &mdash; forward the contract email or drop the file, and your TC picks it up where you left off.</p>
+      <button class="btn ghost" type="button" id="handoffBtn" style="width:100%">Hand off an existing transaction</button>
+    </div>
+  </section>
+
+  <!-- ============ STEP 3 — CONNECT YOUR AI AGENTS ============ -->
+  <section class="step" id="step-3" data-step="3">
+    <div class="step-title"><span class="step-num">3</span><h1>Connect your AI agents</h1></div>
+    <p class="step-lede">Already use ChatGPT, Claude, Copilot or OpenClaw? Give them Genii in one paste. They work from inside their own app &mdash; the work shows up here.</p>
+
+    <div class="card">
+      <div class="card-head"><h2>Pick your agents</h2><span class="tag">Demo</span></div>
+      <div class="agent-grid">
+        <button class="agent-tile on" type="button" data-agent="chatgpt">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2EE6A8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18"/><path d="M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
+          <b>ChatGPT</b><span>connector snippet</span>
+        </button>
+        <button class="agent-tile" type="button" data-agent="claude">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9B8CFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20 12 4l8 16"/><path d="M8 14h8"/></svg>
+          <b>Claude</b><span>config snippet</span>
+        </button>
+        <button class="agent-tile" type="button" data-agent="copilot">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFC24B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="6"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/></svg>
+          <b>Copilot</b><span>workspace snippet</span>
+        </button>
+        <button class="agent-tile" type="button" data-agent="openclaw">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B81" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9a4 4 0 1 1 8 0v3H8z"/><path d="M6 12v5a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-5"/></svg>
+          <b>OpenClaw</b><span>config snippet</span>
+        </button>
+      </div>
+
+      <div class="snippet">
+        <div class="snip-head"><span id="snipTitle">ChatGPT &mdash; add Genii connector</span><button class="copybtn" type="button" id="copyBtn">Copy</button></div>
+        <pre id="snipBody"></pre>
+      </div>
+      <p class="hint">Demo placeholders &mdash; your workspace issues the real endpoint and key after account setup. Nothing here connects to a live service.</p>
+
+      <div class="explain">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2EE6A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 3-2 4.5-3 6H8c-1-1.5-3-3-3-6a7 7 0 0 1 7-7z"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+        <p>Then just talk to your agent like normal &mdash; "find duplexes in Fresno under $350K" &mdash; and it works through Genii.<em>Come back to your Genii feed and watch the work land in real time: matches, drafts, checklists, status. Your agents, one operating layer.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- finish card -->
+  <div class="finish card" id="finishCard">
+    <h2 style="margin-bottom:6px">You're set <em>(demo walkthrough)</em></h2>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Scout is searching, your TC is pre-set, and your other agents can reach Genii. Welcome home.</p>
+    <a class="btn" href="feed.html" style="width:100%">Go to your feed</a>
+  </div>
+
+  <!-- Back / Skip / Continue -->
+  <div class="stepnav" id="stepNav">
+    <button class="btn plain" type="button" id="backBtn">Back</button>
+    <button class="btn plain" type="button" id="skipBtn">Skip</button>
+    <button class="btn" type="button" id="nextBtn">Continue</button>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var steps = [1,2,3];
+  var names = {1:"Hire your first agent", 2:"Pre-set your TC", 3:"Connect your AI agents"};
+  var cur = 1;
+
+  var stepNow = document.getElementById("stepNow");
+  var stepName = document.getElementById("stepName");
+  var backBtn = document.getElementById("backBtn");
+  var skipBtn = document.getElementById("skipBtn");
+  var nextBtn = document.getElementById("nextBtn");
+
+  function render(){
+    steps.forEach(function(n){
+      document.getElementById("step-"+n).classList.toggle("current", n===cur);
+      document.getElementById("seg"+n).classList.toggle("done", n<=cur);
+    });
+    stepNow.textContent = String(cur);
+    stepName.textContent = names[cur];
+    backBtn.style.visibility = cur===1 ? "hidden" : "visible";
+    nextBtn.textContent = cur===3 ? "Finish" : "Continue";
+    document.getElementById("finishCard").classList.remove("show");
+    document.getElementById("stepNav").style.display = "flex";
+    window.scrollTo(0,0);
+  }
+
+  backBtn.addEventListener("click", function(){ if(cur>1){ cur--; render(); } });
+  skipBtn.addEventListener("click", function(){
+    if(cur<3){ cur++; render(); } else { finish(); }
+  });
+  nextBtn.addEventListener("click", function(){
+    if(cur<3){ cur++; render(); } else { finish(); }
+  });
+
+  function finish(){
+    steps.forEach(function(n){
+      document.getElementById("step-"+n).classList.remove("current");
+      document.getElementById("seg"+n).classList.add("done");
+    });
+    stepNow.textContent = "3";
+    stepName.textContent = "Done";
+    document.getElementById("stepNav").style.display = "none";
+    document.getElementById("finishCard").classList.add("show");
+    window.scrollTo(0,0);
+  }
+
+  /* Step 1 — chips toggle + hire */
+  document.querySelectorAll(".chip").forEach(function(c){
+    c.addEventListener("click", function(){ c.classList.toggle("on"); });
+  });
+  document.getElementById("hireBtn").addEventListener("click", function(){
+    document.getElementById("hiredCard").classList.add("show");
+    this.textContent = "Scout hired (demo)";
+    this.disabled = true;
+    this.style.opacity = ".6";
+  });
+
+  /* Step 2 — connect toggles (UI states only) */
+  document.querySelectorAll(".conn-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      var on = b.classList.toggle("connected");
+      b.textContent = on ? "Connected (demo)" : "Connect";
+    });
+  });
+  document.getElementById("handoffBtn").addEventListener("click", function(){
+    this.textContent = "Demo: forward your contract email to your TC inbox";
+    this.disabled = true;
+    this.style.opacity = ".75";
+  });
+
+  /* Step 3 — snippets + copy */
+  var snippets = {
+    chatgpt: {
+      title: "ChatGPT \u2014 add Genii connector",
+      body: "Settings \u2192 Connectors \u2192 Add custom\n\nName:  Genii\nURL:   https://mcp.genii.example/your-workspace\nAuth:  Bearer <key from your Genii settings>\n\n# Demo placeholder \u2014 your workspace issues\nthe real endpoint + key after account setup."
+    },
+    claude: {
+      title: "Claude \u2014 claude_desktop_config.json",
+      body: "{\n  \"mcpServers\": {\n    \"genii\": {\n      \"url\": \"https://mcp.genii.example/your-workspace\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <key>\"\n      }\n    }\n  }\n}\n# Demo placeholder \u2014 not a live endpoint."
+    },
+    copilot: {
+      title: "Copilot \u2014 workspace connection",
+      body: "Copilot Studio \u2192 Connectors \u2192 New\n\nName:  Genii\nType:  MCP / OpenAPI\nHost:  https://mcp.genii.example\nKey:   <from your Genii settings>\n\n# Demo placeholder \u2014 not a live endpoint."
+    },
+    openclaw: {
+      title: "OpenClaw \u2014 genii.config",
+      body: "{\n  \"provider\": \"genii\",\n  \"endpoint\": \"https://mcp.genii.example/your-workspace\",\n  \"apiKey\": \"<key from your Genii settings>\",\n  \"scopes\": [\"feed:read\", \"tasks:write\"]\n}\n# Demo placeholder \u2014 not a live endpoint."
+    }
+  };
+  var snipTitle = document.getElementById("snipTitle");
+  var snipBody = document.getElementById("snipBody");
+  var copyBtn = document.getElementById("copyBtn");
+  var curAgent = "chatgpt";
+
+  function setSnippet(k){
+    curAgent = k;
+    snipTitle.textContent = snippets[k].title;
+    snipBody.textContent = snippets[k].body;
+    copyBtn.textContent = "Copy";
+    copyBtn.classList.remove("copied");
+    document.querySelectorAll(".agent-tile").forEach(function(t){
+      t.classList.toggle("on", t.getAttribute("data-agent")===k);
+    });
+  }
+  document.querySelectorAll(".agent-tile").forEach(function(t){
+    t.addEventListener("click", function(){ setSnippet(t.getAttribute("data-agent")); });
+  });
+  setSnippet("chatgpt");
+
+  copyBtn.addEventListener("click", function(){
+    var text = snippets[curAgent].body;
+    function done(){
+      copyBtn.textContent = "Copied \u2713";
+      copyBtn.classList.add("copied");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch(e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>
