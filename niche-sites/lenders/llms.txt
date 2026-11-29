@@ -1,0 +1,41 @@
+# Genii Lender Deal Coordination
+
+> A loan file has three pressure points: the marketing material that has to be right and compliant, the file that has to be complete before it goes to underwriting, and the referral relationship that has to be tracked rather than remembered. Genii carries all three against fixed checklists, with every check recorded and every exception held by a person. You pay per coordinated loan file.
+
+Lender Deal Coordination is served at https://davidmschy.github.io/genii-gtm-preview/niche-sites/lenders. Audience: California mortgage lenders, loan officers and mortgage brokerages that need marketing material, file compliance and referral coordination carried out consistently across a pipeline, without adding operations staff.
+
+## Pricing
+$1000 per coordinated loan file. Invoiced when the coordinated file is delivered with its check record and accepted. No subscription. No onboarding fee. No per-borrower or per-funded-loan pricing. If the file is withdrawn before the review begins, there is no fee. Due within 15 days of delivery; you may withhold and dispute within 30 days of delivery on the evidence.
+
+## What it includes
+- One loan file coordinated across marketing material, file compliance and referral tracking.
+- Marketing material reviewed against a fixed compliance checklist, with every check recorded.
+- Pre-underwriting file assembly and verification against a required-document list.
+- Referral coordination records with a status, an owner and a date on every referral.
+
+## What it does not include
+- Credit decisions, underwriting determinations or eligibility determinations.
+- Issuing, changing or interpreting any borrower disclosure.
+- Legal or regulatory advice, and any representation about loan terms to a borrower.
+- Origination, funding, servicing or any activity requiring a licence or registration.
+
+## Status
+- This has not yet run on a live client loan file. The checklist engine, the file assembly checks and the referral records are verified on synthetic loan files; the first real file is the pilot.
+- The marketing and file checklists have not yet been reviewed by a California lending compliance attorney. The human approval gates are built to hold until that review lands.
+- Today Genii staff carry out the coordination work; the system records it, checks it and proves it, and the regulated decisions stay with your licensed people.
+- Terms still being written before the first paid file: the engagement agreement will state how many rounds of re-review are included and how a mid-engagement checklist change is handled.
+
+## Coverage
+- California (State): California residential loan files are the supported file type.
+- Fresno (City): Central Valley loan files with the same compliance checklist.
+- Bakersfield (City): Kern County loan files with the same file assembly rules.
+- Sacramento (City): Sacramento-area loan files with referral tracking on every referral.
+- Modesto (City): Stanislaus County loan files under the same check record.
+- San Jose (City): Bay Area loan files with the same checklist across every branch.
+- Los Angeles (City): LA County loan files with exceptions routed to a named human.
+- San Diego (City): San Diego County loan files with the same delivered check record.
+
+## Blog
+- [What a check record has to contain to survive an audit](https://davidmschy.github.io/genii-gtm-preview/niche-sites/lenders/blog/what-a-check-record-has-to-contain/): A tick in a spreadsheet proves nothing. What an auditable check record contains, and why the reason matters.
+- [Assemble the file before underwriting sees it](https://davidmschy.github.io/genii-gtm-preview/niche-sites/lenders/blog/assemble-the-file-before-underwriting-sees-it/): The week an underwriter spends finding out what is missing is a week the borrower waits. Why verification happens before handover.
+- [Referral relationships die quietly](https://davidmschy.github.io/genii-gtm-preview/niche-sites/lenders/blog/referral-relationships-die-quietly/): Referrals do not break loudly. They stop, and nobody notices for two quarters. What tracking has to capture.
