@@ -1,0 +1,41 @@
+# Genii AI Transaction Coordinator
+
+> You hire a transaction coordinator the way you would hire an independent human TC — and you pay when the file closes, not before. Genii opens the matter at accepted offer, builds the contract-to-close checklist, computes every deadline, chases every document, keeps a status summary you can read at any moment, and delivers a complete file package to your brokerage with an audit trail behind every step.
+
+AI Transaction Coordinator is served at https://davidmschy.github.io/genii-gtm-preview/niche-sites/tc. Audience: Real estate brokerages, Realtors and independent transaction coordinators in California who need a transaction file coordinated end to end without adding payroll.
+
+## Pricing
+$400 per closed transaction. Invoiced when the transaction reaches closed status. No subscription. No onboarding fee. No software to buy for routine communication. If the transaction does not close, there is no fee. Due within 15 days of close; you may withhold and dispute within 30 days of delivery on the evidence.
+
+## What it includes
+- One transaction file coordinated end to end for the lifetime of the deal.
+- Checklist generation, deadline computation, document chasing, status summaries and the closing handoff.
+- Human-gated approvals at file delivery, matter closure and out-of-scope exceptions.
+- The sealed, immutable audit trail for the engagement.
+
+## What it does not include
+- Legal, tax or brokerage advice to the client.
+- Negotiation, price concession or contingency release.
+- Wire or escrow instruction, verification or movement of funds.
+- Commission terms and any brokerage representation.
+
+## Status
+- This has not yet run on a live client transaction. The engine is verified on a synthetic California residential file; the first real file is the pilot.
+- The deadline bases have not yet been reviewed by a California real estate attorney. The human approval gates are built to hold until that review lands.
+- Today Genii staff carry out the coordination; the system records it, checks it and proves it, and the licensed acts and approvals stay with a human at your brokerage.
+- Terms still being written before the first paid file: the engagement agreement will state how cancellations are treated, what unusual complexity means, and what happens with work outside the standard California residential scope.
+
+## Coverage
+- California (State): Standard California residential sales are the in-scope transaction type.
+- Fresno (City): Central Valley residential files, coordinated against the California deadline policy pack.
+- Sacramento (City): Sacramento-area residential files, same checklist template and audit trail.
+- Bakersfield (City): Kern County residential files with the financing conditional applied automatically.
+- Modesto (City): Stanislaus County residential files under the same coordinator workflow.
+- San Jose (City): Bay Area residential files, coordinated on the same seven-state workflow.
+- Los Angeles (City): LA County residential files with human gates at file acceptance.
+- San Diego (City): San Diego County residential files under the same closing handoff process.
+
+## Blog
+- [What a transaction coordinator is actually accountable for](https://davidmschy.github.io/genii-gtm-preview/niche-sites/tc/blog/what-a-transaction-coordinator-is-accountable-for/): The seven workflow states, the 17 task codes and the audit trail that sit behind a coordinated California residential file — and which parts of the job stay with a licensed human.
+- [How deadlines are computed on a California file](https://davidmschy.github.io/genii-gtm-preview/niche-sites/tc/blog/how-deadlines-are-computed-on-a-california-file/): 9 base deadlines plus the financing conditional, each carrying the contract clause or rule that produced the date — and why an unattributed deadline is a deadline nobody trusts.
+- [What a transaction coordinator costs, and what the price includes](https://davidmschy.github.io/genii-gtm-preview/niche-sites/tc/blog/what-a-transaction-coordinator-costs-and-what-it-includes/): $400 per closed transaction, no subscription and no onboarding fee — plus the licensing constraint that decides who can be sold to, and why an hourly rate is hard to compare.
