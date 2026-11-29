@@ -1,0 +1,41 @@
+# Genii Home Service Scheduling
+
+> Home service work is won and lost on the phone: the booking, the window, the arrival update, the invoice and the follow-up. Genii handles all of it against your service area and your availability — booking requests answered, arrival windows confirmed, the job followed up and the next visit scheduled where one is owed. You pay per completed job, and the customer keeps talking to your business.
+
+Home Service Scheduling is served at https://davidmschy.github.io/genii-gtm-preview/niche-sites/home-services. Audience: California home service businesses — plumbing, HVAC, electrical, appliance repair and general maintenance — that win and lose work in the gap between a booking request and a technician who turns up.
+
+## Pricing
+$75 per completed job. Charged for each job that is completed and logged against your record. A request that is booked and then cancelled is not charged. No subscription and no per-technician or per-dispatch charge. Due within 15 days of the monthly invoice; you may withhold and dispute within 30 days of delivery on the evidence.
+
+## What it includes
+- Request intake against your published service area and capacity.
+- Booking with a confirmed arrival window and the customer notifications that go with it.
+- Dispatch preparation and completion logging against the job record.
+- Follow-up after the job, with the next visit scheduled where one is owed.
+
+## What it does not include
+- Diagnosis, quotes, pricing, or any technical judgement about the work.
+- Licensed trade work, permits and inspections.
+- Payment collection, invoicing and dispatch of your technicians.
+- Any marketing or lead generation outreach to new customers.
+
+## Status
+- This has not yet run on a live client business. The intake rules, the booking logic and the job record are verified on synthetic service businesses; the first real business is the pilot.
+- The scheduling rules, the intake criteria and the claims used in customer messages have not yet been reviewed by an attorney. The approval gates are built to hold until that review lands.
+- Today Genii staff carry out the scheduling work; the system records it, checks it and proves it, and the dispatch decision stays with a person at your business.
+- Terms still being written before the first month: the engagement agreement will state how a job cancelled after dispatch is treated and how a recurring service plan is scheduled.
+
+## Coverage
+- California (State): California home service requests are the in-scope request type.
+- Fresno (City): Central Valley service areas filtered at intake against your published area.
+- Bakersfield (City): Kern County requests booked against real capacity.
+- Sacramento (City): Sacramento-area requests with a confirmed arrival window.
+- Modesto (City): Stanislaus County requests with completion logged against the job.
+- San Jose (City): Bay Area requests with follow-up and the next visit scheduled.
+- Los Angeles (City): LA County requests with dispatch confirmed by a person at your business.
+- San Diego (City): San Diego County requests with the same job record format.
+
+## Blog
+- [An arrival window is worth more than a promise](https://davidmschy.github.io/genii-gtm-preview/niche-sites/home-services/blog/an-arrival-window-is-worth-more-than-a-promise/): Customers do not mind waiting. They mind not knowing. What a confirmed window changes about the day.
+- [Stopping the booked-but-cancelled job](https://davidmschy.github.io/genii-gtm-preview/niche-sites/home-services/blog/stopping-the-booked-but-cancelled-job/): A cancellation costs a dispatch, a technician's day and a customer. How to catch it before the day starts.
+- [What a recurring service visit is really worth](https://davidmschy.github.io/genii-gtm-preview/niche-sites/home-services/blog/what-a-recurring-visit-is-really-worth/): A maintenance plan is not a discount. It is a scheduled relationship, and it has to be scheduled properly to be worth anything.
