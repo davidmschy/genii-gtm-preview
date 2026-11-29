@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genii &mdash; the outcome marketplace for real estate work</title>
+<meta name="description" content="The Genii marketplace hires work by its outcome: transaction coordination, marketing and lead generation, and appointments. Every role is hired the way you would hire a person, and priced on the result rather than the hour.">
+<style>
+  :root{
+    --forest:#2F4A3D;
+    --forest-deep:#22382D;
+    --forest-ink:#182720;
+    --ivory:#F4EFE1;
+    --ivory-soft:#FAF6EA;
+    --panel:#FFFDF6;
+    --ink:#1C2921;
+    --muted:#47584D;
+    --line:rgba(47,74,61,.16);
+    --line-strong:rgba(47,74,61,.28);
+    --moss:#35614A;
+    --gold:#B98A44;
+    --gold-soft:#F3E8D2;
+    --radius:16px;
+    --maxw:1140px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.62;
+  }
+  ::selection{background:var(--forest);color:var(--ivory)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+  /* ---------------- header ---------------- */
+  header.site{
+    position:sticky;top:0;z-index:20;
+    background:rgba(244,239,225,.88);
+    -webkit-backdrop-filter:saturate(1.4) blur(12px);
+    backdrop-filter:saturate(1.4) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:12px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--forest)}
+  .brand svg{display:block;width:34px;height:34px}
+  .wordmark{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-0.02em;line-height:1}
+  nav.site{display:flex;gap:22px;flex-wrap:wrap}
+  nav.site a{
+    color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:550;
+    letter-spacing:.005em;transition:color .15s ease;
+  }
+  nav.site a:hover{color:var(--forest)}
+
+  /* ---------------- buttons ---------------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--forest);color:var(--ivory);
+    text-decoration:none;font-weight:600;font-size:15.5px;
+    padding:12px 22px;border-radius:999px;border:1px solid var(--forest);
+    transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+    box-shadow:0 1px 0 rgba(24,39,32,.25);
+    white-space:nowrap;
+  }
+  .btn:hover{background:var(--forest-deep);transform:translateY(-1px);box-shadow:0 6px 18px -6px rgba(24,39,32,.45)}
+  .btn:active{transform:translateY(0)}
+  .btn.ghost{background:transparent;color:var(--forest);border-color:rgba(47,74,61,.5);box-shadow:none}
+  .btn.ghost:hover{background:rgba(47,74,61,.07);box-shadow:none}
+  .btn.small{padding:9px 18px;font-size:14.5px}
+  .btn.light{background:var(--ivory);color:var(--forest-ink);border-color:var(--ivory)}
+  .btn.light:hover{background:#fff;color:var(--forest-ink)}
+
+  /* ---------------- hero ---------------- */
+  .hero{
+    position:relative;overflow:hidden;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(1100px 520px at 88% -10%, rgba(62,107,82,.16), transparent 62%),
+      radial-gradient(700px 420px at -8% 8%, rgba(185,138,68,.10), transparent 60%),
+      var(--ivory);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(47,74,61,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(47,74,61,.05) 1px, transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(900px 480px at 70% 0%, #000 0%, transparent 78%);
+    mask-image:radial-gradient(900px 480px at 70% 0%, #000 0%, transparent 78%);
+  }
+  .hero-grid{position:relative;display:grid;gap:40px;align-items:center;padding-top:52px;padding-bottom:56px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--moss);margin:0 0 16px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--moss);display:inline-block}
+  h1{
+    font-family:var(--serif);
+    text-wrap:balance;
+    font-size:clamp(34px,7.2vw,60px);
+    line-height:1.06;letter-spacing:-0.028em;font-weight:700;
+    color:var(--forest-ink);
+    margin:0 0 18px;max-width:14ch;
+  }
+  h1 em{font-style:italic;color:var(--moss)}
+  .lede{font-size:clamp(17px,2.2vw,19.5px);color:var(--muted);max-width:58ch;margin:0 0 26px}
+  .lede strong{color:var(--forest-ink);font-weight:650}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .under{font-size:14.5px;color:#3D4E43;font-weight:500;margin:0;display:flex;align-items:center;gap:9px}
+  .under svg{flex:0 0 auto}
+
+  .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1)}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}}
+  @media (prefers-reduced-motion:reduce){.rise{animation:none}}
+
+  /* ---------------- hero product mock ---------------- */
+  .mock-wrap{position:relative}
+  .mock{
+    position:relative;
+    background:linear-gradient(160deg,#243A2F 0%, var(--forest-ink) 78%);
+    border:1px solid rgba(244,239,225,.14);
+    border-radius:20px;
+    box-shadow:0 32px 64px -36px rgba(24,39,32,.45), 0 2px 0 rgba(244,239,225,.06) inset;
+    color:#E9E4D4;
+    padding:0 0 16px;
+    overflow:hidden;
+  }
+  .mock-bar{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid rgba(244,239,225,.1)}
+  .dot{width:9px;height:9px;border-radius:50%;background:rgba(244,239,225,.22)}
+  .mock-title{margin-left:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:rgba(233,228,212,.72)}
+  .mock-head{padding:18px 18px 6px}
+  .mock-head h3{margin:0;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.01em;color:#F4EFE1}
+  .mock-head .sub{font-size:12.5px;color:rgba(233,228,212,.72);font-family:var(--mono);letter-spacing:.02em}
+  .mock-list{list-style:none;margin:10px 8px 0;padding:0}
+  .mock-list li{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px}
+  .mock-list li + li{margin-top:2px}
+  .mock-list li.hot{background:rgba(244,239,225,.06);outline:1px solid rgba(244,239,225,.09)}
+  .tick-ico{
+    flex:0 0 auto;width:22px;height:22px;border-radius:8px;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:rgba(111,165,130,.16);color:#8FC7A0;
+  }
+  .tick-ico.dim{background:rgba(233,228,212,.08);color:rgba(233,228,212,.68)}
+  .mock-task{font-size:14px;font-weight:550;color:#EDE8D8;flex:1 1 auto;min-width:0}
+  .mock-task small{display:block;font-weight:400;font-size:12px;color:rgba(233,228,212,.68)}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;
+    border-radius:999px;padding:4px 10px;line-height:1.4;white-space:nowrap;
+  }
+  .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .chip.done{color:#8FC7A0;background:rgba(111,165,130,.14)}
+  .chip.review{color:#E4C07E;background:rgba(185,138,68,.18)}
+  .chip.queue{color:#A9B7AE;background:rgba(233,228,212,.1)}
+  .mock-note{
+    margin:12px 16px 0;padding:11px 13px;border-radius:12px;
+    background:rgba(111,165,130,.1);border:1px solid rgba(111,165,130,.22);
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .mock-note p{margin:0;font-size:12.5px;line-height:1.5;color:rgba(233,228,212,.78)}
+  .mock-note b{color:#BFE0C9;font-weight:650}
+
+  /* ---------------- sections ---------------- */
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  .sec-head{max-width:720px;margin-bottom:32px}
+  h2{
+    font-family:var(--serif);
+    text-wrap:balance;
+    font-size:clamp(27px,4.4vw,40px);
+    line-height:1.12;letter-spacing:-0.022em;font-weight:700;
+    color:var(--forest-ink);margin:0 0 12px;
+  }
+  .lead{font-size:17.5px;color:var(--muted);max-width:64ch;margin:0}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{
+    background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--radius);
+    padding:22px;box-shadow:0 1px 2px rgba(24,39,32,.06),0 10px 26px -18px rgba(24,39,32,.25);
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(24,39,32,.35)}
+  .card h3{font-family:var(--serif);font-size:19px;margin:0 0 7px;letter-spacing:-.012em;color:var(--forest-ink)}
+  .card p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
+  .card .num{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--moss);
+    display:block;margin-bottom:12px;text-transform:uppercase;
+  }
+  .card .price{
+    display:inline-block;margin-top:12px;font-family:var(--mono);font-size:12px;
+    letter-spacing:.04em;color:var(--forest);background:var(--gold-soft);
+    border:1px solid rgba(185,138,68,.4);border-radius:999px;padding:5px 12px;font-weight:650;
+  }
+  .card .soon{
+    display:inline-block;margin-top:12px;font-family:var(--mono);font-size:11px;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+    border:1px dashed var(--line-strong);border-radius:999px;padding:5px 12px;font-weight:600;
+  }
+  .cat{display:flex;gap:14px;align-items:flex-start}
+  .cat svg{flex:0 0 auto;margin-top:2px;color:var(--moss)}
+  .cat h3{margin-bottom:4px}
+
+  .steps{display:grid;gap:14px;counter-reset:s}
+  .step{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;display:grid;gap:8px;
+  }
+  .step .kick{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--moss);font-weight:600}
+  .step h3{font-family:var(--serif);font-size:20px;margin:0;letter-spacing:-.012em;color:var(--forest-ink)}
+  .step p{margin:0;color:var(--muted);font-size:15.5px;max-width:70ch}
+
+  .note{
+    background:#EAE6D2;border:1px solid var(--line-strong);border-radius:var(--radius);
+    padding:20px 22px;margin-top:24px;
+  }
+  .note p{margin:0 0 8px;color:var(--ink);font-size:15.5px}
+  .note p:last-child{margin:0}
+
+  .callout{
+    margin-top:30px;border-radius:var(--radius);padding:24px 26px;
+    background:var(--forest);color:var(--ivory);
+    display:grid;gap:8px;position:relative;overflow:hidden;
+  }
+  .callout::after{
+    content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle, rgba(244,239,225,.14), transparent 70%);
+  }
+  .callout h3{font-family:var(--serif);font-size:20px;margin:0;color:var(--ivory);letter-spacing:-.01em}
+  .callout p{margin:0;color:rgba(244,239,225,.85);font-size:15.5px;max-width:70ch}
+
+  .gate{
+    background:var(--gold-soft);border:2px dashed var(--gold);
+    border-radius:var(--radius);padding:22px 24px;margin-top:24px;
+  }
+  .gate .tag{
+    display:inline-block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+    background:#7A5410;color:#fff;border-radius:999px;padding:5px 12px;font-weight:700;margin-bottom:14px;
+  }
+  .gate p{margin:0 0 10px;color:#4A3408;font-size:15.5px;max-width:72ch}
+  .gate p:last-child{margin:0}
+
+  .list{margin:0;padding:0;list-style:none;max-width:780px}
+  .list li{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:15.5px}
+  .list li:last-child{border-bottom:0}
+  .list .dash{color:var(--moss);font-weight:700;flex:0 0 auto}
+
+  /* ---------------- pricing ---------------- */
+  .price-grid{display:grid;gap:16px}
+  .price-card{
+    background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--radius);
+    padding:24px;display:grid;gap:10px;align-content:start;
+  }
+  .price-card .tagline{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--moss)}
+  .price-card h3{font-family:var(--serif);font-size:21px;margin:0;color:var(--forest-ink)}
+  .price-card .amount{font-family:var(--serif);font-size:30px;line-height:1.15;color:var(--forest-ink);letter-spacing:-.02em}
+  .price-card .amount small{display:block;font-family:var(--sans);font-size:13.5px;color:var(--muted);letter-spacing:0;margin-top:6px;font-weight:500}
+  .price-card p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+  .price-card ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .price-card li{margin-bottom:5px}
+  .price-card .flag{
+    display:inline-block;align-self:start;font-family:var(--mono);font-size:10.5px;
+    letter-spacing:.08em;text-transform:uppercase;color:#7A5410;background:var(--gold-soft);
+    border:1px solid rgba(185,138,68,.45);border-radius:999px;padding:4px 10px;font-weight:650;
+  }
+  .price-card .flag.neutral{color:var(--muted);background:transparent;border:1px dashed var(--line-strong)}
+
+  /* ---------------- proof placeholders ---------------- */
+  .proof{border:2px dashed var(--gold);background:var(--gold-soft);border-radius:var(--radius);padding:22px 24px}
+  .proof .tag{
+    display:inline-block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+    background:#7A5410;color:#fff;border-radius:999px;padding:5px 12px;font-weight:700;margin-bottom:14px;
+  }
+  .proof p{margin:0 0 10px;color:#4A3408;font-size:15px;max-width:74ch}
+  .proof p:last-child{margin:0}
+  .proof-grid{display:grid;gap:14px;margin-top:18px}
+  .proof-slot{
+    background:rgba(255,253,246,.72);border:1px dashed rgba(122,84,16,.5);border-radius:12px;padding:16px;
+  }
+  .proof-slot h4{margin:0 0 6px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7A5410}
+  .proof-slot p{margin:0;font-size:14.5px;color:#4A3408}
+
+  /* ---------------- FAQ ---------------- */
+  details{border-top:1px solid var(--line);padding:16px 0;max-width:780px}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;font-weight:600;font-size:17px;font-family:var(--serif);letter-spacing:-.008em;color:var(--forest-ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:var(--sans);font-weight:400;font-size:22px;color:var(--moss);transition:transform .18s ease}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin:10px 0 0;color:var(--muted);max-width:68ch;font-size:15.5px}
+
+  /* ---------------- cross links ---------------- */
+  .crosslinks{display:grid;gap:12px}
+  .crosslink{
+    display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line-strong);
+    border-radius:var(--radius);padding:18px 20px;transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .crosslink:hover{transform:translateY(-2px);box-shadow:0 16px 34px -24px rgba(24,39,32,.4)}
+  .crosslink .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--moss);display:block;margin-bottom:5px}
+  .crosslink .name{font-family:var(--serif);font-size:18px;color:var(--forest-ink);display:block;margin-bottom:4px}
+  .crosslink .desc{font-size:14.5px;color:var(--muted);display:block}
+
+  /* ---------------- CTA band ---------------- */
+  .cta-band{
+    background:
+      radial-gradient(900px 400px at 85% -20%, rgba(111,165,130,.18), transparent 65%),
+      linear-gradient(170deg, var(--forest) 0%, var(--forest-ink) 90%);
+    color:var(--ivory);border-bottom:0;
+  }
+  .cta-band .eyebrow{color:#9DC3A8}
+  .cta-band .eyebrow::before{background:#9DC3A8}
+  .cta-band h2{color:var(--ivory)}
+  .cta-band .lead{color:rgba(244,239,225,.75)}
+  .cta-band .split{display:grid;gap:30px;margin-top:8px}
+  .form{
+    background:var(--ivory-soft);color:var(--ink);border-radius:20px;padding:24px;
+    border:1px solid rgba(244,239,225,.2);
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.5);
+  }
+  label{display:block;font-size:13.5px;font-weight:650;margin:0 0 6px;color:var(--forest-ink)}
+  input,select,textarea{
+    width:100%;font:inherit;font-size:15.5px;padding:11px 13px;
+    border:1px solid var(--line-strong);border-radius:10px;
+    background:#fff;color:var(--ink);margin:0 0 14px;
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--moss);outline-offset:1px;border-color:var(--moss)}
+  textarea{min-height:88px;resize:vertical}
+  .confirmation{display:none;border:1px solid #BFD6C5;background:#E4EEE6;border-radius:10px;padding:13px 15px;margin:0 0 14px;font-size:14.5px;color:var(--forest-deep);white-space:pre-wrap}
+  .confirmation.show{display:block}
+  .form .btn{width:100%;margin-top:2px}
+  .fine{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+  .after h3{font-family:var(--serif);font-size:22px;margin:0 0 12px;color:var(--ivory);letter-spacing:-.01em}
+  .after p{color:rgba(244,239,225,.78);font-size:15.5px;margin:0 0 14px;max-width:52ch}
+  .after .seal{
+    display:inline-flex;align-items:center;gap:10px;margin-top:6px;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:#9DC3A8;border:1px solid rgba(157,195,168,.35);border-radius:999px;padding:8px 15px;
+  }
+  .after .badge{
+    display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:#E4C07E;border:1px solid rgba(228,192,126,.4);border-radius:999px;padding:5px 12px;margin-bottom:12px;
+  }
+
+  footer.site{padding:40px 0 52px;background:var(--forest-ink);color:rgba(244,239,225,.72)}
+  footer.site .brand{color:var(--ivory)}
+  footer.site .foot-grid{display:grid;gap:22px}
+  footer.site p{font-size:13.5px;max-width:76ch;margin:0;color:rgba(244,239,225,.6)}
+  footer.site .tagline{font-size:15px;color:rgba(244,239,225,.85);font-family:var(--serif);font-style:italic}
+  footer.site a{color:#9DC3A8}
+
+  /* ---------------- responsive ---------------- */
+  @media (min-width:960px){
+    .hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:52px;padding-top:76px;padding-bottom:76px}
+    .cta-band .split{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+    footer.site .foot-grid{grid-template-columns:auto 1fr;align-items:start;gap:56px}
+    .price-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .proof-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .crosslinks{grid-template-columns:repeat(3,minmax(0,1fr))}
+    section{padding:72px 0}
+  }
+  @media (max-width:959px){
+    .mock{max-width:560px;margin:0 auto}
+  }
+  @media (max-width:760px){
+    nav.site{display:none}
+    section{padding:48px 0}
+    .hero-grid{padding-top:44px;padding-bottom:48px;gap:34px}
+    .g2,.g3{grid-template-columns:1fr}
+    .actions .btn{flex:1 1 auto}
+    .card{padding:20px}
+    .step{padding:20px 22px}
+    h1{max-width:100%}
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="https://geniinow.com/" aria-label="Genii home">
+      <svg viewBox="0 0 48 48" role="img" aria-label="Genii house mark" focusable="false">
+        <path d="M24 5 45 21v19a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V21Z" fill="#2F4A3D" stroke="#2F4A3D" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M29.9 25A8.2 8.2 0 1 0 29.9 37" fill="none" stroke="#F4EFE1" stroke-width="3.7" stroke-linecap="round"/>
+        <path d="M24 31h7" fill="none" stroke="#F4EFE1" stroke-width="3.7" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">genii</span>
+    </a>
+    <nav class="site" aria-label="Page sections">
+      <a href="https://tc.geniinow.com/">Transaction coordinator</a>
+      <a href="https://marketing.geniinow.com/">Marketing &amp; leads</a>
+      <a href="https://appointments.geniinow.com/">Appointments</a>
+      <a href="#apply">Apply</a>
+    </nav>
+    <a class="btn small" href="#apply">Apply</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow rise d1">The outcome marketplace</p>
+        <h1 class="rise d2">Hire the work, <em>not the software.</em></h1>
+        <p class="lede rise d3">Every role in the Genii marketplace is hired the way you would hire a person &mdash; for a defined outcome, under a written agreement, with the price tied to the result. The transaction coordinator is priced publicly at <strong>$400 per closed transaction</strong>. The demand-side roles are priced per engagement, because their price depends on your market and your deal flow.</p>
+        <div class="actions rise d4">
+          <a class="btn" href="#apply">Talk to Genii</a>
+          <a class="btn ghost" href="#related">See the roles</a>
+        </div>
+        <p class="under rise d5">
+          <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 5v6l-6 3.5L2 11V5Z" fill="none" stroke="#3E6B52" stroke-width="1.4" stroke-linejoin="round"/><path d="m5.4 8 1.8 1.8 3.4-3.6" fill="none" stroke="#3E6B52" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          You buy the outcome. Nothing to install, no seat to license, no hourly meter running in the background.
+        </p>
+      </div>
+
+      <div class="mock-wrap rise d3" aria-hidden="true">
+        <div class="mock">
+          <div class="mock-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="mock-title">genii / marketplace</span>
+          </div>
+          <div class="mock-head">
+            <h3>Roles priced by outcome</h3>
+            <span class="sub">one written agreement per role</span>
+          </div>
+          <ul class="mock-list">
+<li><span class="tick-ico"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6.2 2.6 2.6L10 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mock-task">Transaction coordinator &mdash; listing or buyer escrow<small>file opened, timeline built from the executed contract</small></span><span class="chip done">Done</span></li>
+<li class="hot"><span class="tick-ico dim"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="mock-task">Marketing and lead generation<small>campaign released, qualification rules in writing</small></span><span class="chip review">In progress</span></li>
+<li><span class="tick-ico dim"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="mock-task">Appointments<small>slots checked against real availability</small></span><span class="chip queue">Queued</span></li>
+<li><span class="tick-ico dim"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="mock-task">Next role<small>published with its outcome and price before it can be hired</small></span><span class="chip queue">Queued</span></li>
+          </ul>
+          <div class="mock-note">
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style="flex:0 0 auto;margin-top:1px"><circle cx="8" cy="8" r="6.4" fill="none" stroke="#8FC7A0" stroke-width="1.5"/><path d="M8 4.8v3.4l2.2 1.6" fill="none" stroke="#8FC7A0" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <p><b>Genii moved this forward.</b> Every role runs on the same pattern: a defined outcome, a written agreement, a recorded acceptance, and a price that only fires when the outcome lands.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How the marketplace works</p>
+        <h2>A role you hire, not a seat you license.</h2>
+        <p class="lead">Each role publishes the outcome it is responsible for before it can be hired. You hire the role, it does the work, and the invoice follows the result &mdash; not a timer, and not a promise.</p>
+      </div>
+      <div class="grid g3">
+<article class="card">
+<span class="num">Outcome first</span>
+<h3>Every role declares its outcome</h3>
+<p>A complete transaction file, a qualified lead handed to a named human, a confirmed appointment. The outcome is written before the price is.</p>
+</article>
+<article class="card">
+<span class="num">Per result</span>
+<h3>You pay when the result lands</h3>
+<p>Outcome pricing, not hourly pricing. Where a price is per unit it is attached to a unit you can verify, and where it is a share it is agreed in writing first.</p>
+</article>
+<article class="card">
+<span class="num">Human gates</span>
+<h3>Licensed decisions stay human</h3>
+<p>Contract terms, signatures, money movement and licensed review stay with the people licensed to make them. The role prepares each decision and records the approval.</p>
+</article>
+<article class="card">
+<span class="num">Recorded</span>
+<h3>Every step is evidenced</h3>
+<p>Requests, assignments, decisions, documents and deadlines live in one record with provenance, so the state of the work can be shown rather than asserted.</p>
+</article>
+<article class="card">
+<span class="num">Boundaried</span>
+<h3>Scope and failure are both bounded</h3>
+<p>Every role states what it does not do and what happens when it does not deliver. Failure is a defined case, not a negotiation.</p>
+</article>
+<article class="card">
+<span class="num">Yours</span>
+<h3>Your client relationship stays yours</h3>
+<p>Client records and relationships stay under your control. Where a client comes to you through the Genii network, that relationship is Genii&rsquo;s, and we say so plainly.</p>
+</article>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The pattern</p>
+        <h2>The same five steps, whatever the role.</h2>
+        <p class="lead">Roles differ in what they produce. The way you hire them does not.</p>
+      </div>
+      <div class="steps">
+<article class="step"><span class="kick">Step one</span><h3>You describe the work</h3><p>The file, the market, the calendar, or the pipeline. If a role does not fit what you describe, we say so rather than selling it.</p></article>
+<article class="step"><span class="kick">Step two</span><h3>We agree the outcome and the price in writing</h3><p>The outcome, the price, the payment trigger, what is excluded, and what happens if it does not land. You see the language before you sign anything.</p></article>
+<article class="step"><span class="kick">Step three</span><h3>The role runs under supervision</h3><p>Administrative and demand-side work performed under the direction of the person or business licensed to own it.</p></article>
+<article class="step"><span class="kick">Step four</span><h3>Humans stay on the gates</h3><p>Signatures, contract terms, money movement and licensed review stay with the people who own them. Each approval is recorded.</p></article>
+<article class="step"><span class="kick">Step five</span><h3>The invoice follows the result</h3><p>Payment is raised only when the outcome is evidenced and accepted. A failed outcome is not billed.</p></article>
+      </div>
+      <div class="note">
+<p><strong>This role is in development. Its definition is complete and reviewed, but no runtime is deployed: nothing has been sold, hired or run on a live file.</strong> The price, the scope and the payment trigger are set in a written agreement before the work starts.</p><p>Nothing on this page is a guarantee of results, a commitment of funding, or an offer of a specific percentage.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Pricing</p>
+        <h2>One public price today. Everything else agreed in writing.</h2>
+        <p class="lead">The transaction coordinator has an unambiguous outcome, so its price is public. The demand-side roles touch markets, licences and arrangements that differ by partner and by state, so their pricing is set in the written agreement before the work begins.</p>
+      </div>
+      <div class="price-grid">
+<article class="price-card">
+<span class="tagline">Transaction coordinator</span>
+<h3>Priced per closed transaction</h3>
+<p class="amount">$400<small>per closed transaction</small></p>
+<p>One price, tied to the closing, invoiced when the deal closes. Nothing to install and no seat to license.</p>
+<ul>
+<li>No charge if the transaction does not close.</li>
+<li>No charge if the final file package is not accepted.</li>
+</ul>
+<span class="flag">Public price</span>
+</article>
+<article class="price-card">
+<span class="tagline">Marketing and lead generation</span>
+<h3>Campaign fee and/or an agreed share</h3>
+<p class="amount">Per engagement<small>set in the written agreement</small></p>
+<p>A per-campaign fee, a per-lead fee for your market, and/or an agreed percentage of eligible closed deals or revenue. The combination is configured per contract so there is no undisclosed double billing.</p>
+<ul>
+<li>No Genii percentage rate is published.</li>
+<li>Customer-funded ad budgets are tracked separately.</li>
+</ul>
+<span class="flag neutral">Agreed per contract</span>
+</article>
+<article class="price-card">
+<span class="tagline">Appointments</span>
+<h3>Typically a negotiated share</h3>
+<p class="amount">Negotiated<small>per engagement, no published rate</small></p>
+<p>An appointment carries more value than a lead, so it is usually priced as an agreed percentage of the closed deal it is attributed to, with the attribution rule written into the agreement.</p>
+<ul>
+<li>No rate is set and none is published.</li>
+<li>No charge for an unconfirmed or unattributed appointment.</li>
+</ul>
+<span class="flag neutral">Negotiated</span>
+</article>
+      </div>
+      <div class="note">
+<p><strong>Advertising budgets you spend are your marketing costs, not Genii revenue.</strong> Customer-funded ad budgets are tracked separately from Genii fees and revenue, and are never booked as a Genii fee.</p><p>Nothing on this page is a guarantee of results, a commitment of funding, or an offer of a specific percentage.</p><p>The price, the scope and the payment trigger are set in a written agreement before the work starts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">What we can and cannot show you</p>
+        <h2>Proof section, kept empty until it is real.</h2>
+      </div>
+      <div class="proof">
+        <span class="tag">Placeholder &mdash; no verified results published yet</span>
+        <p>This section is a placeholder. Genii does not publish customer logos, testimonials, rankings, or performance statistics for this role, because no verified results exist to publish yet. When a verified result exists it is added here with its source, and until then this box stays visibly empty. No number below is a claim about your outcome.</p>
+        <div class="proof-grid">
+<div class="proof-slot"><h4>Placeholder &mdash; client result</h4><p>Reserved for one named client outcome, with the source and the date. Empty on purpose until a real result can be evidenced.</p></div>
+<div class="proof-slot"><h4>Placeholder &mdash; outcome evidence</h4><p>Reserved for the recorded acceptance record of a delivered outcome: what was produced, who accepted it, and when.</p></div>
+<div class="proof-slot"><h4>Placeholder &mdash; service area</h4><p>Reserved for the markets and trades actually served. It stays blank rather than implying coverage that does not exist.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="legal">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Compliance and legal scope</p>
+        <h2>What these roles may do is limited by law, not only by contract.</h2>
+      </div>
+      <ul class="list">
+<li><span class="dash" aria-hidden="true">&mdash;</span><span>Genii performs coordination, marketing and scheduling work as a vendor to your business. It does not negotiate price or terms, does not represent buyers or sellers, does not hold or move money, and does not perform licensed acts.</span></li>
+<li><span class="dash" aria-hidden="true">&mdash;</span><span>Not every form of referral, brokerage, or settlement revenue share is legally permitted in every jurisdiction. Those arrangements are reviewed before they are used.</span></li>
+<li><span class="dash" aria-hidden="true">&mdash;</span><span>An LLM never decides who receives a lead, what it is priced at, or which arrangement is legal. Those run on written policy, licensing checks, consent and geography rules.</span></li>
+<li><span class="dash" aria-hidden="true">&mdash;</span><span>Where we receive a client through the Genii network, that relationship is Genii&rsquo;s. We tell you plainly when it is, and we do not spread your information across unrelated providers.</span></li>
+      </ul>
+      <div class="gate">
+        <span class="tag">Attorney gate &mdash; unresolved</span>
+<p><strong>Placeholder for legal review.</strong> Where a partner arrangement would pay Genii for a referral, brokerage activity, or a settlement service, the structure is drafted and reviewed by counsel before it is offered in an agreement.</p><p><strong>Do not publish this page with this section unresolved.</strong> Counsel must confirm the permitted structures, the disclosure and consent language, and the settlement wording before a single partner agreement uses a revenue share.</p><p><em>Reviewer note: this block is deliberately visible and labelled. It is the attorney gate carried by the parent GTM page.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Questions worth answering first</p>
+        <h2>Before you hire.</h2>
+      </div>
+<details><summary>Do I have to buy software first?</summary><p>No. You hire a role as a service on live work. There is nothing to install, no seat to license and no subscription.</p></details>
+<details><summary>Can my AI agent hire from the marketplace?</summary><p>Yes. The marketplace is built so AI agents can hire roles the same way people do, under the same written policy, with the same recorded approvals and the same outcome-based settlement.</p></details>
+<details><summary>What happens if the outcome does not land?</summary><p>Every role states its no-charge conditions in the agreement, and payment is raised only when the outcome is evidenced and accepted. A failed outcome is not billed.</p></details>
+<details><summary>Will you quote me a percentage before we talk?</summary><p>No. Where a share is part of the price, it is set in the written agreement after we understand the market and the deal flow, because an unexamined share is how double billing happens.</p></details>
+<details><summary>Are these roles available right now?</summary><p>Not yet. Each role is in development, with its definition complete and reviewed. We will tell you honestly whether a role is ready for your work when you ask.</p></details>
+    </div>
+  </section>
+
+  <section id="related">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The niche pages</p>
+        <h2>One page per role, all the same house style.</h2>
+        <p class="lead">Each role has its own landing page so the message matches the work you are actually trying to hire. This network sits alongside the main Genii site at geniinow.com &mdash; it does not replace it.</p>
+      </div>
+      <div class="crosslinks">
+<a class="crosslink" href="https://tc.geniinow.com/"><span class="kicker">Niche page</span><span class="name">AI Transaction Coordinator</span><span class="desc">Contract to close on listings and buyer escrows. $400 per closed transaction.</span></a>
+<a class="crosslink" href="https://marketing.geniinow.com/"><span class="kicker">Niche page</span><span class="name">Marketing and lead generation</span><span class="desc">Campaign fee and/or an agreed share of eligible closed deals or revenue, with your ad budget kept separate.</span></a>
+<a class="crosslink" href="https://appointments.geniinow.com/"><span class="kicker">Niche page</span><span class="name">Appointments</span><span class="desc">Confirmed appointments priced as a negotiated share of the deal they are attributed to.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply" class="cta-band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Next step</p>
+        <h2>Apply to hire a Genii role.</h2>
+        <p class="lead">Tell us about the work you want covered. We will come back with whether a role fits, and what hiring it looks like on paper.</p>
+      </div>
+      <div class="split">
+        <form class="form" id="apply-form">
+          <p id="apply-confirm" class="confirmation" role="status"></p>
+          <label for="apply-name">Name</label>
+          <input id="apply-name" name="name" type="text" autocomplete="name" required>
+          <label for="apply-business">Business</label>
+          <input id="apply-business" name="business" type="text" autocomplete="organization" required>
+          <label for="apply-email">Email</label>
+          <input id="apply-email" name="email" type="email" autocomplete="email" required>
+          <label for="apply-market">Market or service area</label>
+          <input id="apply-market" name="market" type="text" autocomplete="address-level2">
+          <label for="apply-role">What you want to hire</label>
+          <select id="apply-role" name="role">
+            <option>Transaction coordination</option>
+            <option>Marketing and lead generation</option>
+            <option>Appointments</option>
+            <option>More than one role</option>
+            <option>Not sure yet</option>
+          </select>
+          <label for="apply-note">Anything else</label>
+          <textarea id="apply-note" name="note" placeholder="The file, the market, the calendar, and what a good outcome looks like for you."></textarea>
+          <button class="btn" type="submit">Send my application</button>
+          <p class="fine">This form prepares your application and copies it to your clipboard so you can send it to your Genii contact. Nothing is submitted anywhere else, and this page makes no network request of its own.</p>
+        </form>
+        <div class="after">
+          <span class="badge">In development</span>
+          <h3>What happens after you apply</h3>
+<p>We read it. We look at the work, the market and who supervises it. Then we tell you plainly whether a role fits, what hiring it looks like on paper, and what the written agreement says &mdash; including exactly what happens if the outcome does not land.</p><p>Nothing on this page is a guarantee of results, a commitment of funding, or an offer of a specific percentage.</p>
+          <span class="seal">
+            <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 5v6l-6 3.5L2 11V5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m5.4 8 1.8 1.8 3.4-3.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Read by a person &middot; answered in writing
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="https://geniinow.com/" aria-label="Genii home" style="margin-bottom:14px">
+        <svg viewBox="0 0 48 48" role="img" aria-label="Genii house mark" focusable="false" width="30" height="30">
+          <path d="M24 5 45 21v19a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V21Z" fill="#F4EFE1" stroke="#F4EFE1" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M29.9 25A8.2 8.2 0 1 0 29.9 37" fill="none" stroke="#182720" stroke-width="3.7" stroke-linecap="round"/>
+          <path d="M24 31h7" fill="none" stroke="#182720" stroke-width="3.7" stroke-linecap="round"/>
+        </svg>
+        <span class="wordmark">genii</span>
+      </a>
+      <p class="tagline">The Genii role network — one page per role, hired by outcome.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+<p>This role is in development. Its definition is complete and reviewed, but no runtime is deployed: nothing has been sold, hired or run on a live file.</p><p>The compliance section on this page is marked as pending legal review and must be resolved before publication.</p>
+      <p><a href="https://www.geniinow.com/">Genii role network</a></p>
+      <p><a href="https://geniinow.com/">The main Genii site</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById("apply-form");
+    var box = document.getElementById("apply-confirm");
+    if (!form || !box) { return; }
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var data = new FormData(form);
+      var lines = [
+        "Genii marketplace application",
+        "Name: " + data.get("name"),
+        "Business: " + data.get("business"),
+        "Email: " + data.get("email"),
+        "Market: " + (data.get("market") || "not given"),
+        "Hiring: " + data.get("role"),
+        "Notes: " + (data.get("note") || "none")
+      ];
+      var summary = lines.join("\n");
+      var done = function () {
+        box.classList.add("show");
+        box.textContent = "Your application summary is on your clipboard. Send it to your Genii contact and we will take it from there.";
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).then(done, function () {
+          box.classList.add("show");
+          box.textContent = summary;
+        });
+      } else {
+        box.classList.add("show");
+        box.textContent = summary;
+      }
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genii Command Center</title>
+<style>
+:root{
+  --bg:#0a0d12; --panel:#10151d; --panel2:#141a24; --line:#1f2836; --line2:#28344a;
+  --txt:#d8dee8; --dim:#828fa3; --faint:#5a6678;
+  --gold:#dfb25f; --green:#4cc38a; --red:#e5636a; --amber:#e5a34c; --blue:#5ca8e5; --purple:#9d8ce5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:14px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;min-height:100vh}
+code,mono,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:var(--blue);text-decoration:none}
+/* ---------- sidebar ---------- */
+nav{width:218px;flex:0 0 218px;background:var(--panel);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .brand{font-weight:700;letter-spacing:.14em;font-size:12px;color:var(--gold);padding:4px 10px 2px}
+nav .sub{font-size:10px;color:var(--faint);letter-spacing:.08em;padding:0 10px 14px;border-bottom:1px solid var(--line);margin-bottom:10px}
+nav a.item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:6px;color:var(--dim);font-size:13px;cursor:pointer;user-select:none}
+nav a.item:hover{background:var(--panel2);color:var(--txt)}
+nav a.item.active{background:var(--panel2);color:var(--txt);box-shadow:inset 2px 0 0 var(--gold)}
+nav .dot{width:7px;height:7px;border-radius:50%;flex:0 0 7px}
+.dot.g{background:var(--green)}.dot.r{background:var(--red)}.dot.a{background:var(--amber)}.dot.b{background:var(--blue)}.dot.x{background:var(--faint)}
+/* ---------- main ---------- */
+main{flex:1;min-width:0;padding:0 26px 60px}
+header.top{position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 82%,transparent);padding:16px 0 14px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);margin-bottom:20px}
+header.top h1{font-size:17px;font-weight:650;letter-spacing:.02em}
+header.top .meta{font-size:11.5px;color:var(--dim)}
+.modepill{font-size:10px;letter-spacing:.1em;padding:3px 8px;border-radius:20px;border:1px solid var(--line2);color:var(--dim)}
+.modepill.full{color:var(--green);border-color:#1f4d38}
+.modepill.partial{color:var(--amber);border-color:#54401f}
+button.refresh{margin-left:auto;background:var(--panel2);border:1px solid var(--line2);color:var(--txt);padding:7px 14px;border-radius:7px;font-size:12.5px;cursor:pointer}
+button.refresh:hover{border-color:var(--gold);color:var(--gold)}
+section.page{display:none}
+section.page.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+h2.sec{font-size:15px;font-weight:650;margin:26px 0 4px;display:flex;align-items:center;gap:10px}
+h2.sec .tag{font-size:10px;letter-spacing:.1em;padding:2px 8px;border-radius:20px;border:1px solid var(--line2);color:var(--dim);font-weight:500}
+p.secdesc{color:var(--dim);font-size:12.5px;margin-bottom:14px;max-width:900px}
+/* ---------- cards & grids ---------- */
+.grid{display:grid;gap:12px}
+.grid.kpi{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:14px 0 6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .label{font-size:10.5px;letter-spacing:.09em;color:var(--faint);text-transform:uppercase}
+.kpi .value{font-size:21px;font-weight:650;margin-top:4px}
+.kpi .hint{font-size:11px;color:var(--dim);margin-top:3px}
+.value.gold{color:var(--gold)}.value.green{color:var(--green)}.value.red{color:var(--red)}.value.amber{color:var(--amber)}
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0 18px;font-size:12.8px}
+th{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel2)}
+td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#131926}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+/* ---------- pills & badges ---------- */
+.pill{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.06em;padding:2px 9px;border-radius:20px;border:1px solid}
+.pill.g{color:var(--green);border-color:#1f4d38;background:#0e2019}
+.pill.r{color:var(--red);border-color:#55262a;background:#231114}
+.pill.a{color:var(--amber);border-color:#54401f;background:#221a0e}
+.pill.b{color:var(--blue);border-color:#23425e;background:#0f1a26}
+.pill.x{color:var(--dim);border-color:var(--line2);background:var(--panel2)}
+.pill.p{color:var(--purple);border-color:#3c3560;background:#171426}
+.badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:5px}
+.badge.safe{color:var(--green);border:1px solid #1f4d38}
+.badge.david{color:var(--amber);border:1px solid #54401f}
+.badge.human{color:var(--blue);border:1px solid #23425e}
+.badge.counsel{color:var(--red);border:1px solid #55262a}
+/* ---------- alerts ---------- */
+.alert{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-left-width:3px;border-radius:8px;padding:11px 14px;margin:8px 0;font-size:12.8px}
+.alert .sev{font-size:9.5px;font-weight:700;letter-spacing:.1em;flex:0 0 62px;padding-top:2px}
+.alert.critical{border-left-color:var(--red)}.alert.critical .sev{color:var(--red)}
+.alert.high{border-left-color:var(--amber)}.alert.high .sev{color:var(--amber)}
+.alert.medium{border-left-color:var(--blue)}.alert.medium .sev{color:var(--blue)}
+.alert.info{border-left-color:var(--green)}.alert.info .sev{color:var(--green)}
+.alert .src{margin-left:auto;flex:0 0 auto;font-size:10.5px;color:var(--faint);align-self:center;max-width:260px;text-align:right}
+/* ---------- misc ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:11px;background:var(--panel2);border:1px solid var(--line2);border-radius:6px;padding:3px 9px;color:var(--dim)}
+.srcchip{font-size:10.5px;color:var(--faint);background:none;border:1px solid var(--line);border-radius:5px;padding:2px 8px}
+.truth{background:#16130c;border:1px solid #3a2f18;border-radius:8px;padding:11px 14px;font-size:12.5px;color:#d8c39a;margin:10px 0}
+.truth b{color:var(--gold)}
+.synth{background:#1a1216;border:1px solid #4a2430;color:#e0a3ad;border-radius:8px;padding:10px 14px;font-size:12px;letter-spacing:.04em;margin:10px 0;font-weight:600}
+.notmeasured{background:var(--panel);border:1px dashed var(--line2);border-radius:8px;padding:11px 14px;font-size:12.3px;color:var(--dim);margin:10px 0}
+.action{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px 15px;margin:8px 0}
+.action .body{flex:1}
+.action .t{font-weight:600;font-size:13px}
+.action .d{color:var(--dim);font-size:12.3px;margin-top:3px}
+.action .cmd{margin-top:7px;font-size:11.5px;background:#0b0f16;border:1px solid var(--line);border-radius:6px;padding:5px 9px;color:#9fb4d0}
+.action .blocked{font-size:11px;color:var(--red);margin-top:5px}
+details.srcdrawer{margin:6px 0 16px}
+details.srcdrawer summary{cursor:pointer;font-size:11.5px;color:var(--faint);letter-spacing:.06em}
+details.srcdrawer summary:hover{color:var(--dim)}
+.bar{height:6px;background:var(--panel2);border-radius:4px;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.foot{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--faint)}
+.kv{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;font-size:12.8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0 18px}
+.kv .k{color:var(--faint);font-size:11px;letter-spacing:.07em;text-transform:uppercase;padding-top:2px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media(max-width:1100px){.twocol{grid-template-columns:1fr}}
+@media(max-width:760px){nav{display:none}}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main>
+  <header class="top">
+    <h1>Genii Command Center</h1>
+    <span id="modepill" class="modepill"></span>
+    <span class="meta" id="gentime"></span>
+    <button class="refresh" id="refreshBtn" title="Reload state.json (works when served over HTTP). Authoritative refresh: node build_state.mjs">⟳ Refresh</button>
+  </header>
+  <div id="app"></div>
+  <div class="foot" id="foot"></div>
+</main>
+
+<script>
+/*__GENII_STATE_BEGIN__*/
+window.GENII_STATE = {"meta":{"generated_at":"2026-11-28T23:02:38.111Z","generator":"internal-dashboard/build_state.mjs","mode":"full","workspace":"/app/data/projects","guardrails":"Local reads only; no external calls, no spend, no production changes. Actions require approval and are never executed by the dashboard."},"company":{"owner":"David Schy (CEO)","team":["David Schy","Amber Schy","John Porter","Aryan","Rafael Divina","Michael Leongson"],"team_space":"genii.t1.agnt.gg — 2 of 3 seats used","round":{"target":"$5M seed","valuation":"$50M post (~10% dilution)","lead":"Ian Watt — met David + John Oct 21, 2026","delivered":"Pitch deck + investor memo delivered Oct 29, 2026","open_gaps":"Competition answer + investor value-add answer — still open","naming_flag":"Unrelated \"Genii\" company in market — trademark/domain clearance unconfirmed"},"pilot_price":"$400","revenue_discipline":"Every number labeled Realized / Contracted / Pipeline / Target","collected_revenue":"$3,056.87 — Forrest St ADU (Matt Loeffler), Stripe, Oct 23, 2026"},"platform":{"repo":"Genii-ai/genii-platform (private, TypeScript)","reviewed_at":"2026-10-23","main_head":"60a1ef7","ci":{"workflows":8,"runs":"2,585","latest_main":"success"},"live_release":"r-20261021-gcp-1ddd986","live_host":"GCP genii-prod-1","live_verified":"2026-10-21 16:16 UTC","drift":{"commits":59,"files":234},"blocker":{"issue":"#742","summary":"Homepage session cleanup purges genii_homepage_sessions on a 1-second loop from a pooled prod connection; mid-rehearsal restart violated the writers-stopped invariant. Promote did NOT complete."},"open_issues":209,"open_prs":{"count":4,"note":"#740/#739 are rebased duplicates of stale #587/#597"},"stale_branches":78,"deploy_access":"#695 — interactive GCP admin sign-in still required","backups":"#702 — backups/recovery/alerting open","nov_updates":{"main_read":"4a808e1a… (read Nov 20, 2026)","live_source":"aa1f637e2b57… · schema 157","ci_status":"Hosted GitHub Actions billing-dead — no CI signal until billing resolved","jev_blocker":"Jev market-intel allowed-set flaw — fix in flight as PR #865"},"jev":{"next_action":"fixBlocker (fix #742, re-attempt promote) — confidence 0.99","promote_readiness":"0.49 / 1.0 — split between definitely-unsafe (0.53) and risky (0.44)","first_release":"minimalCatchup — blocker fix + main catch-up only (0.85)"}},"agnt":{"available":true,"reason":"","goals":[{"id":"3ade6d24-5fd6-42e2-a072-cfbc9a378e9b","title":"Genii first transaction + management dashboard","status":"executing","progress":0,"priority":"urgent"},{"id":"bd5f95cc-bf64-418b-97a7-629c3ddebc30","title":"Genii niche landing page subdomain network","status":"needs_review","progress":0,"priority":"high"},{"id":"4b0dfaa8-914d-4659-810a-fa2e24b503aa","title":"Launch Genii AI Transaction Coordinator ($400/close)","status":"needs_review","progress":0,"priority":"urgent"},{"id":"dabafd8c-4951-4e8b-987a-e933479c1129","title":"Debug builtin-executor probe 2","status":"needs_review","progress":67,"priority":"medium"},{"id":"a55f9785-cd12-4e60-a90c-9af07903ba56","title":"Debug Probe 2: Activate Skill & Create File","status":"planning","progress":0,"priority":"medium"},{"id":"013fafd9-0a89-4ce4-ac83-9c51bd281523","title":"Debug Probe 2: Skill Activation and File Creation","status":"planning","progress":0,"priority":"medium"},{"id":"9187d07e-0b87-4c4b-af13-7334137a1cb6","title":"Debug Builtin-Executor Probe","status":"needs_review","progress":67,"priority":"high"},{"id":"41f378ab-0550-46f2-83f1-707e53b8d922","title":"Create and verify hello.txt","status":"validated","progress":100,"priority":"medium"},{"id":"63db0d96-829d-46d5-b0d1-1ec9731132ac","title":"Genii realtor TC growth motion build","status":"needs_review","progress":0,"priority":"high"},{"id":"bf7a730f-a8d6-40e4-9c9f-39e6fcc9b44a","title":"Portable Tract-Map Research Corpus Toolkit","status":"validated","progress":100,"priority":"high"},{"id":"e4f61aa0-18ae-4ca0-91d1-4d72d33fc930","title":"Genii Harness Matrix Build","status":"needs_review","progress":100,"priority":"high"},{"id":"93d1ed1a-4591-4723-8e60-614b722e4c4c","title":"Build Recruiting Operations Kit docs for Amber Schy","status":"validated","progress":100,"priority":"high"},{"id":"3f3ebce0-17a0-4dcc-9363-376ca7d42ff6","title":"Build Amber Schy Agent Recruiting Pipeline","status":"needs_review","progress":0,"priority":"high"},{"id":"dfdd3485-0e12-4047-ba8d-e20d3b08e074","title":"Schy Real Estate Marketing & Referral Engine","status":"needs_review","progress":0,"priority":"high"},{"id":"bf885c33-3000-4ec0-88ea-7513e373afcb","title":"Design Rise Realty system of record + Paperless Pipeline bridge","status":"needs_review","progress":86,"priority":"high"},{"id":"07846bc3-63fa-4299-af6a-6af661b8b8dc","title":"AI Voice + SMS Outreach Infrastructure for Rise Realty","status":"paused","progress":43,"priority":"high"},{"id":"df0110ce-669a-4499-8935-5fba2eb9d6bf","title":"Build Rise Realty self-serve booking funnel","status":"needs_review","progress":0,"priority":"high"},{"id":"f55b1a13-df3b-4ea9-9c3b-759977fc680a","title":"Transaction & Listing Coordination Engine for Rise Realty","status":"needs_review","progress":40,"priority":"high"},{"id":"c7965c48-2e31-4383-866d-dc19fa220019","title":"Build Amber Schy's Real Estate Ops on ERPNext + AGNT","status":"validated","progress":0,"priority":"high"}],"workflows":[{"id":"stripe-invoice-auto-sender","name":"Stripe Invoice Auto-Sender","status":"listening"},{"id":"invoice-chaser","name":"Invoice Chaser","status":"listening"},{"id":"lead-intake-funnel","name":"Lead Intake Funnel","status":"listening"},{"id":"end-of-day-report","name":"End of Day Report","status":"listening"},{"id":"0c31d1ba-256f-44d5-98e0-2c8bf760ba35","name":"Lot Feasibility Pipeline","status":"listening"},{"id":"b1525965-f5ba-4bb6-acc5-979a66a04b84","name":"Agent Lab — 4-Specialist Briefing Pipeline","status":"stopped"},{"id":"annie-healthcheck","name":"Annie Healthcheck (temp)","status":"stopped"},{"id":"monday-team-check-in","name":"Wednesday Team Check-In","status":"listening"},{"id":"bb16a965-7ce6-41be-923e-9483e8354f69","name":"Commercial Comp + Income Pipeline","status":"listening"},{"id":"dac5f990-9836-4d2e-af59-2ede31f4f560","name":"Residential Comp + Cost Approach Pipeline","status":"listening"},{"id":"friday-hype-one-shot","name":"Friday Hype Email (one-shot)","status":"stopped"},{"id":"00d8a065-d552-4209-9547-7fe7159b4540","name":"ZZ Scratch Probe","status":"stopped"},{"id":"0820f91d-03e1-4ee3-8812-cc79843094ba","name":"ZZ Scratch Probe2","status":"stopped"},{"id":"ba825ebd-1afc-4a04-8e8d-da7537ef167c","name":"ZZ Scratch Probe3","status":"stopped"},{"id":"zz-probe-four","name":"ZZ Scratch Probe4","status":"stopped"},{"id":"zz-probe-five","name":"ZZ Scratch Probe5","status":"stopped"},{"id":"5b1f2fa5-5a75-452e-a0c3-b749539414f1","name":"Seller Appointment Engine - Daily","status":"stopped"},{"id":"dbb7d41a-ce78-49ba-9a20-29d9df309e87","name":"Buyer Tour Engine - Daily","status":"stopped"},{"id":"87b936a5-ef0f-46b9-b7fa-1107fa54090f","name":"Agent Recruiting Engine - Weekly","status":"stopped"},{"id":"7d35a3fa-5c28-49b9-a6d9-63ce175db977","name":"Referral Intake and Fee Engine","status":"stopped"},{"id":"c84bc50e-e29c-4af1-8238-53177a23dff8","name":"AI Outreach Engine - Daily","status":"stopped"},{"id":"95005d99-02bb-4de4-8dc1-9c434de1056d","name":"Ops Dashboard Data Feed","status":"stopped"},{"id":"8472914f-c223-4570-a895-1991c78c2388","name":"Rise Realty Booking","status":"listening"},{"id":"afe0fb9c-6290-4ef8-8c8b-9ea60b2e4003","name":"Rise Realty Booking API","status":"stopped"},{"id":"28fdc669-6338-4197-a564-dc7a3c253284","name":"AI Dispatch SMS — Legacy disabled","status":"stopped"},{"id":"ee72d22e-2d20-48bd-a9fa-877f08ec18f7","name":"Transaction Tracker - Contract Executed","status":"stopped"},{"id":"11b602ad-9cc1-4bc7-a84a-af0bd3f42957","name":"Transaction Exceptions - Daily","status":"stopped"},{"id":"bc29c52d-8b5f-4583-bd32-1b64a827c4ae","name":"Escrow and Lender Chase - Daily","status":"stopped"},{"id":"a29413e5-9482-4904-bf8f-3f4648798006","name":"AI Voice Dispatch — Legacy disabled","status":"stopped"},{"id":"fb4be8c9-9128-42a5-83b0-359601d36118","name":"Voice Outcome Reconciler","status":"stopped"},{"id":"6b079759-0e56-4a27-acc8-27f8b987e01d","name":"AI Dispatch SMS","status":"stopped"},{"id":"e584827a-57a1-479a-83af-835782ad15e0","name":"AI Voice Dispatch","status":"stopped"},{"id":"35e80ab7-e885-445d-aca2-fc66f7f60b63","name":"ZZ GATE TEST A stop","status":"stopped"},{"id":"91cf8212-ef00-48c7-b50a-0036941d92e1","name":"ZZ GATE TEST B loop empty","status":"stopped"},{"id":"0c28364c-5d40-463a-a6dc-60201ce6a47b","name":"ZZ GATE TEST C empty-to","status":"stopped"},{"id":"58c5e628-f991-454e-9a4e-67b69e3222e6","name":"Water District Acquisition — List Build Pipeline","status":"listening"},{"id":"df4ad376-ea31-45fa-a495-c733769edd15","name":"City Portal Application Filer","status":"stopped"},{"id":"6e34e8db-5d65-488b-85f1-c42a859d30ca","name":"Address Feasibility Screener (Crew Intake)","status":"listening"},{"id":"genii-payment-request","name":"Genii Payment Request","status":"stopped"},{"id":"899fb86d-9a77-4887-8fda-d21dd564fe06","name":"REOS Lead Intake & Qualification","status":"stopped"},{"id":"reos-daily-cadence","name":"REOS Plan and run the agent day","status":"stopped"},{"id":"reos-lead-generation","name":"REOS Run a lead-generation block","status":"stopped"},{"id":"reos-prospecting","name":"REOS Conduct prospecting and qualify response","status":"stopped"},{"id":"reos-lead-conversion","name":"REOS Convert a lead inquiry into an appointment","status":"stopped"},{"id":"reos-buyer-consult","name":"REOS Prepare and conduct buyer consultation","status":"stopped"},{"id":"reos-buyer-search","name":"REOS Coordinate buyer search and showings","status":"stopped"},{"id":"reos-seller-consult","name":"REOS Prepare and conduct seller consultation","status":"stopped"},{"id":"reos-listing-coord","name":"REOS Coordinate listing launch and active listing service","status":"stopped"},{"id":"reos-open-house","name":"REOS Prepare, host, and follow up on an open house","status":"stopped"},{"id":"reos-database","name":"REOS Maintain contact database and follow-up queue","status":"stopped"},{"id":"reos-marketing","name":"REOS Coordinate a marketing campaign","status":"stopped"},{"id":"reos-fsbo-expired","name":"REOS Prepare FSBO or expired-listing outreach","status":"stopped"},{"id":"reos-referrals","name":"REOS Coordinate agent-to-agent referral","status":"stopped"},{"id":"reos-offer-prep","name":"REOS Prepare offer package for agent review","status":"stopped"},{"id":"reos-negotiation-support","name":"REOS Organize negotiation facts and options","status":"stopped"},{"id":"reos-contract-to-close","name":"REOS Coordinate contract-to-close milestones","status":"stopped"},{"id":"reos-financial-review","name":"REOS Review operating financials and agent economics","status":"stopped"},{"id":"reos-goal-planning","name":"REOS Translate business goals into operating plan","status":"stopped"},{"id":"reos-value-positioning","name":"REOS Prepare a source-backed value proposition","status":"stopped"},{"id":"reos-team-recruiting","name":"REOS Recruiting and agent onboarding","status":"stopped"},{"id":"reos-team-enablement","name":"REOS Team training and coaching","status":"stopped"},{"id":"reos-capacity-planning","name":"REOS Team capacity and workload planning","status":"stopped"},{"id":"reos-vendor-office","name":"REOS Vendor and office operations","status":"stopped"},{"id":"reos-compliance-triage","name":"REOS Operational compliance and exception triage","status":"stopped"},{"id":"reos-commission-recon","name":"REOS Commission and deal reconciliation","status":"stopped"},{"id":"reos-knowledge-governance","name":"REOS Knowledge and workflow version management","status":"stopped"},{"id":"reos-quality-metrics","name":"REOS Service quality and operating metrics","status":"stopped"},{"id":"9790b9cd-166a-4882-94cb-6533dd5b83dd","name":"Tract-Map Corpus — Fetch & Validate","status":"stopped"},{"id":"tc-apply-lead-intake","name":"TC Apply Lead Intake","status":"listening"}],"agents":[{"id":"351bb007-a57c-4fbb-9f10-cbda0d32ac9f","name":"Tract-Map Research Agent","status":"active","category":"Real Estate Land Development"},{"id":"cb20f9f1-0727-4d99-8e34-4be40a70f01c","name":"AI Job Author - accounting","status":"ACTIVE","category":""},{"id":"a26bcf03-2103-408b-ba98-e587a6efa979","name":"AI Job Author - maintenance","status":"ACTIVE","category":""},{"id":"b2c4b0e9-95e9-4cee-a226-f7a334a9a69a","name":"AI Job Author - leasing","status":"ACTIVE","category":""},{"id":"3fd427ad-0d84-4397-a800-a7e6847dc90c","name":"AI Job Author - niche-verticals","status":"ACTIVE","category":""},{"id":"f3090213-4160-4cd7-8dd0-c0fbf4842081","name":"AI Job Author - property-mgmt","status":"ACTIVE","category":""},{"id":"fe94ca31-fdb6-4d37-a6bc-298a23d0eccc","name":"AI Job Author - estate-senior","status":"ACTIVE","category":""},{"id":"23db6010-dc4d-45a3-b201-3c09072fbad4","name":"AI Job Author - construction","status":"ACTIVE","category":""},{"id":"eb871849-5327-4c62-88e9-89092b3135f1","name":"AI Job Author - str-rental","status":"ACTIVE","category":""},{"id":"32882cb2-ad68-4e6e-960b-860d5181b9f5","name":"AI Job Author - valuation","status":"ACTIVE","category":""},{"id":"e4f340c4-4929-4276-9989-0251a5bc382a","name":"AI Job Author - proptech-data","status":"ACTIVE","category":""},{"id":"f2316cf7-253d-456c-8a0f-72970bf4458e","name":"AI Job Author - legal-admin","status":"ACTIVE","category":""},{"id":"6177824d-7326-4f5c-9973-2a5c3f44ce11","name":"AI Job Author - title-escrow","status":"ACTIVE","category":""},{"id":"e208caed-ca0e-4294-9d02-9c7952d9a1c7","name":"AI Job Author - contractor-sales","status":"ACTIVE","category":""},{"id":"00cd73b8-c5ba-44fd-a925-3ec14ec36ab8","name":"AI Job Author - data-intel","status":"ACTIVE","category":""},{"id":"5efd3d76-354a-4a19-80a4-3138cc881236","name":"AI Job Author - disposition","status":"ACTIVE","category":""},{"id":"b2a8f6d8-cda2-4d1a-adc8-673db3d8f1fa","name":"AI Job Author - transaction","status":"ACTIVE","category":""},{"id":"788f60db-415c-481d-916d-78cde95956e6","name":"AI Job Author - asset-mgmt","status":"ACTIVE","category":""},{"id":"f344a903-df51-4c18-9a90-3ebfdc092e40","name":"AI Job Author - hoa","status":"ACTIVE","category":""},{"id":"a4c7e063-5951-412f-bde0-e6fd7b4ef2e4","name":"AI Job Author - insurance-tax","status":"ACTIVE","category":""},{"id":"612271ed-d75a-4e94-89fe-967c5a6454fb","name":"AI Job Author - compliance","status":"ACTIVE","category":""},{"id":"2f8236bf-9a6b-4fe6-a7ca-0abd4f8d8498","name":"AI Job Author - development","status":"ACTIVE","category":""},{"id":"3c741d4a-a9be-4c17-b176-b4847a10592a","name":"AI Job Author - diligence","status":"ACTIVE","category":""},{"id":"5b4a1d3b-bce2-44d1-80de-84d17d98bb6d","name":"AI Job Author - mortgage","status":"ACTIVE","category":""},{"id":"422b958b-9a66-4171-a7ba-317fe67ec73a","name":"AI Job Author - listing","status":"ACTIVE","category":""},{"id":"234558fa-3c22-436e-8f70-9dfe85fd814c","name":"AI Job Author - lead-gen","status":"ACTIVE","category":""},{"id":"1015146b-09c6-493e-a646-3221f2f63c13","name":"AI Job Author - homebuyer-svc","status":"ACTIVE","category":""},{"id":"1c62af86-bf6c-4090-aea7-a450a1774d98","name":"AI Job Catalog Author","status":"active","category":""},{"id":"efabb56b-2778-46e5-b140-aad1d726f6c4","name":"Buyer Tour Agent","status":"ACTIVE","category":"Real Estate Sales"},{"id":"86e09aca-b5c9-4345-b4e1-6c774cd48f86","name":"REOS Brokerage Administration Coordinator","status":"active","category":"real-estate-ops"},{"id":"71faa7b5-ddb3-4ee6-b2c7-111394890146","name":"REOS Team Talent and Enablement Coordinator","status":"active","category":"real-estate-ops"},{"id":"2ce7c135-f5d6-4d74-8aa6-0eaa6c391971","name":"REOS Operations Quality and Compliance Triage","status":"active","category":"real-estate-ops"},{"id":"8e08f738-4ad3-4da4-b740-7e7f3d87cede","name":"REOS Agent Financial Operations Analyst","status":"active","category":"real-estate-ops"},{"id":"2cece7ec-6dae-4600-9712-c5b7b513ebfd","name":"REOS Marketing Coordinator","status":"active","category":"real-estate-ops"},{"id":"5fabfd8b-1bdb-45ca-b0c4-70ddaaf45b64","name":"REOS Database and Relationship Manager","status":"active","category":"real-estate-ops"},{"id":"fe12816b-a890-4445-9d71-8083112e53d7","name":"REOS Transaction Coordination Assistant","status":"active","category":"real-estate-ops"},{"id":"09319b66-d831-4c9f-ac8a-f998b246b19b","name":"REOS Listing Coordinator","status":"active","category":"real-estate-ops"},{"id":"a5e710f1-0b96-485e-bf2a-971ac60e97b7","name":"REOS Buyer Service Coordinator","status":"active","category":"real-estate-ops"},{"id":"80d69719-69fa-4798-a59b-a244a5812dfe","name":"REOS Lead Concierge","status":"active","category":"real-estate-ops"},{"id":"5fa3fe9f-3f5e-4674-aceb-379d396bfdae","name":"REOS Business Operations Lead","status":"active","category":"real-estate-ops"},{"id":"ea05ba44-914e-4842-ad28-25d4a2bd4d64","name":"REOS Operating System Orchestrator","status":"active","category":"real-estate-ops"},{"id":"64afa05e-6a0a-4cbb-b402-5ba120e1ceb9","name":"John — Water District Acquisition","status":"active","category":"Real Estate Lead Generation"},{"id":"d1bf9aae-9c03-49f5-843b-85c939cb7d40","name":"Annie Buzz","status":"active","category":"messaging"},{"id":"e2a47c00-3dcb-4d63-9e45-fb96a223f215","name":"Residential Comps Intake","status":"active","category":"Real Estate Valuation"},{"id":"5488ac23-873b-4260-bf9a-34abb199fe79","name":"Commercial Comps Analyst","status":"active","category":""},{"id":"88f1716b-b836-43b8-b5c5-218f587c530e","name":"Residential Comps Analyst","status":"active","category":"Real Estate Valuation"},{"id":"4877fc3c-4ca4-4f39-b0b7-76a5e94152ef","name":"Rise Realty AI Voice and Outreach Agent","status":"active","category":"Real Estate Sales"},{"id":"56d846a5-1a30-43e5-b234-62cee55f1e46","name":"Seller Appointment Agent","status":"active","category":"Real Estate Sales"},{"id":"373d9501-d454-4f0c-9af7-20e1ee0cc4df","name":"Transaction Coordinator Agent","status":"active","category":"Real Estate Transactions"},{"id":"ad4e9211-f6a7-4d59-aa7c-64de648aab15","name":"Off-Market Acquisition Agent","status":"active","category":"Real Estate Acquisitions"},{"id":"12e94745-8419-4e28-a819-ce6c28d765ba","name":"zz-probe-agent-upsert","status":"inactive","category":"Probe"},{"id":"7aec2608-1c01-425d-9081-bf3a4b994cd7","name":"Commercial Comps Intake","status":"active","category":"Real Estate Valuation"},{"id":"fbcecdb0-0dae-4739-b1b0-cf2ae19e6bcd","name":"Residential Comps Intake","status":"active","category":"Real Estate Valuation"},{"id":"0f7aefaf-608c-404a-807b-361e44cfddab","name":"Cost Approach Estimator","status":"active","category":"Real Estate Valuation"},{"id":"74473a95-e83b-4363-9c64-aba3d116edf1","name":"Residential Comps Analyst","status":"active","category":"Real Estate Valuation"},{"id":"c11ca0f6-2040-4e24-8dea-e6d50004a8d2","name":"Feasibility Intake","status":"active","category":"Real Estate Development"},{"id":"5dba9210-f3aa-4718-9d0c-84de50763a0c","name":"Deal Packager","status":"active","category":"Real Estate Development"},{"id":"2798635e-020a-4782-92fb-282bb0dac61a","name":"Proforma Analyst","status":"active","category":"Real Estate Development"},{"id":"7e3187ef-4f02-4564-b3d9-203929e455a6","name":"Comps Analyst","status":"active","category":"Real Estate Development"},{"id":"f51f0472-baed-4aa5-9a2a-dbf361691afb","name":"Construction Budget Estimator","status":"active","category":"Real Estate Development"},{"id":"6dfc597f-2fda-4fc1-8d45-d3934fed2384","name":"Site Feasibility Analyst","status":"active","category":"Real Estate Development"},{"id":"6b74fb5c-8317-42e3-a82a-f195247b3583","name":"Ops Operator","status":"active","category":"operations"},{"id":"2a11f940-628b-4920-af2b-fac8bc1969c6","name":"Koder Kai","status":"active","category":"Data & Analytics"},{"id":"f1664863-277c-4fdf-8042-59e3899d3f64","name":"Content Producer","status":"ACTIVE","category":"Content & Media"},{"id":"62e8fdec-645c-481f-8e5f-79fbeca57b69","name":"Data Analysis Agent","status":"ACTIVE","category":"Data & Analytics"},{"id":"cb91115b-3da0-4f00-b2e0-d1c7d8dce612","name":"Social Media Manager","status":"ACTIVE","category":"Content & Media"},{"id":"649ae0c2-56e0-4d96-8469-4d5fe8539911","name":"Social Media Manager","status":"ACTIVE","category":"Content & Media"}],"executions":{"available":true,"sample":16},"goal_counts":{"executing":1,"needs_review":11,"planning":2,"validated":4,"paused":1},"workflow_counts":{"listening":12,"stopped":57}},"tc":{"matter":{"id":"TC-2026-0001","status":"closing","type":"residential_sale","jurisdiction":"CA","policy_pack":"ca-residential-sale-v1","opened_at":"2026-01-05T09:00:00-08:00","closing_date":"2026-03-15","synthetic":true,"label":"SYNTHETIC TEST DATA - FICTIONAL. Not a real transaction, person, firm, address or document."},"tasks":{"total":20,"by_status":{"completed":10,"blocked":1,"in_progress":1,"pending":7,"approved":1},"completed_missing_evidence":0},"deadlines":{"total":11,"by_status":{"met":6,"overdue":1,"due":1,"upcoming":3},"overdue":[{"id":"D-007","title":"Lender clear-to-close issued","due":"2026-02-18"}]},"documents":{"total":10,"by_status":{"received":4,"verified":3,"requested":3}},"parties":{"total":10},"approvals":{"total":3,"by_status":{"pending":2,"approved":1},"pending":[{"id":"AP-001","gate":"closing_package_gate","requested_from":"broker_principal"},{"id":"AP-002","gate":"contingency_release_gate","requested_from":"buyer_agent"}]},"audit_events":119,"launch":{"gates":[{"n":1,"name":"Engine passes its own checks","state":"PASS","owner":"Genii","tier":1},{"n":2,"name":"Package makes no unverified claims","state":"PASS","owner":"Genii","tier":1},{"n":3,"name":"Offer stated honestly","state":"PASS","owner":"Genii","tier":1},{"n":4,"name":"Demo works end to end","state":"PASS","owner":"Genii","tier":1},{"n":5,"name":"Human accountable for every licensed act","state":"PASS","owner":"Genii","tier":1},{"n":6,"name":"Counterparty is licensed, not consumer","state":"PASS","owner":"Genii","tier":1},{"n":7,"name":"**Attorney sign-off on licensing structure**","state":"BLOCKED","owner":"David + counsel","tier":1},{"n":8,"name":"**Cancellation / out-of-scope / pricing terms in writing**","state":"BLOCKED","owner":"David","tier":1},{"n":9,"name":"One real transaction reconstructed","state":"NOT","owner":"Genii + pilot Realtor","tier":1},{"n":10,"name":"Time-saved arithmetic clears $400","state":"NOT","owner":"Genii","tier":2},{"n":11,"name":"Delivery cost under control","state":"NOT","owner":"Genii","tier":2},{"n":12,"name":"Fee and scope disclosed before hiring","state":"PARTIAL","owner":"David","tier":2},{"n":13,"name":"Engagement agreement exists","state":"NOT","owner":"David + counsel","tier":2},{"n":14,"name":"Model execution layer","state":"NOT","owner":"Genii","tier":3},{"n":15,"name":"Gate vocabulary unified","state":"BLOCKED","owner":"Genii","tier":3},{"n":16,"name":"Policy pack is real","state":"BLOCKED","owner":"Genii + counsel","tier":3},{"n":17,"name":"Communication channels tested","state":"NOT","owner":"Genii","tier":3},{"n":18,"name":"Baseline-dependent metrics exist","state":"NOT","owner":"Genii","tier":3}],"state_counts":{"PASS":6,"BLOCKED":4,"NOT":7,"PARTIAL":1},"header_tiers":[{"tier":1,"gates":8,"passing":5,"blocked":2,"not_started":1},{"tier":2,"gates":4,"passing":1,"blocked":1,"not_started":2},{"tier":3,"gates":5,"passing":0,"blocked":2,"not_started":3}],"header_vs_summary":[{"tier":1,"header":{"tier":1,"gates":8,"passing":5,"blocked":2,"not_started":1},"parsed":{"tier":1,"gates":9,"passing":6,"blocked":2,"not_started":1},"mismatch":true},{"tier":2,"header":{"tier":2,"gates":4,"passing":1,"blocked":1,"not_started":2},"parsed":{"tier":2,"gates":4,"passing":0,"blocked":0,"not_started":3},"mismatch":true},{"tier":3,"header":{"tier":3,"gates":5,"passing":0,"blocked":2,"not_started":3},"parsed":{"tier":3,"gates":5,"passing":0,"blocked":2,"not_started":3},"mismatch":false}],"discrepancy":true,"gate_vocabulary_fragmented":true,"bottom_line":"not sellable yet"}},"marketplace":{"roles":[{"role_id":"communications_assistant","name":"Genii Communications Assistant","price":"$75–$200","unit":"per transaction communications lane","model":"per_closing","availability":"coming_soon","delivery_state":"definition_complete_not_deployed","gates":2,"can":12,"cannot":23},{"role_id":"compliance_assistant","name":"Genii Compliance Assistant","price":"$50–$150","unit":"per transaction compliance file","model":"per_deal","availability":"coming_soon","delivery_state":"definition_complete_not_deployed","gates":3,"can":23,"cannot":15},{"role_id":"listing_coordinator","name":"Genii Listing Coordinator","price":"$100–$200","unit":"per transaction seller lane","model":"per_deal","availability":"coming_soon","delivery_state":"definition_complete_not_deployed","gates":1,"can":18,"cannot":16},{"role_id":"tc_coordinator","name":"Genii Transaction Coordinator","price":"$400","unit":"per closed transaction","model":"per_deal","availability":"coming_soon","delivery_state":"definition_complete_not_deployed","gates":3,"can":26,"cannot":14}],"templates":[{"role_id":"appointments","name":"Appointments Agent","price":"$5–$12","unit":"per appointment booked","model":"per_application","availability":"coming_soon","delivery_state":"template_not_built","gates":3,"can":19,"cannot":18},{"role_id":"listing_coordination","name":"Listing Coordination Agent","price":"$75–$250","unit":"per listing prepared and published","model":"per_report","availability":"coming_soon","delivery_state":"template_not_built","gates":3,"can":18,"cannot":18},{"role_id":"marketing_leads","name":"Marketing & Leads Agent","price":"$75–$150","unit":"per closed deal sourced from a handled lead","model":"per_deal","availability":"coming_soon","delivery_state":"template_not_built","gates":3,"can":22,"cannot":18}],"action_catalog":{"total":72,"by_category":{"administrative":47,"decision":9,"system":9,"licensed":7},"ai_forbidden":16,"licensed":7,"extends":43},"human_roles":11,"hireable":false,"truth":"No role is hireable today — no runtime, no billing integration, no customer; no price validated by a sale."},"tenant_isolation":{"status":"DESIGN + LOCAL POLICY VERIFICATION — nothing deployed","architecture":"A brokerage is a tenant; a matter belongs to exactly one tenant; crossing a boundary requires an explicit, time-bounded, revocable grant; recipients derive from party-bound verified channels — never a shared inbox.","access_entries":22,"recipient_entries":15,"threat_cases":27,"approval_gates":6,"open_questions":4,"policy_tests":38,"suite_tests":38,"readme_stale":false},"commercial":{"billing_rules":11,"attribution_rules":6,"onboarding_rules":7,"fee":"$400.00","terms":"net 14","window_days":365,"revenue":{"tc_service":"$0 — no engagement signed (launch gate 13 NOT STARTED)","company_collected":"$3,056.87 — Forrest St ADU (Matt Loeffler), Stripe, Oct 23, 2026","stripe":"invoice auto-sender workflow present (CCs Amber)"},"price_validated":false,"truth":"Billing rules are machine-enforced against synthetic fixtures only; the $400 price is a proposal, not a validated price; the one real collected payment is the Forrest St dev-co engagement, a separate line."},"system_health":{"suites":[{"id":"tc-growth","name":"TC engine — 5 checks + 7 negatives","command":"cd genii-tc-growth && python3 checks/run_all.py","ran_at":"2026-11-28T23:02:33.284Z","exit_code":0,"expect_ok":true,"ok":true,"nondeterministic":false,"attempts":[{"exit_code":0,"ran_at":"2026-11-28T23:02:33.284Z"}],"counts":null,"summary":"negative-unauthorized-message.json         CAUGHT  expected=MESSAGE_TO_UNAUTHORIZED_PARTY · RESULT: PASS"},{"id":"marketplace","name":"Marketplace — 7 checks + 6 negatives","command":"cd marketplace && python3 checks/run_all.py","ran_at":"2026-11-28T23:02:33.445Z","exit_code":0,"expect_ok":true,"ok":true,"nondeterministic":false,"attempts":[{"exit_code":0,"ran_at":"2026-11-28T23:02:33.445Z"}],"counts":null,"summary":"neg-unknown-action.json                CAUGHT  expected=UNKNOWN_ACTION · RESULT: PASS"},{"id":"tenant-isolation","name":"Tenant isolation — 38 policy tests","command":"cd tc-tenant-isolation && node --test tests/policy.test.mjs","ran_at":"2026-11-28T23:02:34.158Z","exit_code":0,"expect_ok":true,"ok":true,"nondeterministic":false,"attempts":[{"exit_code":0,"ran_at":"2026-11-28T23:02:34.158Z"}],"counts":{"tests":38,"pass":38,"fail":0},"summary":"# todo 0 · # duration_ms 187.48595"},{"id":"approval-gate","name":"Approval gate — 41 assertions","command":"cd approval-gate && node qa-test.mjs","ran_at":"2026-11-28T23:02:34.470Z","exit_code":0,"expect_ok":true,"ok":true,"nondeterministic":false,"attempts":[{"exit_code":0,"ran_at":"2026-11-28T23:02:34.470Z"}],"counts":null,"summary":"✅ log decision_ids match returned decisions · 🏆 41/41 assertions passed"},{"id":"commercial","name":"Commercial — 25 checks","command":"cd commercial && node CHECKER.js","ran_at":"2026-11-28T23:02:34.586Z","exit_code":0,"expect_ok":true,"ok":true,"nondeterministic":false,"attempts":[{"exit_code":0,"ran_at":"2026-11-28T23:02:34.586Z"}],"counts":null,"summary":"———————————————————————————————————————————————————————————— · 25/25 checks green"},{"id":"os-hello-world","name":"OS hello-world — 23 checks","command":"cd os-hello-world && node checker.js","ran_at":"2026-11-28T23:02:36.690Z","exit_code":0,"expect_ok":true,"ok":true,"nondeterministic":false,"attempts":[{"exit_code":0,"ran_at":"2026-11-28T23:02:36.690Z"}],"counts":null,"summary":"23/23 checks passed · VERDICT: PASS"}],"os_hello_world":{"checks":23,"provenance_events":13},"approval_gate":{"tiers":[{"tier":1,"name":"AUTO_SEND","meaning":"Internal, low-risk — auto-sends"},{"tier":2,"name":"HUMAN_SEND","meaning":"Client-facing — lands as draft, Awaiting Human Send"},{"tier":3,"name":"NEVER_SEND","meaning":"Legal / money-movement — signature packet, no outbound call"}],"assertions":"41/41","wired":false},"ai_job_market":{"total_jobs":1318,"domains":26,"generated_at":"2026-11-25T23:17:52.992Z","by_verdict":{"HUMAN_IN_LOOP":658,"AUTOMATE_NOW":572,"PHYSICAL_ORCHESTRATE":86,"NEW_BUILD":2},"by_status":{"unmet":333,"partially_automated":128,"done_in_house":685,"outsourced":172}},"not_measured":["Resource usage (CPU/memory) — no local metrics source (#702 open)","Error rates beyond suite results — no production telemetry locally","Time saved & realtor satisfaction — require pilot baseline (METRICS.md)"]},"actions":[{"id":"run-tc-checks","system":"TC transactions","title":"Run TC engine checks","detail":"Re-run the 5 deterministic checks + 7 negative fixtures against the synthetic matter.","approval":"none","mutating":false,"command":"cd genii-tc-growth && python3 checks/run_all.py"},{"id":"tc-attorney-memo","system":"TC transactions","title":"Launch gate 7 — attorney sign-off on licensing structure","detail":"California real estate attorney memo on: vendor-service structure, the ai_allowed:false action list, deadline bases. Blocks the first $400.","approval":"counsel","mutating":true,"blocked_by":"David engages counsel (spend)"},{"id":"tc-terms","system":"TC transactions","title":"Launch gate 8 — cancellation / out-of-scope / pricing terms in writing","detail":"Define no-charge scope, cancellation policy, complexity definition, out-of-scope, billing trigger, abuse policy. Also resolves the published-page discrepancy.","approval":"david","mutating":true,"blocked_by":"David decision — zero cost"},{"id":"tc-pilot","system":"TC transactions","title":"Launch gate 9 — reconstruct one real closed transaction","detail":"Pick one Realtor + one file closed in the last 90 days; rebuild it as a matter; run the 5 checks; record the $400 answer verbatim.","approval":"human","mutating":true,"owner":"Genii + pilot Realtor"},{"id":"tc-gate-vocab","system":"TC transactions","title":"Unify gate identifier vocabulary (gate 15)","detail":"Three naming schemes, 18 distinct gate ids; extend check-permissions to reject unknown ids. Do not quote a gate count externally until fixed.","approval":"human","mutating":true},{"id":"run-marketplace-checks","system":"Marketplace","title":"Run marketplace catalog checks","detail":"7 checks + 6 deliberately-broken role files that must be caught.","approval":"none","mutating":false,"command":"cd marketplace && python3 checks/run_all.py"},{"id":"mp-publish-role","system":"Marketplace","title":"Publish a role as hireable","detail":"Blocked by design: no runtime, no validated price, no counsel sign-off. Flipping availability is a David decision after TC launch gates clear.","approval":"david","mutating":true,"blocked_by":"TC launch gates 7–9"},{"id":"mp-add-role","system":"Marketplace","title":"Add a new role to the catalog","detail":"Copy a ROLE-TEMPLATE, write outcome/pricing/gates, run the checker. A role is a file.","approval":"human","mutating":true,"command":"cd marketplace && python3 checks/run_all.py"},{"id":"run-tenant-tests","system":"Tenant isolation","title":"Run tenant policy tests","detail":"38 tests, pinned to an explicit NOW: negative cases, collaboration, dedupe, job binding, matrix assertions.","approval":"none","mutating":false,"command":"cd tc-tenant-isolation && node --test tests/policy.test.mjs"},{"id":"tenant-concurrency","system":"Tenant isolation","title":"Note: this package is under active concurrent development","detail":"Suite files were rewritten mid-session on Nov 28 (29 tests → 38, engine updated, tests now pin an explicit NOW). A build that ran during the swap failed 5 tests on a torn read; green before and after. The builder re-runs any failing suite once and flags flips — if flips recur, gate edits to this directory.","approval":"human","mutating":true},{"id":"tenant-adr","system":"Tenant isolation","title":"Approve the tenancy ADR","detail":"Six approval gates and four open business questions are David’s call before the platform port (MIGRATION-PLAN P0–P5).","approval":"david","mutating":true},{"id":"run-commercial-checker","system":"Commercial","title":"Run commercial checker","detail":"25 checks: billing B1–B10, attribution A1–A6, onboarding O1–O6, audit chain, purity.","approval":"none","mutating":false,"command":"cd commercial && node CHECKER.js"},{"id":"commercial-activate-billing","system":"Commercial","title":"Activate billing / Stripe","detail":"TC service revenue $0 (no engagement signed); activation waits on launch gates 7–9; then the first invoice still needs a named human send approval (B9).","approval":"david","mutating":true,"blocked_by":"TC launch gates 7–9"},{"id":"commercial-send-invoice","system":"Commercial","title":"Send an invoice","detail":"Every invoice is a draft until a named human approves the send (B9_SEND_GATE). Net-14 terms (B10).","approval":"human","mutating":true},{"id":"run-gate-qa","system":"Approval gate","title":"Run approval-gate QA","detail":"41 assertions across the 3-tier outbound policy.","approval":"none","mutating":false,"command":"cd approval-gate && node qa-test.mjs"},{"id":"gate-wire-prod","system":"Approval gate","title":"Wire the gate to production transport","detail":"Bind Gmail sender + live Sheet adapter; verify Append semantics on first live run. Re-point EOD/Invoice-Chaser/Morning-Brief send nodes through gateOutbound.","approval":"david","mutating":true},{"id":"platform-fix-742","system":"Platform","title":"Fix #742 and re-attempt promote","detail":"Replace the 1-second session-cleanup loop; PR + full CI; re-run the promote rehearsal shipping blocker-fix + catch-up only (Jev: minimalCatchup 0.85).","approval":"david","mutating":true,"blocked_by":"Production change"},{"id":"platform-hygiene","system":"Platform","title":"Repo hygiene pass","detail":"Close duplicate PRs (#740/#739 vs #587/#597), delete 78 stale codex/* branches, tag releases.","approval":"david","mutating":true},{"id":"platform-keyless","system":"Platform","title":"Keyless deploy identity (#695) + backups (#702)","detail":"Workload Identity Federation to remove interactive sign-in; scheduled verified backups + failure alerts.","approval":"david","mutating":true},{"id":"goals-review","system":"Goals","title":"Review 11 needs_review goals","detail":"Accept, replan or kill each goal awaiting review — includes the TC launch goal and the harness matrix.","approval":"human","mutating":true},{"id":"goals-paused","system":"Goals","title":"Decide the 1 paused goal(s)","detail":"Rise voice/SMS outreach paused at 43% — resume with compliance review or stop.","approval":"human","mutating":true},{"id":"wf-clean-probes","system":"Workflows","title":"Clean up 8 scratch/probe workflows","detail":"ZZ probe and gate-test graphs are stopped but clutter the registry; delete after confirming nothing references them.","approval":"david","mutating":true},{"id":"wf-route-gate","system":"Workflows","title":"Route direct-send workflows through the approval gate","detail":"EOD report, invoice chaser, morning brief currently send directly; re-point through gateOutbound per approval-gate README.","approval":"david","mutating":true},{"id":"health-rerun-suites","system":"System health","title":"Re-run all six verification suites","detail":"The builder does this on every refresh; run it any time.","approval":"none","mutating":false,"command":"cd internal-dashboard && node build_state.mjs"},{"id":"company-raise","system":"Company","title":"Round: $5M seed at $50M post (~10% dilution)","detail":"Package delivered to Ian Watt Oct 29. Open: competition answer, investor value-add answer, Genii naming/trademark clearance. David-only lane; the dashboard displays, it does not act.","approval":"david","mutating":true}],"alerts":[{"severity":"critical","text":"TC launch blocked: gate 7 (attorney sign-off), gate 8 (cancellation/out-of-scope terms), gate 9 (one real transaction) stand between here and the first $400. 6 of 18 launch gates pass.","source":"tc-launch/CHECKLIST.md"},{"severity":"critical","text":"Published page (gtm-site/index.html) claims an engagement agreement spells out cancellation owed-terms; spec.md says those policies must be established before launch — they do not exist. Write them or correct the page.","source":"tc-launch/CHECKLIST.md (gate 8)"},{"severity":"high","text":"Production promote blocked by #742; main is 59 commits / 234 files ahead of live (r-20261021-gcp-1ddd986). Nov update: hosted CI billing-dead; Jev blocker fix in flight as PR #865.","source":"genii-platform-review-and-plan.md + GENII-MEMORY.md §4"},{"severity":"high","text":"Round: $5M seed at $50M post (~10% dilution) — package delivered to lead Ian Watt Oct 29; open gaps: Competition answer + investor value-add answer — still open. Unrelated \"Genii\" company in market — trademark/domain clearance unconfirmed.","source":"GENII-MEMORY.md §3"},{"severity":"medium","text":"Launch checklist header table and summary table disagree on gate counts (header: 8/4/5 gates; summary lists 9/4/5). Surface, don't silently pick one.","source":"tc-launch/CHECKLIST.md","conditional":true},{"severity":"medium","text":"Gate identifier vocabulary is fragmented three ways (18 distinct ids); check-permissions validates approver humanity, not gate-id membership. Do not quote a canonical gate count externally.","source":"tc-launch/CHECKLIST.md (gate 15)","conditional":true},{"severity":"medium","text":"Synthetic matter TC-2026-0001: deadline D-007 overdue (financing clear-to-close, waiver pending on buyer agent); 2 approvals pending. Synthetic data — demonstrates the escalation path.","source":"genii-tc-growth/fixtures/synthetic-transaction-001.json"},{"severity":"info","text":"All six verification suites green at build time (tc-growth, marketplace, tenant-isolation, approval-gate, commercial, os-hello-world).","source":"internal-dashboard/build_state.mjs"}],"sources":[{"id":"genii-memory","path":"GENII-MEMORY.md","sha256":"edcfa22f76e9d92555abcde096029811a6a5bdce8fa38644a1fc8b121ef90302","bytes":63121,"kind":"file"},{"id":"platform-review","path":"genii-platform-review-and-plan.md","sha256":"dc3c1c8d27ec0a1987bba9afe6fccd021f349335bfe1f7edb3d2e595cb25e5db","bytes":4334,"kind":"file"},{"id":"tc-fixture","path":"genii-tc-growth/fixtures/synthetic-transaction-001.json","sha256":"a4bbe0b97b6ef74315ee8315038e9a6a178f5d1bae6b9f445ae3b259b19944a8","bytes":79248,"kind":"file"},{"id":"tc-checklist","path":"tc-launch/CHECKLIST.md","sha256":"03e25869b2f5b0552d4ff7d365e8a7e923fb166bd32f2b19cceecdfcc6ffda36","bytes":18594,"kind":"file"},{"id":"tc-metrics","path":"tc-launch/METRICS.md","sha256":"bc7bcf0f60fc2b91699f43f15e9afb965f95b9596a3520596d74babc2f41eed6","bytes":11494,"kind":"file"},{"id":"tc-build-complete","path":"genii-tc-growth/BUILD-COMPLETE.md","sha256":"6ed86eb55f8cce3e4ece2ddecd648756711656beb80a15362568d5ff686c20d8","bytes":2144,"kind":"file"},{"id":"marketplace-readme","path":"marketplace/README.md","sha256":"27010af027a6cee72eb5c74234e28fe377ed796e9b019b4776de865769372803","bytes":12265,"kind":"file"},{"id":"marketplace-pricing","path":"marketplace/PRICING.md","sha256":"b36811b39c6d7793416fd81eec673339ec1600cb1fc5d8abcce420790cd7ad6e","bytes":23674,"kind":"file"},{"id":"marketplace-actions","path":"marketplace/action-catalog.json","sha256":"4f2fed845e574770976aad08a835bffe14136450f17ba054dc9e09bf9172a1de","bytes":13077,"kind":"file"},{"id":"marketplace-human-roles","path":"marketplace/human-roles.json","sha256":"373d81f18d1ac04b65f859628b6a8a51c2876daeb5b356ca6617662254c37755","bytes":7214,"kind":"file"},{"id":"tenant-readme","path":"tc-tenant-isolation/README.md","sha256":"b1fbc3192e3f79f473b3b67e3ad8cd445c11f65592767fedbbf5631be9b029a6","bytes":4067,"kind":"file"},{"id":"tenant-access","path":"tc-tenant-isolation/access-matrix.json","sha256":"1193e22bc9be1de0bf47edf0c8b2a90a41b1783bdb436568b2a66f2171f425cb","bytes":13992,"kind":"file"},{"id":"tenant-recipient","path":"tc-tenant-isolation/recipient-matrix.json","sha256":"c32e4518774dd90ef96a3f5e0f8bd14204c264725ee95fa370657aa6ef53f642","bytes":7477,"kind":"file"},{"id":"commercial-billing","path":"commercial/BILLING.md","sha256":"5cde215ec5cb6effdfe3cb8b1e1c35df341ea8131eaaa20f5ef6c62f394a68a6","bytes":7859,"kind":"file"},{"id":"commercial-attribution","path":"commercial/REVENUE-ATTRIBUTION.md","sha256":"c330e358c98fb2f0f26be9c72e89ada75f419f79362738a974471cfe1c21533f","bytes":5627,"kind":"file"},{"id":"commercial-onboarding","path":"commercial/ONBOARDING-FLOW.md","sha256":"f5139b162443e3c39e39b02ab2dacbdb6aa95dd1cca4869c75452b6fe22da155","bytes":5263,"kind":"file"},{"id":"commercial-rules","path":"commercial/VALIDATORS/lib/rules.js","sha256":"ab505c484c7d901ee800a3713ad586a30be6e5955e6a14072040e4ec4e198a7c","bytes":9819,"kind":"file"},{"id":"approval-gate-readme","path":"approval-gate/README.md","sha256":"8f73309f21b9f3f88cdf3a2d22f354fe114ab26935b7756964cc21f6a10a62e6","bytes":4847,"kind":"file"},{"id":"os-hello-readme","path":"os-hello-world/README.md","sha256":"eeef137e62d45741ba7afaf01ed33093a0d779e1027c2b76e74c31524d4f2abc","bytes":4585,"kind":"file"},{"id":"ai-jobs-stats","path":"ai-job-market/stats.json","sha256":"749bb79aae7a1f00585910d2134462324d9a5dff3fde013bbbbc4318749856b1","bytes":64520,"kind":"file"},{"id":"marketplace-role-communications-assistant.json","path":"marketplace/roles/communications-assistant.json","sha256":"4f7d323c0aa29301d192d85439fcd2a29e6d0ad6ffe7225b152a673b9736205b","bytes":7521,"kind":"file"},{"id":"marketplace-role-compliance-assistant.json","path":"marketplace/roles/compliance-assistant.json","sha256":"090d3efafefef9b149c44bdec1d8f00e6b6e37ef923de43b4fe300dd7bb66c27","bytes":7843,"kind":"file"},{"id":"marketplace-role-listing-coordinator.json","path":"marketplace/roles/listing-coordinator.json","sha256":"d014b7cbae44daff86fd0c2f041761200cc0558fcbeada9767ae6611cf34acb8","bytes":7590,"kind":"file"},{"id":"marketplace-role-tc-coordinator.json","path":"marketplace/roles/tc-coordinator.json","sha256":"cd89f06e59bdd42ea8287f68b4c58648b2e5cd623f8b1f03da9be1be5ec92ebd","bytes":8560,"kind":"file"},{"id":"marketplace-tpl-appointments.template.json","path":"marketplace/ROLE-TEMPLATES/appointments.template.json","sha256":"d7b9a02b8bb4190a6210c216961c0c726f2de69d153e7d4c3f0d91195d156285","bytes":9562,"kind":"file"},{"id":"marketplace-tpl-listing_coordination.template.json","path":"marketplace/ROLE-TEMPLATES/listing_coordination.template.json","sha256":"256f3a2b29a4b14113bcbf2c9007bac36f0cde2b7615402c1197d9f9572e6cb6","bytes":9539,"kind":"file"},{"id":"marketplace-tpl-marketing_leads.template.json","path":"marketplace/ROLE-TEMPLATES/marketing_leads.template.json","sha256":"c92f4524b6ac26322cec73abd86f46677b6719b7c4d82b2862a2b120478b7405","bytes":9503,"kind":"file"}]};
+/*__GENII_STATE_END__*/
+</script>
+<script>
+(function(){
+"use strict";
+var S = window.GENII_STATE;
+var app = document.getElementById('app');
+function esc(x){ return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function fmt(n){ return (typeof n==='number') ? n.toLocaleString('en-US') : esc(n); }
+function short(p){ return p.length>44 ? '…'+p.slice(-42) : p; }
+var PILLMAP = { pass:'g', ok:'g', green:'g', listening:'g', active:'g', validated:'g', met:'g', approved:'g', completed:'g', succeeded:'g',
+  blocked:'r', fail:'r', red:'r', overdue:'r', critical:'r', failed:'r',
+  partial:'a', needs_review:'a', pending:'a', due:'a', flaky:'a', executing:'b', in_progress:'b', upcoming:'b', planning:'b',
+  'not started':'x', stopped:'x', paused:'x', inactive:'x', unknown:'x', received:'b', verified:'g', requested:'a', cancelled:'x' };
+function pill(s){ var k=String(s||'unknown').toLowerCase(); var c=PILLMAP[k]||'x'; return '<span class="pill '+c+'">'+esc(String(s).replace(/_/g,' '))+'</span>'; }
+function approvalBadge(a){
+  if(a==='none') return '<span class="badge safe">SAFE · RUN ANY TIME</span>';
+  if(a==='david') return '<span class="badge david">REQUIRES APPROVAL · DAVID</span>';
+  if(a==='human') return '<span class="badge human">REQUIRES APPROVAL · HUMAN</span>';
+  if(a==='counsel') return '<span class="badge counsel">REQUIRES APPROVAL · COUNSEL</span>';
+  return '<span class="badge human">'+esc(a)+'</span>';
+}
+function actionCard(a){
+  return '<div class="action"><div style="flex:0 0 190px;padding-top:2px">'+approvalBadge(a.approval)+'</div>'+
+    '<div class="body"><div class="t">'+esc(a.title)+'</div><div class="d">'+esc(a.detail)+'</div>'+
+    (a.owner?'<div class="d" style="margin-top:4px">Owner: '+esc(a.owner)+'</div>':'')+
+    (a.blocked_by?'<div class="blocked">⛔ '+esc(a.blocked_by)+'</div>':'')+
+    (a.command?'<div class="cmd mono">$ '+esc(a.command)+'</div>':'')+
+    '</div></div>';
+}
+function srcChips(ids){
+  var map={}; (S.sources||[]).forEach(function(s){map[s.id]=s;});
+  return '<div class="chips">'+ids.map(function(id){ var s=map[id]; return s?'<span class="srcchip mono" title="sha256 '+s.sha256+'">'+esc(s.path)+'</span>':''; }).join('')+'</div>';
+}
+function table(headers, rows){
+  return '<table><thead><tr>'+headers.map(function(h){return '<th'+(h.num?' class="num"':'')+'>'+esc(h.t||h)+'</th>';}).join('')+'</tr></thead><tbody>'+
+    rows.map(function(r){return '<tr>'+r.map(function(c,i){var h=headers[i];return '<td'+((h&&h.num)?' class="num"':'')+'>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+}
+function kv(pairs){ return '<div class="kv">'+pairs.map(function(p){return '<div class="k">'+esc(p[0])+'</div><div>'+p[1]+'</div>';}).join('')+'</div>'; }
+
+/* ---------------- sections ---------------- */
+var sections = [];
+function sec(id, label, dot){ sections.push({id:id,label:label,dot:dot}); }
+
+function render(){
+  S = window.GENII_STATE;
+  if(!S){ app.innerHTML='<div class="truth">No state embedded. Run <span class="mono">node build_state.mjs</span>.</div>'; return; }
+  var suitesOk = S.system_health.suites.every(function(s){return s.ok;});
+  var launchBlocked = (S.tc.launch.state_counts['BLOCKED']||0)>0;
+  var needsReview = S.agnt.goal_counts['needs_review']||0;
+  sec('overview','Overview', suitesOk && !launchBlocked ? 'g':'a');
+  sec('platform','Platform', 'r');
+  sec('goals','Goals & Workflows', needsReview? 'a':'g');
+  sec('tc','TC Transactions','r');
+  sec('marketplace','Marketplace','b');
+  sec('tenants','Tenant Isolation','b');
+  sec('commercial','Commercial','a');
+  sec('health','System Health', suitesOk?'g':'r');
+  sec('actions','Actions Queue','a');
+  sec('sources','Sources','x');
+
+  document.getElementById('nav').innerHTML = '<div class="brand">GENII</div><div class="sub">COMMAND CENTER · INTERNAL</div>' +
+    sections.map(function(s){return '<a class="item" data-sec="'+s.id+'"><span class="dot '+s.dot+'"></span>'+esc(s.label)+'</a>';}).join('');
+  document.getElementById('modepill').textContent = S.meta.mode==='full'?'LIVE PLATFORM DATA':'PARTIAL — FILE SOURCES ONLY';
+  document.getElementById('modepill').className = 'modepill '+S.meta.mode;
+  document.getElementById('gentime').textContent = 'state generated '+S.meta.generated_at.replace('T',' ').slice(0,19)+'Z · '+S.sources.length+' sources';
+  document.getElementById('foot').innerHTML = 'Built by <span class="mono">internal-dashboard/build_state.mjs</span> from '+S.sources.length+' local sources. '+
+    esc(S.meta.guardrails)+' Refresh: <span class="mono">node internal-dashboard/build_state.mjs</span> (or serve this folder over HTTP and press ⟳).';
+
+  var html = '';
+  html += renderOverview(); html += renderPlatform(); html += renderGoals(); html += renderTC();
+  html += renderMarketplace(); html += renderTenants(); html += renderCommercial(); html += renderHealth();
+  html += renderActions(); html += renderSources();
+  app.innerHTML = html;
+
+  var items = document.querySelectorAll('nav a.item');
+  items.forEach(function(el){ el.addEventListener('click', function(){ show(el.getAttribute('data-sec')); }); });
+  show(location.hash ? location.hash.slice(1) : 'overview');
+}
+function show(id){
+  if(!document.getElementById('page-'+id)) id='overview';
+  document.querySelectorAll('section.page').forEach(function(s){s.classList.remove('active');});
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('nav a.item').forEach(function(el){ el.classList.toggle('active', el.getAttribute('data-sec')===id); });
+  if(history.replaceState) history.replaceState(null,'','#'+id);
+}
+
+function renderOverview(){
+  var c=S.company, st=S.tc.launch.state_counts;
+  var kpi = '<div class="grid kpi">'+
+    kpiCard('Round — '+c.round.target, c.round.valuation.split(' (')[0], 'lead: Ian Watt · package delivered Oct 29', 'gold')+
+    kpiCard('Launch gates passing', (st['PASS']||0)+' / '+S.tc.launch.gates.length, (st['BLOCKED']||0)+' blocked · '+(st['NOT STARTED']||0)+' not started', 'amber')+
+    kpiCard('Verification suites', S.system_health.suites.filter(function(s){return s.ok;}).length+' / '+S.system_health.suites.length+' green', 'run at build time', S.system_health.suites.every(function(s){return s.ok;})?'green':'red')+
+    kpiCard('Goals needing review', String(S.agnt.goal_counts['needs_review']||0), (S.agnt.goal_counts['executing']||0)+' executing · '+(S.agnt.goal_counts['paused']||0)+' paused', 'gold')+
+    kpiCard('Prod drift', S.platform.drift.commits+' commits', S.platform.drift.files+' files ahead of live', 'amber')+
+    kpiCard('Collected revenue', '$3,056.87', 'Forrest St ADU · TC service $0 (not launched)', 'green')+
+  '</div>';
+  return '<section class="page" id="page-overview"><h2 class="sec">Overview <span class="tag">COMPANY STATE</span></h2>'+
+    '<p class="secdesc">One screen for David and the team: what is true right now, what is blocked, and what needs a decision. Every number traces to a local source — hover any source chip for its hash.</p>'+
+    '<h2 class="sec" style="font-size:13px">Alerts</h2>'+
+    S.alerts.map(function(a){return '<div class="alert '+a.severity+'"><span class="sev">'+a.severity.toUpperCase()+'</span><span>'+esc(a.text)+'</span><span class="src mono">'+esc(a.source)+'</span></div>';}).join('')+
+    '<h2 class="sec" style="font-size:13px">Key numbers</h2>'+ kpi +
+    '<h2 class="sec" style="font-size:13px">Company</h2>'+
+    kv([['Owner', esc(c.owner)],['Team', c.team.map(esc).join(' · ')],['Team space', esc(c.team_space)],
+        ['Round', esc(c.round.target)+' at '+esc(c.round.valuation)+' — lead: '+esc(c.round.lead)],
+        ['Delivered', esc(c.round.delivered)],['Open gaps', esc(c.round.open_gaps)],
+        ['Pilot price', esc(c.pilot_price)+' per closed transaction (unvalidated)'],
+        ['Collected revenue', esc(c.collected_revenue)],
+        ['Evidence discipline', esc(c.revenue_discipline)],
+        ['Naming flag', esc(c.round.naming_flag)]])+
+    srcChips(['genii-memory','tc-checklist'])+'</section>';
+}
+function kpiCard(label, value, hint, color){ return '<div class="card kpi"><div class="label">'+esc(label)+'</div><div class="value '+(color||'')+'">'+esc(value)+'</div><div class="hint">'+esc(hint)+'</div></div>'; }
+
+function renderPlatform(){
+  var p=S.platform;
+  return '<section class="page" id="page-platform"><h2 class="sec">Platform <span class="tag">GENII-PLATFORM REPO & PRODUCTION</span></h2>'+
+    '<p class="secdesc">Repo health, CI, deployment state. Verified snapshot '+esc(p.reviewed_at)+' (GitHub API). Production changes are David-approved actions only.</p>'+
+    '<div class="grid kpi">'+
+      kpiCard('Main head', p.main_head, 'CI: '+p.ci.workflows+' workflows · '+p.ci.runs+' runs · latest '+p.ci.latest_main, 'green')+
+      kpiCard('Live release', p.live_release.replace('r-20261021-',''), p.live_host+' · verified '+p.live_verified, 'gold')+
+      kpiCard('Drift', p.drift.commits+' commits', p.drift.files+' files ahead of live', 'amber')+
+      kpiCard('Open issues', String(p.open_issues), p.open_prs.count+' open PRs · '+p.open_prs.note, 'amber')+
+    '</div>'+
+    '<div class="truth"><b>Release blocker '+esc(p.blocker.issue)+':</b> '+esc(p.blocker.summary)+'</div>'+
+    kv([['Deploy access', esc(p.deploy_access)],['Backups / alerting', esc(p.backups)],['Stale branches', p.stale_branches+' codex/* branches'],
+        ['Nov update — main read', esc(p.nov_updates.main_read)],['Nov update — verified live', esc(p.nov_updates.live_source)],
+        ['Nov update — CI', esc(p.nov_updates.ci_status)],['Nov update — Jev blocker', esc(p.nov_updates.jev_blocker)],
+        ['Jev verdict — next action', esc(p.jev.next_action)],['Jev — promote readiness', esc(p.jev.promote_readiness)],['Jev — first release', esc(p.jev.first_release)]])+
+    srcChips(['platform-review','genii-memory'])+
+    '<h2 class="sec" style="font-size:13px">Actions</h2>'+ S.actions.filter(function(a){return a.system==='Platform';}).map(actionCard).join('')+'</section>';
+}
+
+function renderGoals(){
+  var a=S.agnt;
+  if(!a.available){
+    return '<section class="page" id="page-goals"><h2 class="sec">Goals & Workflows <span class="tag">AGNT PLATFORM</span></h2>'+
+      '<div class="notmeasured"><b>Live platform state unavailable in this build.</b> '+esc(a.reason||'')+'<br>Rebuild inside an AGNT session (or set AGNT_AUTH_TOKEN) to populate goals, workflows and agents. Nothing here is fabricated.</div></section>';
+  }
+  var gc=a.goal_counts, wc=a.workflow_counts;
+  var chipsHtml = '<div class="chips">'+Object.keys(gc).sort().map(function(k){return '<span class="chip">'+pill(k)+' '+gc[k]+'</span>';}).join('')+'</div>';
+  var wfChips = '<div class="chips">'+Object.keys(wc).sort().map(function(k){return '<span class="chip">'+pill(k)+' '+wc[k]+'</span>';}).join('')+'</div>';
+  var goalRows = a.goals.slice().sort(function(x,y){return String(x.status).localeCompare(String(y.status));}).map(function(g){
+    return [ '<span class="mono" style="color:var(--faint)">'+esc(String(g.id).slice(0,8))+'</span>', esc(g.title), pill(g.status),
+      (g.progress==null?'—':'<div class="bar"><i style="width:'+Math.max(0,Math.min(100,g.progress))+'%"></i></div>'), esc(g.priority||'') ];
+  });
+  var wfRows = a.workflows.slice().sort(function(x,y){return String(x.status).localeCompare(String(y.status)) || x.name.localeCompare(y.name);}).map(function(w){
+    return ['<span class="mono" style="color:var(--faint)">'+esc(String(w.id).slice(0,18))+'</span>', esc(w.name), pill(w.status)];
+  });
+  return '<section class="page" id="page-goals"><h2 class="sec">Goals & Workflows <span class="tag">AGNT PLATFORM · LIVE AT BUILD</span></h2>'+
+    '<p class="secdesc">Autonomous goals, the workflow registry and the agent fleet, read from the local AGNT API at build time. Status changes are human actions — see the Actions page.</p>'+
+    '<h2 class="sec" style="font-size:13px">Goals — '+a.goals.length+'</h2>'+chipsHtml+
+    table(['id','Goal','Status','Progress','Priority'], goalRows)+
+    '<h2 class="sec" style="font-size:13px">Workflows — '+a.workflows.length+'</h2>'+wfChips+
+    table(['id','Workflow','Status'], wfRows)+
+    '<h2 class="sec" style="font-size:13px">Agents — '+a.agents.length+'</h2>'+
+    '<div class="chips">'+a.agents.slice(0,60).map(function(x){return '<span class="chip">'+esc(x.name)+'</span>';}).join('')+'</div>'+
+    (a.executions && !a.executions.available ? '<div class="notmeasured">Execution log detail: '+esc(a.executions.note)+'</div>':'')+
+    srcChips([])+'<div class="chips"><span class="srcchip mono">AGNT local API (localhost:3333) · read-only · at build time</span></div></section>';
+}
+
+function renderTC(){
+  var t=S.tc, fx=t.matter;
+  var taskRows = Object.keys(t.tasks.by_status).map(function(k){return [pill(k), fmt(t.tasks.by_status[k])];});
+  var dlRows = Object.keys(t.deadlines.by_status).map(function(k){return [pill(k), fmt(t.deadlines.by_status[k])];});
+  var docRows = Object.keys(t.documents.by_status).map(function(k){return [pill(k), fmt(t.documents.by_status[k])];});
+  var gateRows = t.launch.gates.map(function(g){return [String(g.n), esc(g.name), pill(g.state), esc(g.owner)];});
+  var suiteTc = S.system_health.suites.filter(function(s){return s.id==='tc-growth';})[0];
+  return '<section class="page" id="page-tc"><h2 class="sec">TC Transactions <span class="tag">$400 TRANSACTION COORDINATION</span></h2>'+
+    '<p class="secdesc">Matters in flight, deadlines, task completion, and the launch board that gates the first invoice. The engine is verified; the service is not yet sellable.</p>'+
+    '<div class="synth">SYNTHETIC TEST DATA — matter '+esc(fx.id)+' is fictional, built to exercise the lifecycle. Numbers describe the engine, not a real client.</div>'+
+    '<div class="grid kpi">'+
+      kpiCard('Matter status', fx.status, fx.jurisdiction+' · '+fx.type+' · closes '+fx.closing_date, 'gold')+
+      kpiCard('Tasks', String(t.tasks.total), 'evidence missing on completed: '+t.tasks.completed_missing_evidence, t.tasks.completed_missing_evidence?'red':'green')+
+      kpiCard('Deadlines', String(t.deadlines.total), (t.deadlines.by_status['overdue']||0)+' overdue · '+(t.deadlines.by_status['met']||0)+' met', (t.deadlines.by_status['overdue']||0)?'red':'green')+
+      kpiCard('Approvals pending', String(t.approvals.by_status['pending']||0), 'human gates waiting', 'amber')+
+      kpiCard('Audit events', String(t.audit_events), 'immutable trail', 'green')+
+    '</div>'+
+    '<div class="twocol"><div><h2 class="sec" style="font-size:13px">Tasks by status</h2>'+table(['Status','Count'],taskRows)+
+    '<h2 class="sec" style="font-size:13px">Documents</h2>'+table(['Status','Count'],docRows)+'</div>'+
+    '<div><h2 class="sec" style="font-size:13px">Deadlines by status</h2>'+table(['Status','Count'],dlRows)+
+    '<h2 class="sec" style="font-size:13px">Overdue</h2>'+(t.deadlines.overdue.length?table(['ID','Deadline','Due'],t.deadlines.overdue.map(function(d){return ['<span class="mono">'+esc(d.id)+'</span>',esc(d.title),esc(d.due)];})):'<div class="notmeasured">None.</div>')+
+    '<h2 class="sec" style="font-size:13px">Pending approvals</h2>'+table(['ID','Gate','Requested from'],t.approvals.pending.map(function(x){return ['<span class="mono">'+esc(x.id)+'</span>','<span class="mono">'+esc(x.gate)+'</span>',esc(x.requested_from)];}))+'</div></div>'+
+    '<div class="truth"><b>Engine:</b> '+(suiteTc?esc(suiteTc.summary):'suite not run')+' · command <span class="mono">'+esc(suiteTc?suiteTc.command:'')+'</span></div>'+
+    '<h2 class="sec" style="font-size:13px">Launch board — “TC service is sellable” ('+t.launch.gates.length+' gates)</h2>'+
+    '<div class="chips">'+Object.keys(t.launch.state_counts).map(function(k){return '<span class="chip">'+pill(k)+' '+t.launch.state_counts[k]+'</span>';}).join('')+'</div>'+
+    table(['#','Gate','State','Owner'], gateRows)+
+    (t.launch.discrepancy?'<div class="alert critical"><span class="sev">CRITICAL</span><span>Published page claims cancellation terms exist in the engagement agreement; spec says they must be established before launch. One of them is wrong.</span><span class="src mono">tc-launch/CHECKLIST.md gate 8</span></div>':'')+
+    (t.launch.header_vs_summary.some(function(x){return x.mismatch;})?'<div class="notmeasured">Note: the checklist header table and its summary table disagree on gate counts (header 8/4/5 vs summary 9/4/5). The board above is parsed from the summary table; the discrepancy is flagged rather than silently resolved.</div>':'')+
+    srcChips(['tc-fixture','tc-checklist','tc-metrics','tc-build-complete'])+
+    '<h2 class="sec" style="font-size:13px">Actions</h2>'+ S.actions.filter(function(a){return a.system==='TC transactions';}).map(actionCard).join('')+'</section>';
+}
+
+function renderMarketplace(){
+  var m=S.marketplace;
+  var roleRows = m.roles.map(function(r){return ['<b>'+esc(r.name)+'</b><br><span class="mono" style="color:var(--faint)">'+esc(r.role_id)+'</span>', esc(r.price)+' <span style="color:var(--faint)">'+esc(r.unit)+'</span>', pill(r.availability), String(r.gates), String(r.can)+' / '+String(r.cannot)];});
+  var tplRows = m.templates.map(function(r){return ['<b>'+esc(r.name)+'</b><br><span class="mono" style="color:var(--faint)">'+esc(r.role_id)+'</span>', esc(r.price)+' <span style="color:var(--faint)">'+esc(r.unit)+'</span>', pill(r.availability)];});
+  return '<section class="page" id="page-marketplace"><h2 class="sec">Marketplace <span class="tag">ROLE CATALOG · PRICING · AVAILABILITY</span></h2>'+
+    '<p class="secdesc">Outcome-priced AI roles. Definitions are complete and machine-checked; nothing is deployed, nothing is hireable, no price is validated.</p>'+
+    '<div class="truth"><b>Truth box:</b> '+esc(m.truth)+'</div>'+
+    '<div class="grid kpi">'+
+      kpiCard('Published roles', String(m.roles.length), 'transaction lane', 'gold')+
+      kpiCard('Templates', String(m.templates.length), 'demand & listing lanes', 'gold')+
+      kpiCard('Action vocabulary', String(m.action_catalog.total), m.action_catalog.ai_forbidden+' AI-forbidden · '+m.action_catalog.licensed+' licensed', 'green')+
+      kpiCard('Human gate roles', String(m.human_roles), 'every gate names a human', 'green')+
+    '</div>'+
+    '<h2 class="sec" style="font-size:13px">Roles (definitions complete — not hireable)</h2>'+
+    table(['Role','Price','Availability','Gates','Can / Cannot'], roleRows)+
+    '<h2 class="sec" style="font-size:13px">Templates (specified, not built)</h2>'+
+    table(['Role','Price','Availability'], tplRows)+
+    srcChips(['marketplace-readme','marketplace-pricing','marketplace-actions','marketplace-human-roles'])+
+    '<h2 class="sec" style="font-size:13px">Actions</h2>'+ S.actions.filter(function(a){return a.system==='Marketplace';}).map(actionCard).join('')+'</section>';
+}
+
+function renderTenants(){
+  var t=S.tenant_isolation;
+  return '<section class="page" id="page-tenants"><h2 class="sec">Tenant Isolation <span class="tag">MULTI-BROKERAGE SEPARATION</span></h2>'+
+    '<p class="secdesc">How different brokerages\u2019 data and notifications stay separate. Design + local policy model; the platform port is a David-approved action.</p>'+
+    '<div class="grid kpi">'+
+      kpiCard('Status', 'DESIGN', t.status, 'amber')+
+      kpiCard('Access matrix', String(t.access_entries), 'actor/action/scope entries', 'gold')+
+      kpiCard('Recipient matrix', String(t.recipient_entries), 'routing entries', 'gold')+
+      kpiCard('Threat cases', String(t.threat_cases), t.approval_gates+' approval gates · '+t.open_questions+' open business questions', 'amber')+
+      kpiCard('Policy tests', String(t.suite_tests||t.policy_tests), t.readme_stale ? 'README stale: claims '+t.policy_tests+' — suite runs '+t.suite_tests : 'negative + collaboration + matrix assertions', t.readme_stale?'amber':'green')+
+    '</div>'+
+    (t.readme_stale?'<div class="notmeasured">⚠ The README claims '+t.policy_tests+' tests; the suite runs <b>'+t.suite_tests+'</b> — documentation drift; update the README.</div>':'')+
+    kv([['Architecture', esc(t.architecture)]])+
+    srcChips(['tenant-readme','tenant-access','tenant-recipient'])+
+    '<h2 class="sec" style="font-size:13px">Actions</h2>'+ S.actions.filter(function(a){return a.system==='Tenant isolation';}).map(actionCard).join('')+'</section>';
+}
+
+function renderCommercial(){
+  var c=S.commercial;
+  return '<section class="page" id="page-commercial"><h2 class="sec">Commercial <span class="tag">REVENUE · BILLING · ONBOARDING</span></h2>'+
+    '<p class="secdesc">Revenue attribution, billing rules and onboarding gates — machine-enforced, and currently processing zero dollars.</p>'+
+    '<div class="grid kpi">'+
+      kpiCard('TC service revenue', '$0', 'no engagement signed — gate 13 NOT STARTED', 'red')+
+      kpiCard('Collected (company)', '$3,056.87', esc(c.revenue.company_collected), 'green')+
+      kpiCard('Billing rules', 'B1–B'+c.billing_rules, 'fee '+c.fee+' · trigger: close · '+c.terms, 'gold')+
+      kpiCard('Attribution', 'A1–A'+c.attribution_rules, c.window_days+'-day window · once per transaction', 'gold')+
+      kpiCard('Onboarding', 'O1–O'+c.onboarding_rules, 'license verified before agreement · Tier-3 packet', 'gold')+
+    '</div>'+
+    '<div class="truth"><b>Honest state:</b> '+esc(c.truth)+'</div>'+
+    kv([['Fee', esc(c.fee)+' per closed transaction (fixed by B4)'],['Billing trigger', 'Transaction reaches closed with recorded close date, evidenced by a named human (B5/B6)'],
+        ['Send gate', 'Every invoice is a draft until a named human approves the send (B9)'],['Terms', esc(c.terms)+' (B10)'],['Stripe', esc(c.revenue.stripe)],['Price validated by a sale', pill('no — proposal only')]])+
+    srcChips(['commercial-billing','commercial-attribution','commercial-onboarding','commercial-rules','genii-memory'])+
+    '<h2 class="sec" style="font-size:13px">Actions</h2>'+ S.actions.filter(function(a){return a.system==='Commercial';}).map(actionCard).join('')+'</section>';
+}
+
+function renderHealth(){
+  var h=S.system_health;
+  var suiteRows = h.suites.map(function(s){return [esc(s.name)+(s.nondeterministic?' '+pill('FLAKY'):''), '<span class="mono" style="font-size:11px">'+esc(s.command)+'</span>', s.ok?pill('PASS'):pill('FAIL'), (s.counts?('<span class="mono" style="font-size:11px;color:var(--dim)">'+s.counts.pass+'/'+s.counts.tests+'</span> '):'')+'<span style="color:var(--dim);font-size:11.5px">'+esc(s.summary)+'</span>', '<span class="mono" style="font-size:11px;color:var(--faint)">'+esc(s.ran_at.replace('T',' ').slice(0,19))+'Z</span>'];});
+  var v=h.ai_job_market.by_verdict||{};
+  return '<section class="page" id="page-health"><h2 class="sec">System Health <span class="tag">VERIFICATION · CORPUS · HONEST GAPS</span></h2>'+
+    '<p class="secdesc">Error rates and execution health come from the systems\u2019 own deterministic suites, re-run on every dashboard refresh. What cannot be measured locally is labeled NOT MEASURED.</p>'+
+    '<h2 class="sec" style="font-size:13px">Verification suites (run at build)</h2>'+
+    table(['Suite','Command','Result','Summary','Ran at'], suiteRows)+
+    '<div class="twocol"><div>'+
+    '<h2 class="sec" style="font-size:13px">Approval gate (outbound compliance spine)</h2>'+
+    table(['Tier','Name','Behavior'], h.approval_gate.tiers.map(function(t){return ['Tier '+t.tier, '<span class="mono">'+esc(t.name)+'</span>', esc(t.meaning)];}))+
+    '<div class="chips"><span class="chip">assertions '+esc(h.approval_gate.assertions)+'</span><span class="chip">production transport: '+(h.approval_gate.wired?'wired':'not yet wired')+'</span></div></div>'+
+    '<div><h2 class="sec" style="font-size:13px">AI job corpus</h2>'+
+    '<div class="grid kpi">'+kpiCard('Jobs mapped', fmt(h.ai_job_market.total_jobs), h.ai_job_market.domains+' domains · generated '+String(h.ai_job_market.generated_at).slice(0,10),'gold')+
+    kpiCard('Automate now', fmt(v['AUTOMATE_NOW']||0), 'human-in-loop '+fmt(v['HUMAN_IN_LOOP']||0)+' · physical '+fmt(v['PHYSICAL_ORCHESTRATE']||0),'green')+'</div>'+
+    '<h2 class="sec" style="font-size:13px">OS hello-world loop</h2>'+
+    '<div class="chips"><span class="chip">'+h.os_hello_world.checks+' checks</span><span class="chip">provenance events: '+h.os_hello_world.provenance_events+'</span><span class="chip">hash-chained log verified</span></div></div></div>'+
+    '<h2 class="sec" style="font-size:13px">Not measured (no local source — shown honestly)</h2>'+
+    h.not_measured.map(function(x){return '<div class="notmeasured">'+esc(x)+'</div>';}).join('')+
+    srcChips(['approval-gate-readme','os-hello-readme','ai-jobs-stats'])+
+    '<h2 class="sec" style="font-size:13px">Actions</h2>'+ S.actions.filter(function(a){return a.system==='System health'||a.system==='Approval gate';}).map(actionCard).join('')+'</section>';
+}
+
+function renderActions(){
+  var groups=[['none','Safe to run any time — read-only, no approval needed'],['human','Human approval required'],['david','David\u2019s approval required'],['counsel','Counsel required (spend)']];
+  var html='<section class="page" id="page-actions"><h2 class="sec">Actions Queue <span class="tag">'+S.actions.length+' ACTIONS</span></h2>'+
+    '<p class="secdesc">Everything David or the team can do from here, grouped by who must approve. The dashboard never executes mutating actions — it shows exactly what each action is and what it needs.</p>';
+  groups.forEach(function(g){
+    var list=S.actions.filter(function(a){return a.approval===g[0];});
+    if(!list.length) return;
+    html+='<h2 class="sec" style="font-size:13px">'+esc(g[1])+' — '+list.length+'</h2>'+ list.map(actionCard).join('');
+  });
+  return html+'</section>';
+}
+
+function renderSources(){
+  var rows=S.sources.map(function(s){return ['<span class="mono">'+esc(s.path)+'</span>','<span class="mono" style="color:var(--faint)">'+esc(s.sha256.slice(0,16))+'…</span>',fmt(s.bytes)];});
+  return '<section class="page" id="page-sources"><h2 class="sec">Sources & Provenance <span class="tag">'+S.sources.length+' FILES</span></h2>'+
+    '<p class="secdesc">Every number on every page traces to one of these files (sha256 at build time) or to the local AGNT API. The checker re-hashes them on every build — a moved or edited source fails the build rather than serving stale numbers.</p>'+
+    table(['Path','sha256 (first 16)','Bytes'], rows)+
+    '<div class="notmeasured">Live platform section additionally reads the local AGNT API (localhost:3333): goals, workflows, agents — read-only, at build time, only when a session token is present.</div></section>';
+}
+
+document.getElementById('refreshBtn').addEventListener('click', function(){
+  var btn=this; btn.textContent='⟳ loading…';
+  fetch('./state.json?ts='+Date.now()).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(j){ window.GENII_STATE=j; render(); btn.textContent='⟳ Refresh'; })
+    .catch(function(){ btn.textContent='⟳ Refresh'; alert('Could not load ./state.json.\n\nOpen this dashboard over HTTP (e.g. python3 -m http.server) for in-browser refresh,\nor run:  node internal-dashboard/build_state.mjs'); });
+});
+if(location.protocol!=='file:'){ setInterval(function(){ fetch('./state.json?ts='+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(j){ if(j){window.GENII_STATE=j; render();} }).catch(function(){}); }, 120000); }
+render();
+})();
+</script>
+</body>
+</html>
