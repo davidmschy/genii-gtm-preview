@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/leads/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/leads/blog/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/leads/blog/what-a-qualified-lead-has-to-prove/</loc>
+    <lastmod>2026-11-24T12:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/leads/blog/separating-media-cost-from-vendor-cost/</loc>
+    <lastmod>2026-11-26T12:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://davidmschy.github.io/genii-gtm-preview/niche-sites/leads/blog/why-a-lead-you-cannot-call-is-not-a-lead/</loc>
+    <lastmod>2026-11-28T12:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>

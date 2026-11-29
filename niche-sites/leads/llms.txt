@@ -1,0 +1,41 @@
+# Genii Marketing Leads
+
+> You bring the budget, Genii runs the campaign. We write the ad copy, build the landing pages, run the campaign against your own funded account, qualify every inbound against your criteria, and hand you a contacted lead with the reason it was qualified. You pay a fee per qualified lead, and the ad budget you fund is spent on ads — never on us.
+
+Marketing Leads is served at https://davidmschy.github.io/genii-gtm-preview/niche-sites/leads. Audience: Independent real estate agents, small teams and property managers in California who need a steady flow of qualified seller and buyer conversations without carrying the ad spend or learning an ad platform.
+
+## Pricing
+$150 per qualified lead. Invoiced for each lead that passes your criteria, is confirmed contactable and is handed to you. The advertising budget is funded by you and paid directly to the ad platforms. A per-campaign setup fee is quoted in the engagement agreement before the campaign starts. Leads that do not pass your criteria are not billed and are not counted as qualified.
+
+## What it includes
+- Campaign definition, ad copy and a dedicated landing page built to your criteria.
+- Daily campaign monitoring and bid and budget adjustments inside the funded account.
+- Inbound qualification against the criteria you set, with the reason recorded for each lead.
+- Contactability verification and a handoff record showing when and how the lead was contacted.
+
+## What it does not include
+- Any advertising budget — that is funded by you, directly, to the platform.
+- Brokerage representation, agency relationships or licensed advice to the client.
+- Cold calling, door knocking or any other outreach the buyer did not request.
+- Home valuations, pricing opinions or comparative market analysis.
+
+## Status
+- This has not yet run on a live client transaction or campaign. The campaign machinery and the qualification record are verified on synthetic campaign data; the first real campaign is the pilot.
+- The advertising claims, disclosures and the criteria that define a qualified lead have not yet been reviewed by an advertising attorney. The gates hold until that review lands.
+- Today Genii staff run the campaign work; the system records it, checks it and proves it, and the accept-or-reject decision stays with a person at your brokerage.
+- The engagement agreement is still being written before the first campaign: it will state how paused campaigns, lead replacement and market-specific rates are handled.
+
+## Coverage
+- California (State): Campaigns run statewide with market-level qualification criteria.
+- Fresno (City): Central Valley campaigns, with the same criteria match and handoff record.
+- Bakersfield (City): Kern County campaigns priced on the published rate unless the agreement states otherwise.
+- Sacramento (City): Sacramento-area campaigns with buyer and seller criteria written separately.
+- Modesto (City): Stanislaus County campaigns under the same qualification and contactability gates.
+- San Jose (City): Bay Area campaigns with tighter qualification criteria to protect your call time.
+- Los Angeles (City): LA County campaigns, one record per lead from ad through to handoff.
+- San Diego (City): San Diego County campaigns with the same three gates before handoff.
+
+## Blog
+- [What a qualified lead actually has to prove](https://davidmschy.github.io/genii-gtm-preview/niche-sites/leads/blog/what-a-qualified-lead-has-to-prove/): A lead is qualified by criteria you wrote in advance, not by a vendor's definition after the fact — and the criterion it passed should be written down.
+- [Separating media cost from vendor cost](https://davidmschy.github.io/genii-gtm-preview/niche-sites/leads/blog/separating-media-cost-from-vendor-cost/): A customer-funded ad budget and a per-lead vendor fee are two different bills. Blurring them is how lead pricing gets dishonest.
+- [Why a lead you cannot call is not a lead](https://davidmschy.github.io/genii-gtm-preview/niche-sites/leads/blog/why-a-lead-you-cannot-call-is-not-a-lead/): Contactability is the gate most vendors skip, and it is the one that decides whether your call time is worth anything.
