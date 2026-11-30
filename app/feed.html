@@ -6,201 +6,32 @@
 <title>Genii — Home Feed (Demo Preview)</title>
 <meta name="description" content="Genii app home feed — design preview with fully synthetic demo data.">
 <style>
-/* ============================================================
-   GENII SHARED STYLE — one product language for the app preview
-   Dark navy canvas, glowing teal genie accent, card-based,
-   mobile-first. Inlined into each page so every file is
-   self-contained with zero external requests.
-   ============================================================ */
-:root{
-  --bg:#0B1426;
-  --bg-2:#0E1A30;
-  --card:#121F3A;
-  --card-2:#172748;
-  --line:rgba(140,163,199,.16);
-  --text:#EAF2FF;
-  --muted:#8CA3C7;
-  --teal:#2EE6A8;
-  --teal-dim:rgba(46,230,168,.12);
-  --teal-glow:rgba(46,230,168,.45);
-  --amber:#FFC24B;
-  --violet:#9B8CFF;
-  --red:#FF6B81;
-  --radius:16px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{
-  min-height:100vh;
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  background:
-    radial-gradient(120% 60% at 80% -10%, rgba(46,230,168,.10), transparent 55%),
-    radial-gradient(100% 50% at 0% 0%, rgba(155,140,255,.08), transparent 50%),
-    var(--bg);
-  line-height:1.45;
-}
-.app{max-width:480px;margin:0 auto;padding:0 16px 96px}
-h1{font-size:20px;letter-spacing:.2px}
-h2{font-size:15px;letter-spacing:.2px}
-em{font-style:normal;color:var(--muted);font-size:11px}
-
-/* demo banner */
-.demo-banner{
-  margin:12px 0 4px;padding:8px 12px;border-radius:12px;
-  background:var(--teal-dim);border:1px solid rgba(46,230,168,.35);
-  color:var(--teal);font-size:11px;font-weight:700;letter-spacing:.8px;
-  text-transform:uppercase;text-align:center;
-}
-.demo-banner span{color:var(--muted);font-weight:500;text-transform:none;letter-spacing:0}
-
-/* header */
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 12px}
-.brand{display:flex;align-items:center;gap:9px}
-.brand .word{font-size:20px;font-weight:800;letter-spacing:.4px}
-.brand .word i{font-style:normal;color:var(--teal);text-shadow:0 0 14px var(--teal-glow)}
-.icon-btn{
-  position:relative;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);
-  background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--muted);
-}
-.icon-btn .dot{
-  position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;
-  background:var(--teal);box-shadow:0 0 8px var(--teal-glow);
-}
-
-/* search */
-.search{
-  display:flex;align-items:center;gap:9px;margin:6px 0 14px;padding:12px 14px;
-  background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--muted);
-}
-.search input{
-  flex:1;background:none;border:0;outline:0;color:var(--text);font-size:14px;
-}
-.search input::placeholder{color:var(--muted)}
-
-/* cards */
-.card{
-  background:linear-gradient(160deg,var(--card-2),var(--card));
-  border:1px solid var(--line);border-radius:var(--radius);
-  padding:16px;margin-bottom:14px;
-  box-shadow:0 8px 24px rgba(2,8,20,.35);
-}
-.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.tag{
-  font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
-  color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 8px;
-}
-.tag.teal{color:var(--teal);border-color:rgba(46,230,168,.4);background:var(--teal-dim)}
-
-/* buttons */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  border:0;border-radius:14px;padding:13px 18px;font-size:14px;font-weight:700;
-  cursor:pointer;color:#062116;background:linear-gradient(135deg,#3DF0B4,#1FCB90);
-  box-shadow:0 0 0 1px rgba(46,230,168,.5),0 6px 20px rgba(46,230,168,.25);
-  text-decoration:none;
-}
-.btn:active{transform:translateY(1px)}
-.btn.ghost{
-  background:transparent;color:var(--teal);border:1px solid rgba(46,230,168,.45);box-shadow:none;
-}
-.linkbtn{
-  background:none;border:0;color:var(--teal);font-size:12px;font-weight:700;cursor:pointer;
-  padding:2px 0;
-}
-
-/* bottom tab nav */
-.tabbar{
-  position:fixed;left:0;right:0;bottom:0;z-index:10;
-  display:flex;justify-content:center;
-  background:rgba(11,20,38,.92);backdrop-filter:blur(10px);
-  border-top:1px solid var(--line);
-}
-.tabbar .tabs{display:flex;width:100%;max-width:480px}
-.tab{
-  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
-  padding:9px 0 12px;color:var(--muted);font-size:10px;font-weight:600;
-  text-decoration:none;border:0;background:none;cursor:pointer;
-}
-.tab.active{color:var(--teal)}
-.tab.active svg{filter:drop-shadow(0 0 6px var(--teal-glow))}
-
-/* ---- feed-specific ---- */
-.pv-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
-.pv-value{font-size:30px;font-weight:800;letter-spacing:.3px}
-.pv-delta{color:var(--teal);font-size:12px;font-weight:700;margin-top:2px}
-.spark{flex-shrink:0}
-.pills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
-.pill{
-  background:rgba(11,20,38,.6);border:1px solid var(--line);border-radius:12px;
-  padding:9px 6px;text-align:center;
-}
-.pill b{display:block;font-size:15px}
-.pill span{font-size:10px;color:var(--muted)}
-
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 10px}
-
-.agent-card .ac-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.agent-card .ac-icon{
-  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;
-  background:var(--teal-dim);border:1px solid rgba(46,230,168,.35);color:var(--teal);
-}
-.agent-card .ac-icon.violet{background:rgba(155,140,255,.12);border-color:rgba(155,140,255,.4);color:var(--violet)}
-.agent-card .ac-icon.amber{background:rgba(255,194,75,.12);border-color:rgba(255,194,75,.4);color:var(--amber)}
-.ac-title{font-size:14px;font-weight:800}
-.ac-sub{font-size:11px;color:var(--muted)}
-.ac-status{margin-left:auto;font-size:10px;font-weight:700;color:var(--teal);display:flex;align-items:center;gap:5px}
-.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal-glow)}
-.progress{height:6px;border-radius:999px;background:rgba(140,163,199,.15);overflow:hidden;margin:4px 0 8px}
-.progress i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#1FCB90,#3DF0B4);box-shadow:0 0 10px var(--teal-glow)}
-.ac-meta{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted)}
-.ac-meta b{color:var(--text)}
-.partner{
-  font-size:10px;font-weight:700;color:var(--muted);border:1px dashed var(--line);
-  border-radius:8px;padding:3px 7px;
-}
-
-.feed-item{display:flex;gap:11px;padding:11px 0;border-top:1px solid var(--line)}
-.feed-item:first-of-type{border-top:0}
-.feed-ic{
-  width:32px;height:32px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;
-  background:rgba(11,20,38,.7);border:1px solid var(--line);color:var(--teal);
-}
-.feed-body{flex:1;min-width:0}
-.feed-text{font-size:13px}
-.feed-text b{font-weight:700}
-.feed-time{font-size:10px;color:var(--muted);margin-top:2px}
-.feed-actions{display:flex;gap:10px;margin-top:6px}
-
-.cta{
-  text-align:center;padding:22px 16px;
-  background:
-    radial-gradient(120% 140% at 50% -30%, rgba(46,230,168,.22), transparent 60%),
-    linear-gradient(160deg,var(--card-2),var(--card));
-  border:1px solid rgba(46,230,168,.4);
-}
-.cta h2{font-size:17px;margin-bottom:6px}
-.cta p{font-size:12px;color:var(--muted);margin-bottom:14px}
-.cta .fine{font-size:10px;color:var(--muted);margin-top:10px}
+/* GENII SHARED STYLE — light theme; logo blue sampled from the official artwork. */
+:root{color-scheme:light;--bg:#FFFFFF;--text:#171717;--muted:#595959;--line:#E4E4E4;--soft:#F7F7F7;--blue:#001F3F;--tint:#EFF4FA;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,7vw,34px);line-height:1.13;letter-spacing:-.045em;font-weight:650}h2{font-size:17px;line-height:1.25;letter-spacing:-.025em;font-weight:650}em{font-size:12px;font-style:normal;color:var(--muted)}
+button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default}a{color:inherit}svg{vertical-align:middle}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.app{width:min(100%,560px);margin-inline:auto;padding-inline:20px}.topbar{display:flex;align-items:center;justify-content:space-between;min-height:72px}.brand{display:flex;align-items:center;color:var(--blue)}.genii-logo{display:block;width:108px;height:auto}
+.icon-btn{position:relative;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:white;color:var(--text)}.icon-btn:hover,.btn.plain:hover{background:var(--soft)}
+.demo-banner{display:inline-flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:2px 0 16px;font-size:12px;font-weight:650;color:var(--blue)}.demo-banner span{font-weight:400;color:var(--muted)}
+.card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}.card-head,.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.card-head{margin-bottom:13px}.tag{flex-shrink:0;border-radius:20px;background:var(--soft);color:var(--muted);font-size:10px;font-weight:650;padding:4px 8px}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid transparent;border-radius:999px;padding:9px 16px;color:#fff;background:var(--blue);font-size:14px;font-weight:650;text-decoration:none}.btn:hover{background:#12375B}.btn.ghost,.btn.plain{background:white;color:var(--blue);border-color:var(--line)}.btn.ghost:hover{background:var(--tint)}.btn:active{transform:translateY(1px)}
+.app{padding-bottom:calc(90px + env(safe-area-inset-bottom))}.dot{position:absolute;top:10px;right:11px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.page-title{margin:0 0 16px}.search{display:flex;align-items:center;gap:10px;padding:0 13px;border:1px solid var(--line);border-radius:24px;margin:0 0 19px;background:var(--soft);color:var(--muted);min-height:46px}.search svg{flex:none}.search:focus-within{outline:2px solid var(--blue);outline-offset:2px}.search input{width:100%;min-width:0;background:transparent;border:0;outline:none;color:var(--text);font-size:16px}.search input::placeholder{font-size:13px;color:var(--muted)}
+.portfolio{padding:18px 16px}.pv-row{display:flex;align-items:end;justify-content:space-between;gap:8px}.pv-value{font-size:34px;font-weight:650;line-height:1.2;letter-spacing:-.055em;font-variant-numeric:tabular-nums}.pv-delta{font-size:12px;font-weight:600;color:var(--blue);margin-top:5px}.spark{width:min(35%,140px);height:auto;color:var(--blue)}
+.pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:15px}.pill{padding:8px 3px;text-align:center;background:var(--soft);border-radius:10px}.pill b{display:block;font-size:14px}.pill span{font-size:10px;color:var(--muted);display:block}
+.section-head{margin:26px 0 11px}.agent-card .ac-top{display:flex;align-items:center;gap:9px;margin-bottom:12px}.ac-icon,.feed-ic{display:grid;place-items:center;flex:none;color:var(--blue);background:var(--tint);border-radius:11px;width:36px;height:36px}.ac-title{font-size:13px;font-weight:700;line-height:1.3}.ac-sub,.ac-meta,.feed-time{color:var(--muted);font-size:11px}.ac-status{margin-left:auto;color:var(--blue);font-weight:650;font-size:10px;white-space:nowrap;display:flex;gap:4px;align-items:center}.pulse{width:5px;height:5px;border-radius:50%;background:var(--blue)}.progress{height:4px;background:var(--soft);border-radius:8px;overflow:hidden;margin-bottom:9px}.progress i{display:block;height:100%;background:var(--blue);border-radius:8px}.ac-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px}.ac-meta b{color:var(--text)}.partner{font-size:10px;color:var(--muted)}
+.feed-item{display:flex;gap:10px;padding:11px 0 7px;border-top:1px solid var(--line)}.feed-item:first-child{border-top:0;padding-top:0}.feed-ic{width:32px;height:32px;background:var(--soft)}.feed-body{min-width:0}.feed-text{font-size:13px}.feed-time{margin-top:3px}.feed-actions{display:flex;gap:12px}.linkbtn{border:0;background:none;color:var(--blue);min-height:40px;padding:0;font-size:12px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.cta{text-align:center;background:var(--tint);border-color:var(--tint);padding:22px 16px}.cta p,.cta .fine{font-size:12px;color:var(--muted);margin:7px 0 12px}.cta .fine{margin:10px 0 0}.tabbar{position:fixed;inset:auto 0 0;z-index:10;display:flex;justify-content:center;background:white;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}.tabs{display:flex;width:min(100%,560px)}.tab{flex:1;min-width:0;min-height:57px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;font-size:10px;color:var(--muted);font-weight:550;text-decoration:none;border:0;background:none;padding:5px 0}.tab.active,.tab:hover{color:var(--blue)}.tab.active{font-weight:750}
 </style>
 </head>
 <body>
 <div class="app">
 
-  <div class="demo-banner">Demo preview <span>— every number, name and status on this screen is synthetic</span></div>
 
   <!-- 1. Header -->
   <header class="topbar">
-    <div class="brand">
-      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path d="M16 3c1.8 2.6 2.6 4.4 2.6 6.1 0 1.6-1.1 2.9-2.6 2.9s-2.6-1.3-2.6-2.9c0-1.7.8-3.5 2.6-6.1z" fill="#2EE6A8"/>
-        <path d="M7 15.5c0-.8.7-1.5 1.5-1.5h15c.8 0 1.5.7 1.5 1.5S24.3 17 23.5 17h-.6c.3 1 .5 2 .5 3.1 0 4.6-3.3 7.9-7.4 7.9s-7.4-3.3-7.4-7.9c0-1.1.2-2.1.5-3.1h-.6C7.7 17 7 16.3 7 15.5z" fill="#2EE6A8" opacity=".85"/>
-        <circle cx="13.2" cy="20.4" r="1.3" fill="#0B1426"/>
-        <circle cx="18.8" cy="20.4" r="1.3" fill="#0B1426"/>
-        <path d="M13.6 24c1.5 1 3.3 1 4.8 0" stroke="#0B1426" stroke-width="1.4" stroke-linecap="round"/>
-      </svg>
-      <span class="word">gen<i>ii</i></span>
-    </div>
+    <div class="brand"><svg class="genii-logo" role="img" aria-label="Genii" width="108" height="32" viewBox="0 0 440 126"><path fill="currentColor" d="M317 0h3v1H317zM371 0h2v1H371zM425 0h3v1H425zM49 1h20v1H49zM316 1h5v1H316zM369 1h5v1H369zM424 1h5v1H424zM43 2h33v1H43zM315 2h7v1H315zM368 2h8v1H368zM423 2h7v1H423zM39 3h41v1H39zM141 3h50v1H141zM227 3h17v1H227zM314 3h9v1H314zM367 3h10v1H367zM422 3h9v1H422zM36 4h47v1H36zM137 4h55v1H137zM225 4h23v1H225zM313 4h11v1H313zM366 4h12v1H366zM421 4h11v1H421zM33 5h52v1H33zM134 5h59v1H134zM224 5h26v1H224zM312 5h13v1H312zM365 5h14v1H365zM420 5h13v1H420zM31 6h56v1H31zM133 6h62v1H133zM223 6h29v1H223zM311 6h15v1H311zM364 6h16v1H364zM419 6h15v1H419zM29 7h60v1H29zM132 7h64v1H132zM223 7h30v1H223zM310 7h16v1H310zM363 7h18v1H363zM418 7h17v1H418zM27 8h64v1H27zM131 8h66v1H131zM222 8h32v1H222zM309 8h18v1H309zM362 8h19v1H362zM417 8h19v1H417zM25 9h67v1H25zM186 9h12v1H186zM222 9h33v1H222zM308 9h20v1H308zM362 9h20v1H362zM416 9h21v1H416zM24 10h69v1H24zM130 9h37v2H130zM186 10h13v1H186zM222 10h34v1H222zM308 10h21v1H308zM361 10h22v1H361zM415 10h22v1H415zM22 11h72v1H22zM186 11h14v1H186zM222 11h35v1H222zM307 11h22v1H307zM360 11h24v1H360zM414 11h24v1H414zM21 12h74v1H21zM129 11h38v2H129zM222 12h36v1H222zM306 12h24v1H306zM359 12h25v1H359zM414 12h25v1H414zM20 13h76v1H20zM222 13h37v1H222zM306 13h25v1H306zM359 13h26v1H359zM413 13h26v1H413zM19 14h78v1H19zM222 14h38v1H222zM17 15h81v1H17zM186 12h15v4H186zM358 14h27v2H358zM16 16h82v1H16zM128 13h39v4H128zM175 9h3v8H175zM186 16h14v1H186zM222 15h39v2H222zM15 17h83v1H15zM128 17h71v1H128zM222 17h40v1H222zM15 18h84v1H15zM128 18h70v1H128zM222 18h41v1H222zM14 19h85v1H14zM127 19h70v1H127zM13 20h86v1H13zM127 20h69v1H127zM222 19h42v2H222zM12 21h87v1H12zM127 21h68v1H127zM222 21h43v1H222zM127 22h67v1H127zM11 22h88v2H11zM127 23h65v1H127zM222 22h44v2H222zM10 24h42v1H10zM66 24h33v1H66zM127 24h64v1H127zM222 24h45v1H222zM9 25h39v1H9zM69 25h30v1H69zM127 25h34v1H127zM9 26h37v1H9zM71 26h28v1H71zM127 26h31v1H127zM222 25h46v2H222zM8 27h36v1H8zM73 27h26v1H73zM127 27h30v1H127zM222 27h47v1H222zM8 28h34v1H8zM74 28h25v1H74zM127 28h29v1H127zM7 29h34v1H7zM75 29h23v1H75zM222 28h48v2H222zM413 14h27v16H413zM7 30h33v1H7zM76 30h22v1H76zM222 30h49v1H222zM6 31h33v1H6zM77 31h21v1H77zM6 32h32v1H6zM78 32h20v1H78zM222 31h50v2H222zM305 14h26v19H305zM5 33h32v1H5zM79 33h19v1H79zM305 33h5v1H305zM317 33h14v1H317zM81 34h16v1H81zM222 33h51v2H222zM317 34h2v1H317zM358 16h28v19H358zM5 34h31v2H5zM222 35h52v1H222zM4 36h31v1H4zM222 36h53v1H222zM249 37h26v1H249zM4 37h30v2H4zM249 38h27v1H249zM426 30h2v9H426zM438 30h2v9H438zM250 39h26v1H250zM413 30h3v10H413zM425 39h15v1H425zM3 39h30v2H3zM251 40h26v1H251zM328 34h3v7H328zM3 41h29v1H3zM251 41h27v1H251zM305 34h4v8H305zM317 35h3v7H317zM327 41h4v1H327zM413 40h27v2H413zM252 42h26v1H252zM305 42h26v1H305zM383 35h3v8H383zM2 42h30v2H2zM252 43h27v1H252zM327 43h4v1H327zM358 35h15v9H358zM382 43h4v1H382zM253 44h26v1H253zM358 44h28v2H358zM2 44h29v3H2zM254 45h26v2H254zM382 46h4v1H382zM1 47h30v1H1zM255 47h26v1H255zM255 48h27v1H255zM256 49h26v1H256zM305 43h15v8H305zM328 44h3v7H328zM127 29h28v23H127zM257 50h26v2H257zM413 42h15v10H413zM438 42h2v10H438zM1 48h29v5H1zM127 52h61v1H127zM258 52h26v1H258zM127 53h62v1H127zM258 53h27v1H258zM1 53h28v2H1zM127 54h63v1H127zM259 54h26v1H259zM383 47h3v8H383zM127 55h65v1H127zM259 55h27v1H259zM358 46h4v10H358zM371 46h3v10H371zM382 55h4v1H382zM127 56h66v1H127zM260 56h26v1H260zM127 57h67v1H127zM89 58h4v1H89zM186 58h9v1H186zM261 57h26v2H261zM88 59h6v1H88zM186 59h10v1H186zM262 59h26v1H262zM87 60h8v1H87zM186 60h11v1H186zM262 60h27v1H262zM86 61h10v1H86zM263 61h26v1H263zM85 62h12v1H85zM84 63h14v1H84zM264 62h26v2H264zM83 64h16v1H83zM186 61h12v4H186zM82 65h18v1H82zM127 58h40v8H127zM175 58h3v8H175zM186 65h11v1H186zM265 64h26v2H265zM81 66h20v1H81zM127 66h69v1H127zM266 66h26v1H266zM80 67h21v1H80zM127 67h68v1H127zM266 67h27v1H266zM79 68h23v1H79zM127 68h67v1H127zM267 68h26v1H267zM79 69h24v1H79zM127 69h66v1H127zM78 70h26v1H78zM127 70h65v1H127zM268 69h26v2H268zM127 71h64v1H127zM269 71h26v1H269zM0 55h29v18H0zM127 72h62v1H127zM269 72h27v1H269zM0 73h30v1H0zM127 73h61v1H127zM270 73h26v1H270zM77 71h27v4H77zM90 75h3v1H90zM271 74h26v2H271zM272 76h26v1H272zM1 74h29v4H1zM272 77h27v1H272zM273 78h26v1H273zM273 79h27v1H273zM274 80h26v1H274zM1 78h30v4H1zM275 81h26v1H275zM77 75h5v8H77zM90 76h2v7H90zM101 75h3v8H101zM275 82h27v1H275zM77 83h16v1H77zM100 83h4v1H100zM276 83h26v1H276zM2 82h30v3H2zM276 84h27v1H276zM277 85h27v1H277zM2 85h31v2H2zM278 86h26v1H278zM305 51h26v36H305zM278 87h53v1H278zM3 87h31v2H3zM3 89h32v1H3zM279 88h52v2H279zM4 90h31v1H4zM280 90h51v1H280zM4 91h32v1H4zM4 92h33v1H4zM281 91h50v2H281zM4 93h34v1H4zM282 93h49v1H282zM5 94h34v1H5zM5 95h35v1H5zM283 94h48v2H283zM6 96h35v1H6zM77 84h27v13H77zM127 74h28v23H127zM284 96h30v1H284zM358 56h28v41H358zM413 52h27v45H413zM6 97h36v1H6zM7 98h36v1H7zM146 97h10v2H146zM285 97h29v2H285zM7 99h38v1H7zM146 99h11v1H146zM286 99h28v1H286zM8 100h39v1H8zM77 97h9v4H77zM146 100h12v1H146zM8 101h41v1H8zM74 101h12v1H74zM146 101h15v1H146zM287 100h27v2H287zM9 102h44v1H9zM71 102h15v1H71zM95 97h9v6H95zM146 102h48v1H146zM288 102h26v1H288zM9 103h77v1H9zM93 103h11v1H93zM145 103h50v1H145zM10 104h76v1H10zM145 104h51v1H145zM289 103h25v2H289zM146 105h52v1H146zM290 105h24v1H290zM11 105h75v2H11zM127 97h10v10H127zM146 106h53v1H146zM291 106h23v1H291zM324 96h7v11H324zM377 97h9v10H377zM12 107h74v1H12zM146 107h54v1H146zM322 107h9v1H322zM431 107h1v1H431zM13 108h73v1H13zM146 108h55v1H146zM292 107h22v2H292zM323 108h8v1H323zM376 107h10v2H376zM14 109h72v1H14zM186 109h16v1H186zM293 109h21v1H293zM15 110h71v1H15zM186 110h17v1H186zM294 110h20v1H294zM16 111h70v1H16zM295 111h19v1H295zM17 112h69v1H17zM128 107h9v6H128zM296 112h18v1H296zM18 113h68v1H18zM95 104h9v10H95zM129 113h8v1H129zM146 109h21v5H146zM186 111h18v3H186zM297 113h17v1H297zM19 114h85v1H19zM20 115h84v1H20zM129 114h38v2H129zM186 114h17v2H186zM298 114h16v2H298zM22 116h81v1H22zM130 116h37v1H130zM175 109h3v8H175zM186 116h16v1H186zM299 116h15v1H299zM23 117h78v1H23zM130 117h71v1H130zM301 117h13v1H301zM25 118h74v1H25zM131 118h69v1H131zM302 118h12v1H302zM324 109h7v10H324zM27 119h70v1H27zM132 119h67v1H132zM303 119h28v1H303zM358 97h9v23H358zM377 109h9v11H377zM413 97h10v23H413zM433 97h7v23H433zM29 120h66v1H29zM133 120h64v1H133zM304 120h27v1H304zM32 121h60v1H32zM134 121h62v1H134zM222 37h26v85H222zM306 121h24v1H306zM358 120h27v2H358zM413 120h27v2H413zM35 122h54v1H35zM137 122h58v1H137zM223 122h24v1H223zM308 122h21v1H308zM359 122h26v1H359zM413 122h26v1H413zM38 123h47v1H38zM141 123h52v1H141zM224 123h22v1H224zM312 123h16v1H312zM360 123h24v1H360zM414 123h24v1H414zM43 124h38v1H43zM49 125h24v1H49z"/><path fill="#fff" d="M167 9h8v8H167zM178 9h8v8H178zM310 33h7v1H310zM319 34h9v1H319zM416 30h10v9H416zM428 30h10v9H428zM416 39h9v1H416zM320 35h8v6H320zM309 34h8v8H309zM320 41h7v1H320zM373 35h10v8H373zM320 43h7v1H320zM373 43h9v1H373zM374 46h8v1H374zM320 44h8v7H320zM428 42h10v10H428zM374 47h9v8H374zM362 46h9v10H362zM374 55h8v1H374zM167 58h8v8H167zM178 58h8v8H178zM93 75h8v1H93zM82 75h8v8H82zM92 76h9v7H92zM93 83h7v1H93zM86 97h9v6H86zM137 97h9v6H137zM86 103h7v1H86zM137 103h8v2H137zM314 96h10v11H314zM367 97h10v10H367zM423 97h10v10H423zM314 107h8v1H314zM423 107h8v1H423zM432 107h1v1H432zM314 108h9v1H314zM367 107h9v2H367zM86 104h9v10H86zM137 105h9v9H137zM167 109h8v8H167zM178 109h8v8H178zM314 109h10v10H314zM367 109h10v11H367zM423 108h10v12H423z"/></svg></div>
     <button class="icon-btn" type="button" aria-label="Notifications (demo)">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
@@ -209,7 +40,9 @@ em{font-style:normal;color:var(--muted);font-size:11px}
       <span class="dot"></span>
     </button>
   </header>
+  <div class="demo-banner">Demo preview <span>— every number, name and status on this screen is synthetic</span></div>
 
+  <h1 class="page-title">Home</h1>
   <!-- 2. Search -->
   <label class="search">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -229,13 +62,13 @@ em{font-style:normal;color:var(--muted);font-size:11px}
       <svg class="spark" width="120" height="44" viewBox="0 0 120 44" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#2EE6A8" stop-opacity=".35"/>
-            <stop offset="1" stop-color="#2EE6A8" stop-opacity="0"/>
+            <stop offset="0" stop-color="currentColor" stop-opacity=".35"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
           </linearGradient>
         </defs>
         <path d="M2 36 L16 32 L30 34 L44 26 L58 28 L72 18 L86 20 L100 10 L118 6 L118 44 L2 44 Z" fill="url(#sg)"/>
-        <path d="M2 36 L16 32 L30 34 L44 26 L58 28 L72 18 L86 20 L100 10 L118 6" stroke="#2EE6A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="118" cy="6" r="3" fill="#2EE6A8"/>
+        <path d="M2 36 L16 32 L30 34 L44 26 L58 28 L72 18 L86 20 L100 10 L118 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="118" cy="6" r="3" fill="currentColor"/>
       </svg>
     </div>
     <div class="pills">
@@ -260,12 +93,12 @@ em{font-style:normal;color:var(--muted);font-size:11px}
         <div class="ac-title">Acquisitions &mdash; Scout-6</div>
         <div class="ac-sub">Scanning 3 markets against your buy box</div>
       </div>
-      <div class="ac-status"><span class="pulse"></span>LIVE</div>
+      <div class="ac-status"><span class="pulse"></span>Demo</div>
     </div>
     <div class="progress"><i style="width:62%"></i></div>
     <div class="ac-meta">
       <span><b>2</b> pending offers &middot; <b>14</b> matches this week</span>
-      <span class="partner">partner: Zillow (demo)</span>
+      <span class="partner">Example: Zillow (demo)</span>
     </div>
   </section>
 
@@ -280,12 +113,12 @@ em{font-style:normal;color:var(--muted);font-size:11px}
         <div class="ac-title">Financing &mdash; Rate-Watch</div>
         <div class="ac-sub">Monitoring lender quotes for 2 deals</div>
       </div>
-      <div class="ac-status"><span class="pulse"></span>LIVE</div>
+      <div class="ac-status"><span class="pulse"></span>Demo</div>
     </div>
     <div class="progress"><i style="width:40%"></i></div>
     <div class="ac-meta">
       <span><b>1</b> quote to review &middot; pre-approval on file</span>
-      <span class="partner">partner: Rocket Mortgage (demo)</span>
+      <span class="partner">Example: Rocket Mortgage (demo)</span>
     </div>
   </section>
 
@@ -300,12 +133,12 @@ em{font-style:normal;color:var(--muted);font-size:11px}
         <div class="ac-title">Operations &amp; Remodel &mdash; Build-Bot</div>
         <div class="ac-sub">Coordinating 2 contractor bids</div>
       </div>
-      <div class="ac-status"><span class="pulse"></span>LIVE</div>
+      <div class="ac-status"><span class="pulse"></span>Demo</div>
     </div>
     <div class="progress"><i style="width:78%"></i></div>
     <div class="ac-meta">
       <span><b>1</b> bid awaiting approval &middot; on schedule</span>
-      <span class="partner">partner: Angi (demo)</span>
+      <span class="partner">Example: Angi (demo)</span>
     </div>
   </section>
 
@@ -371,10 +204,6 @@ em{font-style:normal;color:var(--muted);font-size:11px}
 
   <!-- 6. Hire CTA -->
   <section class="card cta" aria-label="Hire an autonomous agent">
-    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true" style="margin-bottom:8px">
-      <path d="M16 3c1.8 2.6 2.6 4.4 2.6 6.1 0 1.6-1.1 2.9-2.6 2.9s-2.6-1.3-2.6-2.9c0-1.7.8-3.5 2.6-6.1z" fill="#2EE6A8"/>
-      <path d="M7 15.5c0-.8.7-1.5 1.5-1.5h15c.8 0 1.5.7 1.5 1.5S24.3 17 23.5 17h-.6c.3 1 .5 2 .5 3.1 0 4.6-3.3 7.9-7.4 7.9s-7.4-3.3-7.4-7.9c0-1.1.2-2.1.5-3.1h-.6C7.7 17 7 16.3 7 15.5z" fill="#2EE6A8" opacity=".85"/>
-    </svg>
     <h2>HIRE AUTONOMOUS AGENT</h2>
     <p>Launch a mission &mdash; acquisitions, financing, or a full remodel run. Outcome-based commission: you pay only on success.</p>
     <a class="btn" href="onboarding.html">Launch a mission</a>

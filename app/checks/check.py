@@ -9,7 +9,7 @@ PASS CONDITION (all units must pass):
       CSS + inline JS only. Placeholder URLs inside visible snippet TEXT are
       allowed (they are copy-paste content, not subresource loads).
   U4  shared product style: both files carry the GENII SHARED STYLE block with
-      the same brand tokens (--bg:#0B1426, --teal:#2EE6A8)
+      the same brand tokens (--bg:#FFFFFF, --blue:#001F3F)
   U5  feed required sections: header brand, search placeholder, Portfolio
       Overview + sparkline + 4 stat pills, Active AI Agents & Campaigns with
       Acquisitions/Financing/Operations cards, Activity Feed with [Review]/
@@ -107,9 +107,9 @@ def u4():
         html = read(p)
         base = os.path.basename(p)
         assert "GENII SHARED STYLE" in html, f"shared style marker missing in {base}"
-        assert "--bg:#0B1426" in html, f"navy token missing in {base}"
-        assert "--teal:#2EE6A8" in html, f"teal token missing in {base}"
-        assert 'class="brand"' in html and ">gen<i>ii</i></span>" in html, \
+        assert "--bg:#FFFFFF" in html, f"white background token missing in {base}"
+        assert "--blue:#001F3F" in html, f"official logo blue token missing in {base}"
+        assert 'class="brand"' in html and 'class="genii-logo" role="img" aria-label="Genii"' in html, \
             f"genii wordmark missing in {base}"
 
 

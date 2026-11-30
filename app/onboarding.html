@@ -6,239 +6,39 @@
 <title>Genii — Onboarding: Three Trainings (Demo Preview)</title>
 <meta name="description" content="Genii three-step onboarding walkthrough — design preview with fully synthetic demo data.">
 <style>
-/* ============================================================
-   GENII SHARED STYLE — one product language for the app preview
-   Dark navy canvas, glowing teal genie accent, card-based,
-   mobile-first. Inlined into each page so every file is
-   self-contained with zero external requests.
-   ============================================================ */
-:root{
-  --bg:#0B1426;
-  --bg-2:#0E1A30;
-  --card:#121F3A;
-  --card-2:#172748;
-  --line:rgba(140,163,199,.16);
-  --text:#EAF2FF;
-  --muted:#8CA3C7;
-  --teal:#2EE6A8;
-  --teal-dim:rgba(46,230,168,.12);
-  --teal-glow:rgba(46,230,168,.45);
-  --amber:#FFC24B;
-  --violet:#9B8CFF;
-  --red:#FF6B81;
-  --radius:16px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{
-  min-height:100vh;
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  background:
-    radial-gradient(120% 60% at 80% -10%, rgba(46,230,168,.10), transparent 55%),
-    radial-gradient(100% 50% at 0% 0%, rgba(155,140,255,.08), transparent 50%),
-    var(--bg);
-  line-height:1.45;
-}
-.app{max-width:480px;margin:0 auto;padding:0 16px 40px}
-h1{font-size:20px;letter-spacing:.2px}
-h2{font-size:15px;letter-spacing:.2px}
-em{font-style:normal;color:var(--muted);font-size:11px}
-
-/* demo banner */
-.demo-banner{
-  margin:12px 0 4px;padding:8px 12px;border-radius:12px;
-  background:var(--teal-dim);border:1px solid rgba(46,230,168,.35);
-  color:var(--teal);font-size:11px;font-weight:700;letter-spacing:.8px;
-  text-transform:uppercase;text-align:center;
-}
-.demo-banner span{color:var(--muted);font-weight:500;text-transform:none;letter-spacing:0}
-
-/* header */
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 12px}
-.brand{display:flex;align-items:center;gap:9px}
-.brand .word{font-size:20px;font-weight:800;letter-spacing:.4px}
-.brand .word i{font-style:normal;color:var(--teal);text-shadow:0 0 14px var(--teal-glow)}
-.icon-btn{
-  position:relative;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);
-  background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--muted);
-}
-
-/* cards */
-.card{
-  background:linear-gradient(160deg,var(--card-2),var(--card));
-  border:1px solid var(--line);border-radius:var(--radius);
-  padding:16px;margin-bottom:14px;
-  box-shadow:0 8px 24px rgba(2,8,20,.35);
-}
-.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.tag{
-  font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
-  color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 8px;
-}
-.tag.teal{color:var(--teal);border-color:rgba(46,230,168,.4);background:var(--teal-dim)}
-
-/* buttons */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  border:0;border-radius:14px;padding:13px 18px;font-size:14px;font-weight:700;
-  cursor:pointer;color:#062116;background:linear-gradient(135deg,#3DF0B4,#1FCB90);
-  box-shadow:0 0 0 1px rgba(46,230,168,.5),0 6px 20px rgba(46,230,168,.25);
-  text-decoration:none;
-}
-.btn:active{transform:translateY(1px)}
-.btn.ghost{
-  background:transparent;color:var(--teal);border:1px solid rgba(46,230,168,.45);box-shadow:none;
-}
-.btn.plain{
-  background:transparent;color:var(--muted);border:1px solid var(--line);box-shadow:none;
-}
-.linkbtn{
-  background:none;border:0;color:var(--teal);font-size:12px;font-weight:700;cursor:pointer;
-  padding:2px 0;
-}
-
-/* ---- onboarding-specific ---- */
-.hero{text-align:center;padding:10px 8px 2px}
-.hero h1{margin:6px 0 6px}
-.hero p{font-size:12.5px;color:var(--muted)}
-
-.stepper{margin:16px 0 6px}
-.stepper .meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:7px}
-.stepper .meta b{color:var(--teal)}
-.segs{display:flex;gap:6px}
-.seg{flex:1;height:6px;border-radius:999px;background:rgba(140,163,199,.18);overflow:hidden}
-.seg i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#1FCB90,#3DF0B4);box-shadow:0 0 10px var(--teal-glow);transition:width .35s ease}
-.seg.done i{width:100%}
-
-.step{display:none}
-.step.current{display:block}
-.step-title{display:flex;align-items:center;gap:10px;margin:14px 2px 4px}
-.step-num{
-  width:30px;height:30px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;
-  background:var(--teal-dim);border:1px solid rgba(46,230,168,.4);color:var(--teal);
-  font-weight:800;font-size:13px;
-}
-.step-title h1{font-size:17px}
-.step-lede{font-size:12.5px;color:var(--muted);margin:0 2px 14px}
-
-.field{margin-bottom:12px}
-.field label{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px}
-.field input,.field select{
-  width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);
-  background:rgba(11,20,38,.65);color:var(--text);font-size:14px;outline:none;
-}
-.field input:focus,.field select:focus{border-color:rgba(46,230,168,.55)}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{
-  font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);
-  border-radius:999px;padding:7px 12px;background:rgba(11,20,38,.6);cursor:pointer;
-}
-.chip.on{color:var(--teal);border-color:rgba(46,230,168,.5);background:var(--teal-dim)}
-.hint{font-size:11px;color:var(--muted);margin-top:10px}
-.hint b{color:var(--teal)}
-
-.hired{
-  display:none;text-align:center;padding:18px 14px;
-  border:1px solid rgba(46,230,168,.45);border-radius:var(--radius);
-  background:radial-gradient(120% 140% at 50% -30%, rgba(46,230,168,.18), transparent 60%),linear-gradient(160deg,var(--card-2),var(--card));
-}
-.hired.show{display:block}
-.hired .ok{
-  width:44px;height:44px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;
-  background:var(--teal-dim);border:1px solid rgba(46,230,168,.5);color:var(--teal);
-  box-shadow:0 0 22px var(--teal-glow);
-}
-.hired h2{font-size:15px;margin-bottom:5px}
-.hired p{font-size:12px;color:var(--muted)}
-
-.conn{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid var(--line)}
-.conn:first-of-type{border-top:0}
-.conn-ic{
-  width:36px;height:36px;border-radius:11px;flex-shrink:0;display:grid;place-items:center;
-  background:rgba(11,20,38,.7);border:1px solid var(--line);color:var(--teal);
-}
-.conn-name{font-size:13.5px;font-weight:700}
-.conn-sub{font-size:11px;color:var(--muted)}
-.conn-btn{
-  margin-left:auto;flex-shrink:0;font-size:12px;font-weight:700;cursor:pointer;
-  border-radius:10px;padding:8px 13px;border:1px solid rgba(46,230,168,.45);
-  background:transparent;color:var(--teal);
-}
-.conn-btn.connected{
-  background:var(--teal-dim);border-color:rgba(46,230,168,.5);color:var(--teal);
-}
-
-.agent-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.agent-tile{
-  border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;
-  background:rgba(11,20,38,.6);cursor:pointer;
-}
-.agent-tile.on{border-color:rgba(46,230,168,.55);background:var(--teal-dim)}
-.agent-tile b{display:block;font-size:13px;margin-top:6px}
-.agent-tile span{font-size:10px;color:var(--muted)}
-
-.snippet{
-  margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;
-  background:rgba(7,13,26,.85);
-}
-.snippet .snip-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:8px 11px;border-bottom:1px solid var(--line);
-  font-size:11px;font-weight:700;color:var(--muted);
-}
-.snippet pre{
-  padding:11px;font-size:11px;line-height:1.55;color:#BFE9D8;overflow-x:auto;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;
-}
-.copybtn{
-  font-size:11px;font-weight:700;cursor:pointer;border-radius:8px;padding:5px 10px;
-  border:1px solid rgba(46,230,168,.45);background:transparent;color:var(--teal);
-}
-.copybtn.copied{background:var(--teal-dim)}
-
-.explain{
-  display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px;
-  border:1px dashed rgba(46,230,168,.4);border-radius:12px;background:var(--teal-dim);
-}
-.explain p{font-size:12px;color:var(--text)}
-.explain p em{display:block;margin-top:3px}
-
-.stepnav{
-  position:sticky;bottom:0;display:flex;gap:10px;padding:14px 0 10px;
-  background:linear-gradient(transparent, var(--bg) 30%);
-}
-.stepnav .btn{flex:1}
-.stepnav .btn.plain{flex:0 0 auto;padding:13px 16px}
-
-.finish{display:none;text-align:center;padding:18px 14px}
-.finish.show{display:block}
+/* GENII SHARED STYLE — light theme; logo blue sampled from the official artwork. */
+:root{color-scheme:light;--bg:#FFFFFF;--text:#171717;--muted:#595959;--line:#E4E4E4;--soft:#F7F7F7;--blue:#001F3F;--tint:#EFF4FA;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,7vw,34px);line-height:1.13;letter-spacing:-.045em;font-weight:650}h2{font-size:17px;line-height:1.25;letter-spacing:-.025em;font-weight:650}em{font-size:12px;font-style:normal;color:var(--muted)}
+button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default}a{color:inherit}svg{vertical-align:middle}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.app{width:min(100%,560px);margin-inline:auto;padding-inline:20px}.topbar{display:flex;align-items:center;justify-content:space-between;min-height:72px}.brand{display:flex;align-items:center;color:var(--blue)}.genii-logo{display:block;width:108px;height:auto}
+.icon-btn{position:relative;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:white;color:var(--text)}.icon-btn:hover,.btn.plain:hover{background:var(--soft)}
+.demo-banner{display:inline-flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:2px 0 16px;font-size:12px;font-weight:650;color:var(--blue)}.demo-banner span{font-weight:400;color:var(--muted)}
+.card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}.card-head,.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.card-head{margin-bottom:13px}.tag{flex-shrink:0;border-radius:20px;background:var(--soft);color:var(--muted);font-size:10px;font-weight:650;padding:4px 8px}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid transparent;border-radius:999px;padding:9px 16px;color:#fff;background:var(--blue);font-size:14px;font-weight:650;text-decoration:none}.btn:hover{background:#12375B}.btn.ghost,.btn.plain{background:white;color:var(--blue);border-color:var(--line)}.btn.ghost:hover{background:var(--tint)}.btn:active{transform:translateY(1px)}
+.app{padding-bottom:24px}.hero{padding:4px 0 11px}.hero p,.step-lede{font-size:14px;color:var(--muted);margin-top:8px}.stepper{padding:10px 0 5px}.meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-bottom:7px}.meta b{color:var(--blue)}.segs{display:flex;gap:6px}.seg{flex:1;height:4px;border-radius:6px;background:var(--line)}.seg.done{background:var(--blue)}
+.step,.hired,.finish{display:none}.step.current,.hired.show,.finish.show{display:block}.step-title{display:flex;align-items:center;gap:8px;margin-top:18px}.step-title h1{font-size:20px;letter-spacing:-.026em}.step-num,.ok{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;background:var(--tint);color:var(--blue);font-size:12px;font-weight:650}.step-lede{margin-bottom:13px}
+.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:650;margin-bottom:5px}.field input{width:100%;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--text);font-size:16px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip,.conn-btn,.copybtn{border:1px solid var(--line);border-radius:999px;background:white;color:var(--blue);min-height:40px;padding:5px 11px;font-size:12px;font-weight:650}.chip.on,.conn-btn.connected,.copybtn.copied{background:var(--tint);border-color:var(--blue)}.hint,.conn-sub{font-size:12px;color:var(--muted)}.hint{margin-top:9px}.hired,.finish{text-align:center;background:var(--tint);border-radius:var(--radius);padding:16px}.ok{margin:0 auto 8px}.hired p{font-size:13px;color:var(--muted);margin-top:5px}
+.conn{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.conn-ic{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;flex:none;background:var(--soft);color:var(--blue)}.conn-btn{margin-left:auto;flex:none;padding-inline:8px}.conn-name{font-size:13px;font-weight:700}.conn-sub{line-height:1.25}
+.agent-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.agent-tile{min-width:0;padding:10px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--blue);text-align:left}.agent-tile.on{border-color:var(--blue);background:var(--tint)}.agent-tile b{display:block;font-size:14px;margin-top:5px}.agent-tile span{display:block;font-size:11px;color:var(--muted)}.snippet{margin-top:12px;border:1px solid var(--line);overflow:hidden;border-radius:12px;background:var(--soft)}.snip-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;border-bottom:1px solid var(--line);font-size:12px;font-weight:650}.snippet pre{margin:0;padding:11px;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--blue)}.explain{display:flex;gap:8px;padding:11px;margin-top:12px;background:var(--tint);border-radius:12px;color:var(--blue);font-size:13px}.explain em{display:block;margin-top:3px}
+.stepnav{position:sticky;bottom:0;display:flex;gap:8px;padding:8px 0 max(8px,env(safe-area-inset-bottom));background:white;border-top:1px solid var(--line)}.stepnav .btn:last-child{flex:1}
 </style>
 </head>
 <body>
 <div class="app">
 
-  <div class="demo-banner">Demo preview <span>— all connectors, snippets and states are synthetic UI only</span></div>
 
   <header class="topbar">
-    <div class="brand">
-      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path d="M16 3c1.8 2.6 2.6 4.4 2.6 6.1 0 1.6-1.1 2.9-2.6 2.9s-2.6-1.3-2.6-2.9c0-1.7.8-3.5 2.6-6.1z" fill="#2EE6A8"/>
-        <path d="M7 15.5c0-.8.7-1.5 1.5-1.5h15c.8 0 1.5.7 1.5 1.5S24.3 17 23.5 17h-.6c.3 1 .5 2 .5 3.1 0 4.6-3.3 7.9-7.4 7.9s-7.4-3.3-7.4-7.9c0-1.1.2-2.1.5-3.1h-.6C7.7 17 7 16.3 7 15.5z" fill="#2EE6A8" opacity=".85"/>
-        <circle cx="13.2" cy="20.4" r="1.3" fill="#0B1426"/>
-        <circle cx="18.8" cy="20.4" r="1.3" fill="#0B1426"/>
-        <path d="M13.6 24c1.5 1 3.3 1 4.8 0" stroke="#0B1426" stroke-width="1.4" stroke-linecap="round"/>
-      </svg>
-      <span class="word">gen<i>ii</i></span>
-    </div>
+    <div class="brand"><svg class="genii-logo" role="img" aria-label="Genii" width="108" height="32" viewBox="0 0 440 126"><path fill="currentColor" d="M317 0h3v1H317zM371 0h2v1H371zM425 0h3v1H425zM49 1h20v1H49zM316 1h5v1H316zM369 1h5v1H369zM424 1h5v1H424zM43 2h33v1H43zM315 2h7v1H315zM368 2h8v1H368zM423 2h7v1H423zM39 3h41v1H39zM141 3h50v1H141zM227 3h17v1H227zM314 3h9v1H314zM367 3h10v1H367zM422 3h9v1H422zM36 4h47v1H36zM137 4h55v1H137zM225 4h23v1H225zM313 4h11v1H313zM366 4h12v1H366zM421 4h11v1H421zM33 5h52v1H33zM134 5h59v1H134zM224 5h26v1H224zM312 5h13v1H312zM365 5h14v1H365zM420 5h13v1H420zM31 6h56v1H31zM133 6h62v1H133zM223 6h29v1H223zM311 6h15v1H311zM364 6h16v1H364zM419 6h15v1H419zM29 7h60v1H29zM132 7h64v1H132zM223 7h30v1H223zM310 7h16v1H310zM363 7h18v1H363zM418 7h17v1H418zM27 8h64v1H27zM131 8h66v1H131zM222 8h32v1H222zM309 8h18v1H309zM362 8h19v1H362zM417 8h19v1H417zM25 9h67v1H25zM186 9h12v1H186zM222 9h33v1H222zM308 9h20v1H308zM362 9h20v1H362zM416 9h21v1H416zM24 10h69v1H24zM130 9h37v2H130zM186 10h13v1H186zM222 10h34v1H222zM308 10h21v1H308zM361 10h22v1H361zM415 10h22v1H415zM22 11h72v1H22zM186 11h14v1H186zM222 11h35v1H222zM307 11h22v1H307zM360 11h24v1H360zM414 11h24v1H414zM21 12h74v1H21zM129 11h38v2H129zM222 12h36v1H222zM306 12h24v1H306zM359 12h25v1H359zM414 12h25v1H414zM20 13h76v1H20zM222 13h37v1H222zM306 13h25v1H306zM359 13h26v1H359zM413 13h26v1H413zM19 14h78v1H19zM222 14h38v1H222zM17 15h81v1H17zM186 12h15v4H186zM358 14h27v2H358zM16 16h82v1H16zM128 13h39v4H128zM175 9h3v8H175zM186 16h14v1H186zM222 15h39v2H222zM15 17h83v1H15zM128 17h71v1H128zM222 17h40v1H222zM15 18h84v1H15zM128 18h70v1H128zM222 18h41v1H222zM14 19h85v1H14zM127 19h70v1H127zM13 20h86v1H13zM127 20h69v1H127zM222 19h42v2H222zM12 21h87v1H12zM127 21h68v1H127zM222 21h43v1H222zM127 22h67v1H127zM11 22h88v2H11zM127 23h65v1H127zM222 22h44v2H222zM10 24h42v1H10zM66 24h33v1H66zM127 24h64v1H127zM222 24h45v1H222zM9 25h39v1H9zM69 25h30v1H69zM127 25h34v1H127zM9 26h37v1H9zM71 26h28v1H71zM127 26h31v1H127zM222 25h46v2H222zM8 27h36v1H8zM73 27h26v1H73zM127 27h30v1H127zM222 27h47v1H222zM8 28h34v1H8zM74 28h25v1H74zM127 28h29v1H127zM7 29h34v1H7zM75 29h23v1H75zM222 28h48v2H222zM413 14h27v16H413zM7 30h33v1H7zM76 30h22v1H76zM222 30h49v1H222zM6 31h33v1H6zM77 31h21v1H77zM6 32h32v1H6zM78 32h20v1H78zM222 31h50v2H222zM305 14h26v19H305zM5 33h32v1H5zM79 33h19v1H79zM305 33h5v1H305zM317 33h14v1H317zM81 34h16v1H81zM222 33h51v2H222zM317 34h2v1H317zM358 16h28v19H358zM5 34h31v2H5zM222 35h52v1H222zM4 36h31v1H4zM222 36h53v1H222zM249 37h26v1H249zM4 37h30v2H4zM249 38h27v1H249zM426 30h2v9H426zM438 30h2v9H438zM250 39h26v1H250zM413 30h3v10H413zM425 39h15v1H425zM3 39h30v2H3zM251 40h26v1H251zM328 34h3v7H328zM3 41h29v1H3zM251 41h27v1H251zM305 34h4v8H305zM317 35h3v7H317zM327 41h4v1H327zM413 40h27v2H413zM252 42h26v1H252zM305 42h26v1H305zM383 35h3v8H383zM2 42h30v2H2zM252 43h27v1H252zM327 43h4v1H327zM358 35h15v9H358zM382 43h4v1H382zM253 44h26v1H253zM358 44h28v2H358zM2 44h29v3H2zM254 45h26v2H254zM382 46h4v1H382zM1 47h30v1H1zM255 47h26v1H255zM255 48h27v1H255zM256 49h26v1H256zM305 43h15v8H305zM328 44h3v7H328zM127 29h28v23H127zM257 50h26v2H257zM413 42h15v10H413zM438 42h2v10H438zM1 48h29v5H1zM127 52h61v1H127zM258 52h26v1H258zM127 53h62v1H127zM258 53h27v1H258zM1 53h28v2H1zM127 54h63v1H127zM259 54h26v1H259zM383 47h3v8H383zM127 55h65v1H127zM259 55h27v1H259zM358 46h4v10H358zM371 46h3v10H371zM382 55h4v1H382zM127 56h66v1H127zM260 56h26v1H260zM127 57h67v1H127zM89 58h4v1H89zM186 58h9v1H186zM261 57h26v2H261zM88 59h6v1H88zM186 59h10v1H186zM262 59h26v1H262zM87 60h8v1H87zM186 60h11v1H186zM262 60h27v1H262zM86 61h10v1H86zM263 61h26v1H263zM85 62h12v1H85zM84 63h14v1H84zM264 62h26v2H264zM83 64h16v1H83zM186 61h12v4H186zM82 65h18v1H82zM127 58h40v8H127zM175 58h3v8H175zM186 65h11v1H186zM265 64h26v2H265zM81 66h20v1H81zM127 66h69v1H127zM266 66h26v1H266zM80 67h21v1H80zM127 67h68v1H127zM266 67h27v1H266zM79 68h23v1H79zM127 68h67v1H127zM267 68h26v1H267zM79 69h24v1H79zM127 69h66v1H127zM78 70h26v1H78zM127 70h65v1H127zM268 69h26v2H268zM127 71h64v1H127zM269 71h26v1H269zM0 55h29v18H0zM127 72h62v1H127zM269 72h27v1H269zM0 73h30v1H0zM127 73h61v1H127zM270 73h26v1H270zM77 71h27v4H77zM90 75h3v1H90zM271 74h26v2H271zM272 76h26v1H272zM1 74h29v4H1zM272 77h27v1H272zM273 78h26v1H273zM273 79h27v1H273zM274 80h26v1H274zM1 78h30v4H1zM275 81h26v1H275zM77 75h5v8H77zM90 76h2v7H90zM101 75h3v8H101zM275 82h27v1H275zM77 83h16v1H77zM100 83h4v1H100zM276 83h26v1H276zM2 82h30v3H2zM276 84h27v1H276zM277 85h27v1H277zM2 85h31v2H2zM278 86h26v1H278zM305 51h26v36H305zM278 87h53v1H278zM3 87h31v2H3zM3 89h32v1H3zM279 88h52v2H279zM4 90h31v1H4zM280 90h51v1H280zM4 91h32v1H4zM4 92h33v1H4zM281 91h50v2H281zM4 93h34v1H4zM282 93h49v1H282zM5 94h34v1H5zM5 95h35v1H5zM283 94h48v2H283zM6 96h35v1H6zM77 84h27v13H77zM127 74h28v23H127zM284 96h30v1H284zM358 56h28v41H358zM413 52h27v45H413zM6 97h36v1H6zM7 98h36v1H7zM146 97h10v2H146zM285 97h29v2H285zM7 99h38v1H7zM146 99h11v1H146zM286 99h28v1H286zM8 100h39v1H8zM77 97h9v4H77zM146 100h12v1H146zM8 101h41v1H8zM74 101h12v1H74zM146 101h15v1H146zM287 100h27v2H287zM9 102h44v1H9zM71 102h15v1H71zM95 97h9v6H95zM146 102h48v1H146zM288 102h26v1H288zM9 103h77v1H9zM93 103h11v1H93zM145 103h50v1H145zM10 104h76v1H10zM145 104h51v1H145zM289 103h25v2H289zM146 105h52v1H146zM290 105h24v1H290zM11 105h75v2H11zM127 97h10v10H127zM146 106h53v1H146zM291 106h23v1H291zM324 96h7v11H324zM377 97h9v10H377zM12 107h74v1H12zM146 107h54v1H146zM322 107h9v1H322zM431 107h1v1H431zM13 108h73v1H13zM146 108h55v1H146zM292 107h22v2H292zM323 108h8v1H323zM376 107h10v2H376zM14 109h72v1H14zM186 109h16v1H186zM293 109h21v1H293zM15 110h71v1H15zM186 110h17v1H186zM294 110h20v1H294zM16 111h70v1H16zM295 111h19v1H295zM17 112h69v1H17zM128 107h9v6H128zM296 112h18v1H296zM18 113h68v1H18zM95 104h9v10H95zM129 113h8v1H129zM146 109h21v5H146zM186 111h18v3H186zM297 113h17v1H297zM19 114h85v1H19zM20 115h84v1H20zM129 114h38v2H129zM186 114h17v2H186zM298 114h16v2H298zM22 116h81v1H22zM130 116h37v1H130zM175 109h3v8H175zM186 116h16v1H186zM299 116h15v1H299zM23 117h78v1H23zM130 117h71v1H130zM301 117h13v1H301zM25 118h74v1H25zM131 118h69v1H131zM302 118h12v1H302zM324 109h7v10H324zM27 119h70v1H27zM132 119h67v1H132zM303 119h28v1H303zM358 97h9v23H358zM377 109h9v11H377zM413 97h10v23H413zM433 97h7v23H433zM29 120h66v1H29zM133 120h64v1H133zM304 120h27v1H304zM32 121h60v1H32zM134 121h62v1H134zM222 37h26v85H222zM306 121h24v1H306zM358 120h27v2H358zM413 120h27v2H413zM35 122h54v1H35zM137 122h58v1H137zM223 122h24v1H223zM308 122h21v1H308zM359 122h26v1H359zM413 122h26v1H413zM38 123h47v1H38zM141 123h52v1H141zM224 123h22v1H224zM312 123h16v1H312zM360 123h24v1H360zM414 123h24v1H414zM43 124h38v1H43zM49 125h24v1H49z"/><path fill="#fff" d="M167 9h8v8H167zM178 9h8v8H178zM310 33h7v1H310zM319 34h9v1H319zM416 30h10v9H416zM428 30h10v9H428zM416 39h9v1H416zM320 35h8v6H320zM309 34h8v8H309zM320 41h7v1H320zM373 35h10v8H373zM320 43h7v1H320zM373 43h9v1H373zM374 46h8v1H374zM320 44h8v7H320zM428 42h10v10H428zM374 47h9v8H374zM362 46h9v10H362zM374 55h8v1H374zM167 58h8v8H167zM178 58h8v8H178zM93 75h8v1H93zM82 75h8v8H82zM92 76h9v7H92zM93 83h7v1H93zM86 97h9v6H86zM137 97h9v6H137zM86 103h7v1H86zM137 103h8v2H137zM314 96h10v11H314zM367 97h10v10H367zM423 97h10v10H423zM314 107h8v1H314zM423 107h8v1H423zM432 107h1v1H432zM314 108h9v1H314zM367 107h9v2H367zM86 104h9v10H86zM137 105h9v9H137zM167 109h8v8H167zM178 109h8v8H178zM314 109h10v10H314zM367 109h10v11H367zM423 108h10v12H423z"/></svg></div>
     <a class="icon-btn" href="feed.html" aria-label="Skip to app home (demo)" title="Skip to feed">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
     </a>
   </header>
+  <div class="demo-banner">Demo preview <span>— all connectors, snippets and states are synthetic UI only</span></div>
 
   <div class="hero">
     <h1>Three quick trainings</h1>
-    <p>Hire your first agent, pre-set your transaction coordinator, and connect the AI agents you already use. About two minutes each.</p>
+    <p>Hire your first agent, pre-set your transaction coordinator, and connect the AI agents you already use. </p>
   </div>
 
   <!-- Step indicator + progress -->
@@ -254,7 +54,7 @@ em{font-style:normal;color:var(--muted);font-size:11px}
   <!-- ============ STEP 1 — HIRE YOUR FIRST AGENT ============ -->
   <section class="step current" id="step-1" data-step="1">
     <div class="step-title"><span class="step-num">1</span><h1>Hire your first Genii agent</h1></div>
-    <p class="step-lede">Your Buyer's Agent. Define your buy box once &mdash; it searches until a property is <b style="color:var(--teal)">under contract</b>.</p>
+    <p class="step-lede">Your Buyer's Agent. Define your buy box once &mdash; it searches until a property is <b style="color:var(--blue)">under contract</b>.</p>
 
     <div class="card" id="buybox">
       <div class="card-head"><h2>Your buy box</h2><span class="tag">Demo form</span></div>
@@ -289,7 +89,7 @@ em{font-style:normal;color:var(--muted);font-size:11px}
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
       </div>
       <h2>Scout-7 is on it <em>(demo)</em></h2>
-      <p>Searching Fresno + Bakersfield against your buy box. It will surface matches in your feed and keep going <b style="color:var(--teal)">until one is under contract</b> &mdash; then your TC takes over.</p>
+      <p>Searching Fresno + Bakersfield against your buy box. It will surface matches in your feed and keep going <b style="color:var(--blue)">until one is under contract</b> &mdash; then your TC takes over.</p>
     </div>
   </section>
 
@@ -360,19 +160,19 @@ em{font-style:normal;color:var(--muted);font-size:11px}
       <div class="card-head"><h2>Pick your agents</h2><span class="tag">Demo</span></div>
       <div class="agent-grid">
         <button class="agent-tile on" type="button" data-agent="chatgpt">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2EE6A8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18"/><path d="M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18"/><path d="M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
           <b>ChatGPT</b><span>connector snippet</span>
         </button>
         <button class="agent-tile" type="button" data-agent="claude">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9B8CFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20 12 4l8 16"/><path d="M8 14h8"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20 12 4l8 16"/><path d="M8 14h8"/></svg>
           <b>Claude</b><span>config snippet</span>
         </button>
         <button class="agent-tile" type="button" data-agent="copilot">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFC24B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="6"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="6"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/></svg>
           <b>Copilot</b><span>workspace snippet</span>
         </button>
         <button class="agent-tile" type="button" data-agent="openclaw">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B81" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9a4 4 0 1 1 8 0v3H8z"/><path d="M6 12v5a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-5"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9a4 4 0 1 1 8 0v3H8z"/><path d="M6 12v5a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-5"/></svg>
           <b>OpenClaw</b><span>config snippet</span>
         </button>
       </div>
@@ -384,7 +184,7 @@ em{font-style:normal;color:var(--muted);font-size:11px}
       <p class="hint">Demo placeholders &mdash; your workspace issues the real endpoint and key after account setup. Nothing here connects to a live service.</p>
 
       <div class="explain">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2EE6A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 3-2 4.5-3 6H8c-1-1.5-3-3-3-6a7 7 0 0 1 7-7z"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 3-2 4.5-3 6H8c-1-1.5-3-3-3-6a7 7 0 0 1 7-7z"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
         <p>Then just talk to your agent like normal &mdash; "find duplexes in Fresno under $350K" &mdash; and it works through Genii.<em>Come back to your Genii feed and watch the work land in real time: matches, drafts, checklists, status. Your agents, one operating layer.</em></p>
       </div>
     </div>
@@ -393,7 +193,7 @@ em{font-style:normal;color:var(--muted);font-size:11px}
   <!-- finish card -->
   <div class="finish card" id="finishCard">
     <h2 style="margin-bottom:6px">You're set <em>(demo walkthrough)</em></h2>
-    <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Scout is searching, your TC is pre-set, and your other agents can reach Genii. Welcome home.</p>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:14px">You’ve reached the end of the preview. No agents were started and no accounts were connected.</p>
     <a class="btn" href="feed.html" style="width:100%">Go to your feed</a>
   </div>
 
