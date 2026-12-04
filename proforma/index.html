@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Genii Proforma Generator — Development Proforma (DRAFT modeling tool)</title>
+<style>/* Genii Proforma Generator — brand tokens: primary #001F3F, white #FFFFFF, black #000000 (verified Nov 2026) */
+:root{
+  --navy:#001F3F; --white:#FFFFFF; --black:#000000;
+  --hover:#26415C; --light-navy:#4C6279; --slate:#607388; --lt-slate:#A9B3BE;
+  --pale:#CCD2D9; --wash:#F2F4F5;
+  --good:#0b7a3b; --warn:#b05c00; --bad:#a61b1b;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--wash);color:var(--black);line-height:1.45;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 60px}
+.hero{background:var(--navy);color:var(--white);padding:28px 14px 22px}
+.hero-inner{max-width:760px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;flex:none}
+.brand-text strong{font-size:22px;letter-spacing:.14em;display:block}
+.brand-text span{font-size:13px;color:var(--lt-slate)}
+.hero-sub{margin:14px 0 10px;font-size:15px;color:#dbe3ea;max-width:56ch}
+.hero-badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:11px;padding:4px 9px;border:1px solid rgba(255,255,255,.35);border-radius:99px;color:#dbe3ea}
+.draft-banner{background:#b3001b;color:#fff;text-align:center;font-weight:700;font-size:13px;
+  letter-spacing:.06em;padding:9px 14px;position:sticky;top:0;z-index:20}
+.draft-banner.approved{background:var(--good)}
+.card{background:var(--white);border:1px solid var(--pale);border-radius:var(--radius);
+  padding:18px 16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,31,63,.06)}
+h2{font-size:17px;color:var(--navy);margin-bottom:8px}
+h3{font-size:13px;color:var(--slate);margin:14px 0 6px;font-weight:600}
+.tag{font-size:10px;background:var(--wash);border:1px solid var(--pale);color:var(--slate);
+  padding:2px 7px;border-radius:99px;vertical-align:middle}
+.hint{font-size:13px;color:var(--slate);margin-bottom:12px}
+.fine{font-size:12px;color:var(--slate);margin-top:10px}
+fieldset{border:1px solid var(--pale);border-radius:10px;padding:12px;margin:12px 0}
+legend{font-size:12px;font-weight:700;color:var(--navy);padding:0 6px;letter-spacing:.04em}
+label{display:block;font-size:13px;color:var(--black);margin:8px 0}
+input,select,textarea{width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--pale);
+  border-radius:8px;font-size:16px;font-family:inherit;background:var(--white);color:var(--black)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--navy);border-color:var(--navy)}
+@media(min-width:520px){
+  fieldset{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  fieldset legend{grid-column:1/-1}
+}
+.preset-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:var(--wash);
+  border:1px solid var(--pale);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.preset-label{font-size:12px;font-weight:700;color:var(--navy)}
+.preset-btn{border:1px solid var(--pale);background:var(--white);color:var(--navy);
+  padding:6px 12px;border-radius:99px;font-size:13px;cursor:pointer}
+.preset-btn.active{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.preset-note{font-size:11px;color:var(--slate)}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--wash);border:1px solid var(--pale);border-radius:10px;padding:12px}
+.stat span{display:block;font-size:11px;color:var(--slate);text-transform:uppercase;letter-spacing:.05em}
+.stat strong{font-size:19px;color:var(--navy);font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--pale);text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl thead th{background:var(--navy);color:var(--white);font-size:12px}
+.tbl tfoot th{background:var(--wash);color:var(--navy);font-weight:700}
+.matrix td{font-variant-numeric:tabular-nums;text-align:center!important;font-size:12px}
+.matrix .pos{background:#e3f2e8;color:var(--good)}
+.matrix .neg{background:#fbe3e3;color:var(--bad)}
+.matrix .zero{background:var(--wash);color:var(--slate)}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chart-block{margin:10px 0 18px}
+canvas{width:100%;height:auto;display:block;border:1px solid var(--pale);border-radius:10px;background:var(--white)}
+.check{display:flex;align-items:flex-start;gap:10px;font-size:14px}
+.check input{width:auto;margin-top:3px}
+.block-label{display:block;margin-top:12px}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button,.file-label{font-size:14px;font-weight:600;padding:10px 16px;border-radius:10px;cursor:pointer;
+  border:1px solid var(--navy);background:var(--navy);color:var(--white)}
+button.ghost,.file-label.ghost{background:var(--white);color:var(--navy)}
+button:active{transform:translateY(1px)}
+.versions{font-size:12px;color:var(--slate);padding-left:20px}
+.versions li{margin:4px 0}
+.disclaimer{background:#fff8f0;border-color:#f0d8b8}
+.disclaimer ul{padding-left:20px;font-size:13px}
+.disclaimer li{margin:6px 0}
+.foot{text-align:center;font-size:11px;color:var(--slate);padding:24px 0 0}
+#print-view{display:none}
+
+/* Print view */
+@media print{
+  body{background:#fff}
+  .hero,.draft-banner,main>section.card{display:none!important}
+  .draft-banner.approved{display:none!important}
+  #print-view{display:block!important;position:relative;padding:24px;max-width:720px;margin:0 auto}
+  #print-view h1{color:var(--navy);font-size:22px;margin-bottom:4px}
+  #print-view .print-status{font-weight:700;font-size:14px;padding:6px 12px;border-radius:8px;display:inline-block;margin:8px 0}
+  #print-view .print-status.draft{background:#fbe3e3;color:#a61b1b}
+  #print-view .print-status.ok{background:#e3f2e8;color:#0b7a3b}
+  #print-view .tbl{font-size:12px}
+  #print-view .watermark{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    pointer-events:none;z-index:0}
+  #print-view .watermark span{font-size:64px;font-weight:800;color:rgba(179,0,27,.08);
+    transform:rotate(-30deg);letter-spacing:.2em}
+  .card{break-inside:avoid;box-shadow:none;border:1px solid #ccc}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" data-section="header">
+  <div class="hero-inner">
+    <div class="brand">
+      <!-- Inline SVG placeholder logo (labeled Genii). Official logo asset IMG_0878.PNG
+           is not accessible in this build environment; swap in when available. -->
+      <svg class="logo" viewBox="0 0 64 64" aria-label="Genii">
+        <rect x="0" y="0" width="64" height="64" rx="14" fill="#001F3F"/>
+        <path d="M44 26a16 16 0 1 0 4 10h-14v-6h14a16 16 0 0 0-4-4z" fill="#FFFFFF"/>
+        <circle cx="42" cy="42" r="3.2" fill="#FFFFFF"/>
+      </svg>
+      <div class="brand-text">
+        <strong>GENII</strong>
+        <span>Development Proforma Generator</span>
+      </div>
+    </div>
+    <p class="hero-sub">Interactive proforma modeling &amp; presentation tool for land development projects. Build, compare, and export an investment-grade draft for owner, lender, LP, and coordinator review.</p>
+    <div class="hero-badges">
+      <span class="badge">Modeling tool — not a valuation</span>
+      <span class="badge">All defaults illustrative</span>
+      <span class="badge">Returns are not promised</span>
+    </div>
+  </div>
+</header>
+
+<div id="draft-banner" class="draft-banner" role="status">DRAFT — NOT APPROVED · Not for presentation as final until marked Approved below</div>
+
+<main class="wrap">
+
+  <!-- ============ INPUTS ============ -->
+  <section class="card" data-section="inputs" id="sec-inputs">
+    <h2>1 · Project Inputs</h2>
+    <p class="hint">Every number is editable. Defaults are <em>illustrative</em> demo values — replace them with your project’s numbers. Outputs update live and depend entirely on these inputs.</p>
+
+    <div id="preset-bar" data-section="presets" class="preset-bar" role="group" aria-label="Scenario presets">
+      <span class="preset-label">Scenario:</span>
+      <button type="button" data-preset="conservative" class="preset-btn">Conservative</button>
+      <button type="button" data-preset="base" class="preset-btn active">Base</button>
+      <button type="button" data-preset="upside" class="preset-btn">Upside</button>
+      <span class="preset-note" id="preset-note">Base — illustrative</span>
+    </div>
+
+    <form id="inputs-form" autocomplete="off">
+      <fieldset>
+        <legend>Project</legend>
+        <label>Project name <input type="text" id="in-projectName"></label>
+        <label>Location <input type="text" id="in-location"></label>
+        <label>Product type
+          <select id="in-productType">
+            <option value="modular">Modular / manufactured (FBH)</option>
+            <option value="site-built">Site-built</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Land &amp; Site</legend>
+        <label>Land acquisition price ($) <input type="number" step="any" id="in-landPrice"></label>
+        <label>Site acquisition / entitlement costs ($) <input type="number" step="any" id="in-entitlementCost"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Product &amp; Hard Costs</legend>
+        <label>Units / homes <input type="number" step="any" id="in-unitCount"></label>
+        <label>Build area per home (sq ft) <input type="number" step="any" id="in-buildAreaSqFt"></label>
+        <label>Build cost per sq ft ($) <input type="number" step="any" id="in-buildCostPerSqFt"></label>
+        <label>Soft costs (% of hard costs) <input type="number" step="any" id="in-softCostPct"></label>
+        <label>Contingency (% of hard costs) <input type="number" step="any" id="in-contingencyPct"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Financing</legend>
+        <label>Loan amount ($) <input type="number" step="any" id="in-loanAmount"></label>
+        <label>Interest rate (% / yr) <input type="number" step="any" id="in-interestRatePct"></label>
+        <label>Loan term (months) <input type="number" step="any" id="in-loanTermMonths"></label>
+        <label>Points / fees (% of loan) <input type="number" step="any" id="in-pointsPct"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Marketing &amp; Sales</legend>
+        <label>Sales price per sq ft ($) <input type="number" step="any" id="in-pricePerSqFt"></label>
+        <label>Sales pace (homes / month) <input type="number" step="any" id="in-salesPacePerMonth"></label>
+        <label>Commission / sales cost (% of gross) <input type="number" step="any" id="in-commissionPct"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Reserves &amp; Timeline</legend>
+        <label>Operating reserves ($) <input type="number" step="any" id="in-operatingReserves"></label>
+        <label>Entitlement (months) <input type="number" step="any" id="in-entitlementMonths"></label>
+        <label>Construction (months) <input type="number" step="any" id="in-constructionMonths"></label>
+        <label>Marketing / sellout (months) <input type="number" step="any" id="in-marketingMonths"></label>
+        <label>Stabilization (months) <input type="number" step="any" id="in-stabilizationMonths"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Target Returns (deal-structure inputs)</legend>
+        <label>LP preferred return (% / yr) <input type="number" step="any" id="in-lpPrefPct"></label>
+        <label>Sponsor split (% of excess) <input type="number" step="any" id="in-sponsorSplitPct"></label>
+        <label>IRR threshold (% / yr) <input type="number" step="any" id="in-irrThresholdPct"></label>
+      </fieldset>
+    </form>
+    <p class="fine">All values above are user inputs; any defaults are illustrative/demo only.</p>
+  </section>
+
+  <!-- ============ SUMMARY ============ -->
+  <section class="card" data-section="summary" id="sec-summary">
+    <h2>2 · Project Summary</h2>
+    <div class="summary-grid">
+      <div class="stat"><span>Total project cost</span><strong id="out-totalCost">—</strong></div>
+      <div class="stat"><span>All-in basis / sq ft</span><strong id="out-basisSqFt">—</strong></div>
+      <div class="stat"><span>All-in basis / unit</span><strong id="out-basisUnit">—</strong></div>
+      <div class="stat"><span>Timeline (months)</span><strong id="out-timeline">—</strong></div>
+    </div>
+  </section>
+
+  <!-- ============ BUDGET ============ -->
+  <section class="card" data-section="budget" id="sec-budget">
+    <h2>3 · Development Budget</h2>
+    <table class="tbl" id="tbl-budget">
+      <thead><tr><th>Line</th><th>Amount</th><th>% of total</th></tr></thead>
+      <tbody id="tbody-budget"></tbody>
+      <tfoot><tr><th>Total project cost</th><th id="out-budgetTotal">—</th><th>100%</th></tr></tfoot>
+    </table>
+  </section>
+
+  <!-- ============ FINANCING ============ -->
+  <section class="card" data-section="financing" id="sec-financing">
+    <h2>4 · Financing Summary</h2>
+    <p class="hint">Simple interest-reserve approximation (average 50% draw during construction). Not loan underwriting.</p>
+    <table class="tbl" id="tbl-financing"><tbody id="tbody-financing"></tbody></table>
+  </section>
+
+  <!-- ============ REVENUE ============ -->
+  <section class="card" data-section="revenue" id="sec-revenue">
+    <h2>5 · Revenue / Sales Summary</h2>
+    <table class="tbl" id="tbl-revenue"><tbody id="tbody-revenue"></tbody></table>
+  </section>
+
+  <!-- ============ RETURNS ============ -->
+  <section class="card" data-section="returns" id="sec-returns">
+    <h2>6 · Returns Summary <span class="tag">modeled, not promised</span></h2>
+    <table class="tbl" id="tbl-returns"><tbody id="tbody-returns"></tbody></table>
+    <p class="fine">IRR shown is a <strong>simple approximation</strong> (annualized net-proceeds-to-equity), not a full discounted-cash-flow IRR. LP/sponsor split is a modeled illustration of the deal-structure inputs, not an offer or allocation commitment.</p>
+  </section>
+
+  <!-- ============ BREAK-EVEN ============ -->
+  <section class="card" data-section="breakeven" id="sec-breakeven">
+    <h2>7 · Break-Even &amp; Margin</h2>
+    <div class="summary-grid">
+      <div class="stat"><span>Break-even price / sq ft</span><strong id="out-breakeven">—</strong></div>
+      <div class="stat"><span>Margin on cost</span><strong id="out-marginCost">—</strong></div>
+    </div>
+  </section>
+
+  <!-- ============ SENSITIVITY ============ -->
+  <section class="card" data-section="sensitivity" id="sec-sensitivity">
+    <h2>8 · Sensitivity</h2>
+    <p class="hint">Profit if build cost and sales price move ±5–10%. Colored matrix plus rate &amp; timeline rows.</p>
+    <div class="scroll-x"><table class="tbl matrix" id="sensitivity-matrix"></table></div>
+    <table class="tbl" id="tbl-sens-extra"><tbody id="tbody-sens-extra"></tbody></table>
+  </section>
+
+  <!-- ============ CHARTS ============ -->
+  <section class="card" data-section="charts" id="sec-charts">
+    <h2>9 · Charts</h2>
+    <div class="chart-block"><h3>Cumulative net cash over timeline (illustrative)</h3><canvas id="chart-cashflow" height="220"></canvas></div>
+    <div class="chart-block"><h3>Cost breakdown</h3><canvas id="chart-costs" height="220"></canvas></div>
+    <div class="chart-block"><h3>Return waterfall (modeled)</h3><canvas id="chart-waterfall" height="220"></canvas></div>
+  </section>
+
+  <!-- ============ APPROVAL ============ -->
+  <section class="card" data-section="approval" id="sec-approval">
+    <h2>10 · Review &amp; Approval</h2>
+    <label class="check"><input type="checkbox" id="approve-ready"> <span>Ready to present to owner / lender / LP / coordinator</span></label>
+    <label class="block-label">Review notes <textarea id="approve-notes" rows="3" placeholder="Reviewer notes, conditions, open items…"></textarea></label>
+    <div class="btn-row">
+      <button type="button" id="btn-approve">Mark Approved</button>
+      <button type="button" id="btn-revert" class="ghost">Back to DRAFT</button>
+      <button type="button" id="btn-version" class="ghost">Save version</button>
+    </div>
+    <p class="fine" id="approval-status">Status: DRAFT — not approved.</p>
+    <h3>Version history</h3>
+    <ol id="version-history" class="versions"></ol>
+  </section>
+
+  <!-- ============ EXPORT / SHARE / SAVE ============ -->
+  <section class="card" data-section="export" id="sec-export">
+    <h2>11 · Export, Share &amp; Save</h2>
+    <div class="btn-row">
+      <button type="button" id="btn-print">Print proforma</button>
+      <button type="button" id="btn-csv" class="ghost">Export CSV</button>
+      <button type="button" id="btn-json" class="ghost">Export JSON</button>
+      <button type="button" id="btn-share" data-section="share" class="ghost">Copy share link</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="btn-save" class="ghost">Save (autosaves too)</button>
+      <label class="file-label ghost">Import JSON<input type="file" id="file-import" accept="application/json" hidden></label>
+      <button type="button" id="btn-reset" class="ghost">Reset to demo defaults</button>
+    </div>
+    <p class="fine" id="export-status">Autosave is on (browser local storage only). Nothing leaves this page except the files you download.</p>
+  </section>
+
+  <!-- ============ PRINT VIEW ============ -->
+  <section data-section="print" id="print-view" aria-hidden="true">
+    <div id="print-content"></div>
+  </section>
+
+  <!-- ============ COMPLIANCE ============ -->
+  <section class="card disclaimer" id="compliance-disclaimer" data-section="disclaimer">
+    <h2>Compliance &amp; Provenance</h2>
+    <ul>
+      <li>This is a <strong>modeling / presentation tool</strong>. It is not an appraisal, valuation certification, loan underwriting system, engineering report, accounting statement, or legal advice.</li>
+      <li>All figures are <strong>illustrative</strong> and depend entirely on user-provided inputs. Defaults are demo placeholders, not market data.</li>
+      <li>Outputs are <strong>proposals / models</strong> for review by licensed professionals where applicable (lender underwriting, appraisal, engineering, accounting, counsel) before any reliance.</li>
+      <li><strong>Returns are not promised.</strong> Modeled returns are hypothetical and may never occur. Nothing here is an offer or sale of securities.</li>
+      <li>Marked <strong>DRAFT</strong> until a reviewer marks it Approved in Section 10; exports and prints carry the same status.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p>Genii · Development Proforma Generator · build v4 · synthetic demo defaults · no external assets</p>
+  </footer>
+
+</main>
+
+<script>/* Genii Proforma Generator — engine. No external libraries. All defaults illustrative/demo. */
+"use strict";
+
+/* ---- Schema: genii-proforma-inputs-v1 ---- */
+var DEFAULTS = {
+  __label: "illustrative",
+  projectName: "Demo Project (illustrative)",
+  location: "Demo Location, CA (illustrative)",
+  landPrice: 500000,            /* illustrative demo default — not market data */
+  entitlementCost: 120000,      /* illustrative demo default */
+  buildAreaSqFt: 1400,          /* illustrative demo default */
+  productType: "modular",
+  unitCount: 8,                 /* illustrative demo default */
+  buildCostPerSqFt: 175,        /* illustrative demo default */
+  softCostPct: 8,               /* illustrative demo default */
+  contingencyPct: 5,            /* illustrative demo default */
+  loanAmount: 1500000,          /* illustrative demo default */
+  interestRatePct: 8.5,         /* illustrative demo default */
+  loanTermMonths: 18,           /* illustrative demo default */
+  pointsPct: 1.5,               /* illustrative demo default */
+  pricePerSqFt: 270,            /* illustrative demo default */
+  salesPacePerMonth: 1.5,       /* illustrative demo default */
+  commissionPct: 4,             /* illustrative demo default */
+  operatingReserves: 60000,     /* illustrative demo default */
+  entitlementMonths: 6,         /* illustrative demo default */
+  constructionMonths: 10,       /* illustrative demo default */
+  marketingMonths: 5,           /* illustrative demo default */
+  stabilizationMonths: 2,       /* illustrative demo default */
+  lpPrefPct: 10,                /* illustrative demo default */
+  sponsorSplitPct: 20,          /* illustrative demo default */
+  irrThresholdPct: 15           /* illustrative demo default */
+};
+
+/* Scenario presets: relative adjustments to base defaults (illustrative). */
+var PRESETS = {
+  conservative: { note: "Conservative — higher costs, slower sellout, lower pricing (illustrative)",
+    mul: { buildCostPerSqFt: 1.10, pricePerSqFt: 0.95 }, add: { interestRatePct: 1.0, marketingMonths: 2 } },
+  base: { note: "Base — illustrative", mul: {}, add: {} },
+  upside: { note: "Upside — lower costs, faster sellout, higher pricing (illustrative)",
+    mul: { buildCostPerSqFt: 0.95, pricePerSqFt: 1.05 }, add: { interestRatePct: -0.5, marketingMonths: -1 } }
+};
+
+var INPUT_KEYS = Object.keys(DEFAULTS).filter(function (k) { return k !== "__label"; });
+var NUM_KEYS = INPUT_KEYS.filter(function (k) { return typeof DEFAULTS[k] === "number"; });
+
+/* ---------- Pure calculation engine ---------- */
+function compute(inp) {
+  var n = function (v) { var x = Number(v); return isFinite(x) ? x : 0; };
+  var i = {}; INPUT_KEYS.forEach(function (k) { i[k] = NUM_KEYS.indexOf(k) >= 0 ? n(inp[k]) : String(inp[k] || ""); });
+
+  var totalSqFt = Math.max(i.unitCount * i.buildAreaSqFt, 0);
+  var hard = i.unitCount * i.buildAreaSqFt * i.buildCostPerSqFt;
+  var soft = hard * i.softCostPct / 100;
+  var contingency = hard * i.contingencyPct / 100;
+  var pointsFees = i.loanAmount * i.pointsPct / 100;
+  /* Simple interest-reserve approximation: average 50% draw during construction. */
+  var interestReserve = i.loanAmount * (i.interestRatePct / 100) / 12 * i.constructionMonths * 0.5;
+  var financingCosts = pointsFees + interestReserve;
+  var subtotalBeforeFinancing = i.landPrice + i.entitlementCost + hard + soft + contingency;
+  var totalCost = subtotalBeforeFinancing + financingCosts + i.operatingReserves;
+  var equity = totalCost - i.loanAmount;
+
+  var timelineMonths = i.entitlementMonths + i.constructionMonths + i.marketingMonths + i.stabilizationMonths;
+
+  var grossRevenue = totalSqFt * i.pricePerSqFt;
+  var salesCosts = grossRevenue * i.commissionPct / 100;
+  var netProceeds = grossRevenue - salesCosts;
+  var profit = netProceeds - totalCost;
+
+  var roi = equity > 0 ? profit / equity : null;
+  var equityMultiple = equity > 0 ? (equity + profit) / equity : null;
+  /* simple approximation: annualized cash-on-cash on equity (net proceeds minus loan principal
+     = cash returned to equity). Sign stays consistent with profit; NOT a full DCF IRR. */
+  var cashToEquity = netProceeds - i.loanAmount;
+  var irrSimple = (equity > 0 && timelineMonths > 0 && cashToEquity > 0)
+    ? Math.pow(cashToEquity / equity, 12 / timelineMonths) - 1 : null;
+
+  var lpPrefDollars = Math.max(equity, 0) * (i.lpPrefPct / 100) * (timelineMonths / 12);
+  var excess = Math.max(profit - lpPrefDollars, 0);
+  var sponsorShare = excess * i.sponsorSplitPct / 100;
+  var lpShare = Math.min(Math.max(profit, 0), lpPrefDollars) + excess * (1 - i.sponsorSplitPct / 100);
+
+  var breakevenSqFt = (totalSqFt > 0) ? totalCost / (totalSqFt * (1 - i.commissionPct / 100)) : null;
+  var marginOnCost = totalCost > 0 ? profit / totalCost : null;
+
+  var budget = [
+    { line: "Land acquisition", amount: i.landPrice },
+    { line: "Site / entitlement", amount: i.entitlementCost },
+    { line: "Hard construction costs", amount: hard },
+    { line: "Soft costs", amount: soft },
+    { line: "Contingency", amount: contingency },
+    { line: "Financing costs (points + interest reserve)", amount: financingCosts },
+    { line: "Operating reserves", amount: i.operatingReserves }
+  ];
+
+  /* Sensitivity: profit over build cost x sales price */
+  function profitWith(bpsqft, ppsqft, rate, constrMonths) {
+    var h = i.unitCount * i.buildAreaSqFt * bpsqft;
+    var s = h * i.softCostPct / 100, c = h * i.contingencyPct / 100;
+    var ir = i.loanAmount * ((rate == null ? i.interestRatePct : rate) / 100) / 12 *
+      (constrMonths == null ? i.constructionMonths : constrMonths) * 0.5;
+    var tc = i.landPrice + i.entitlementCost + h + s + c + pointsFees + ir + i.operatingReserves;
+    return (totalSqFt * ppsqft) * (1 - i.commissionPct / 100) - tc;
+  }
+  var deltas = [-0.10, -0.05, 0, 0.05, 0.10];
+  var sensMatrix = deltas.map(function (db) {
+    return deltas.map(function (dp) {
+      return profitWith(i.buildCostPerSqFt * (1 + db), i.pricePerSqFt * (1 + dp));
+    });
+  });
+  var sensRate = [-1, 0, 1].map(function (d) {
+    return { delta: d, profit: profitWith(i.buildCostPerSqFt, i.pricePerSqFt, i.interestRatePct + d) };
+  });
+  var sensTimeline = [-3, 0, 3].map(function (d) {
+    return { delta: d, profit: profitWith(i.buildCostPerSqFt, i.pricePerSqFt, null, Math.max(i.constructionMonths + d, 1)) };
+  });
+
+  /* Monthly cumulative net cash (simple linear spreads; illustrative) */
+  var months = [];
+  var ent = Math.max(i.entitlementMonths, 0), con = Math.max(i.constructionMonths, 0),
+      mkt = Math.max(i.marketingMonths, 0), stab = Math.max(i.stabilizationMonths, 0);
+  var cumCost = 0, cumRev = 0;
+  var devCostPerMonth = con > 0 ? (hard + soft + contingency + interestReserve) / con : 0;
+  var revPerMonth = mkt > 0 ? netProceeds / mkt : 0;
+  var upfront = i.landPrice + i.entitlementCost + pointsFees + i.operatingReserves;
+  for (var m = 1; m <= Math.max(timelineMonths, 1); m++) {
+    var costThis = 0, revThis = 0;
+    if (m <= ent && ent > 0) costThis += upfront / ent;
+    if (m > ent && m <= ent + con) costThis += devCostPerMonth;
+    if (m > ent + con && m <= ent + con + mkt) revThis = revPerMonth;
+    cumCost += costThis; cumRev += revThis;
+    months.push({ month: m, net: cumRev - cumCost });
+  }
+
+  return {
+    budget: budget, totalSqFt: totalSqFt, hardCosts: hard, softCosts: soft, contingency: contingency,
+    pointsFees: pointsFees, interestReserve: interestReserve, financingCosts: financingCosts,
+    subtotalBeforeFinancing: subtotalBeforeFinancing, totalCost: totalCost, loanAmount: i.loanAmount,
+    equity: equity, timelineMonths: timelineMonths, grossRevenue: grossRevenue, salesCosts: salesCosts,
+    netProceeds: netProceeds, profit: profit, roi: roi, equityMultiple: equityMultiple,
+    irrSimple: irrSimple,    irrNote: "simple approximation — annualized cash-on-cash on equity, not a full DCF IRR",
+    lpPrefDollars: lpPrefDollars, excessOverPref: excess, sponsorShare: sponsorShare, lpShare: lpShare,
+    irrThresholdPct: i.irrThresholdPct, irrMeetsThreshold: irrSimple != null ? irrSimple >= i.irrThresholdPct / 100 : null,
+    breakevenSqFt: breakevenSqFt, marginOnCost: marginOnCost,
+    sensitivity: { buildDeltas: deltas, priceDeltas: deltas, matrix: sensMatrix, rate: sensRate, timeline: sensTimeline },
+    cashflow: months,
+    financing: { loanAmount: i.loanAmount, equity: equity, pointsFees: pointsFees, interestReserve: interestReserve,
+      repayment: i.loanAmount + interestReserve + pointsFees, note: "Simple average-draw approximation; not underwriting." }
+  };
+}
+
+/* ---------- Formatting ---------- */
+var MONEY = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+function fmt$(v) { return v == null || !isFinite(v) ? "n/a" : MONEY.format(v); }
+function fmtPct(v) { return v == null || !isFinite(v) ? "n/a" : (v * 100).toFixed(1) + "%"; }
+function fmtNum(v, d) { return v == null || !isFinite(v) ? "n/a" : v.toFixed(d == null ? 1 : d); }
+
+/* ---------- State ---------- */
+var LS_KEY = "genii-proforma-v1";
+var state = { inputs: null, approved: false, notes: "", versionHistory: [] };
+
+function getInputs() {
+  var o = {};
+  INPUT_KEYS.forEach(function (k) {
+    var el = document.getElementById("in-" + k);
+    o[k] = NUM_KEYS.indexOf(k) >= 0 ? Number(el.value) : el.value;
+  });
+  return o;
+}
+function setInputs(inp) {
+  INPUT_KEYS.forEach(function (k) {
+    var el = document.getElementById("in-" + k);
+    if (el) el.value = inp[k];
+  });
+}
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+function pushHistory(action, note) {
+  state.versionHistory.push({ ts: new Date().toISOString(), action: action, note: note || "" });
+  renderHistory();
+  persist();
+}
+function renderHistory() {
+  var ol = document.getElementById("version-history");
+  ol.innerHTML = "";
+  state.versionHistory.slice().reverse().forEach(function (h) {
+    var li = document.createElement("li");
+    li.textContent = new Date(h.ts).toLocaleString() + " — " + h.action + (h.note ? " — " + h.note : "");
+    ol.appendChild(li);
+  });
+}
+function persist() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function restore() {
+  try {
+    var s = localStorage.getItem(LS_KEY);
+    if (s) { var p = JSON.parse(s); if (p && p.inputs) return p; }
+  } catch (e) {}
+  return null;
+}
+
+/* ---------- Rendering ---------- */
+function render() {
+  state.inputs = getInputs();
+  var o = compute(state.inputs);
+
+  document.getElementById("out-totalCost").textContent = fmt$(o.totalCost);
+  document.getElementById("out-basisSqFt").textContent = o.totalSqFt > 0 ? fmt$(o.totalCost / o.totalSqFt) : "n/a";
+  document.getElementById("out-basisUnit").textContent = state.inputs.unitCount > 0 ? fmt$(o.totalCost / state.inputs.unitCount) : "n/a";
+  document.getElementById("out-timeline").textContent = String(o.timelineMonths);
+
+  var tb = document.getElementById("tbody-budget");
+  tb.innerHTML = "";
+  o.budget.forEach(function (r) {
+    var pct = o.totalCost > 0 ? (r.amount / o.totalCost * 100).toFixed(1) + "%" : "—";
+    tb.innerHTML += "<tr><td>" + r.line + "</td><td>" + fmt$(r.amount) + "</td><td>" + pct + "</td></tr>";
+  });
+  document.getElementById("out-budgetTotal").textContent = fmt$(o.totalCost);
+
+  var fin = document.getElementById("tbody-financing");
+  fin.innerHTML = "";
+  [
+    ["Loan amount", fmt$(o.financing.loanAmount)],
+    ["Equity required (total cost − loan)", fmt$(o.equity) + (o.equity < 0 ? " ⚠ loan exceeds cost" : "")],
+    ["Points / fees", fmt$(o.pointsFees)],
+    ["Interest reserve (simple avg-draw approx.)", fmt$(o.interestReserve)],
+    ["Total repayment (loan + reserve + fees)", fmt$(o.financing.repayment)]
+  ].forEach(function (r) { fin.innerHTML += "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; });
+
+  var rev = document.getElementById("tbody-revenue");
+  rev.innerHTML = "";
+  [
+    ["Gross revenue (" + fmtNum(o.totalSqFt, 0) + " sq ft)", fmt$(o.grossRevenue)],
+    ["Sales costs / commissions", "−" + fmt$(o.salesCosts)],
+    ["Net proceeds", fmt$(o.netProceeds)]
+  ].forEach(function (r) { rev.innerHTML += "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; });
+
+  var ret = document.getElementById("tbody-returns");
+  ret.innerHTML = "";
+  [
+    ["Profit (net proceeds − total cost)", fmt$(o.profit)],
+    ["ROI on equity", fmtPct(o.roi)],
+    ["Equity multiple", o.equityMultiple != null ? fmtNum(o.equityMultiple, 2) + "x" : "n/a"],
+    ["IRR (simple approximation)", fmtPct(o.irrSimple)],
+    ["IRR threshold (" + fmtNum(state.inputs.irrThresholdPct, 1) + "%)", o.irrMeetsThreshold == null ? "n/a" : (o.irrMeetsThreshold ? "Meets (modeled)" : "Below (modeled)")],
+    ["LP preferred return (modeled $)", fmt$(o.lpPrefDollars)],
+    ["Excess over pref (modeled)", fmt$(o.excessOverPref)],
+    ["Sponsor split of excess (modeled)", fmt$(o.sponsorShare)],
+    ["LP total share (modeled)", fmt$(o.lpShare)]
+  ].forEach(function (r) { ret.innerHTML += "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; });
+
+  document.getElementById("out-breakeven").textContent = fmt$(o.breakevenSqFt);
+  document.getElementById("out-marginCost").textContent = fmtPct(o.marginOnCost);
+
+  renderSensitivity(o);
+  drawCashflow(o.cashflow);
+  drawCosts(o.budget);
+  drawWaterfall(o);
+  renderApproval();
+}
+
+function renderSensitivity(o) {
+  var s = o.sensitivity;
+  var html = "<thead><tr><th>Profit (modeled)</th>" +
+    s.priceDeltas.map(function (d) { return "<th>Price " + (d >= 0 ? "+" : "") + Math.round(d * 100) + "%</th>"; }).join("") + "</tr></thead><tbody>";
+  s.matrix.forEach(function (row, ri) {
+    html += "<tr><th>Build " + (s.buildDeltas[ri] >= 0 ? "+" : "") + Math.round(s.buildDeltas[ri] * 100) + "%</th>";
+    row.forEach(function (p) {
+      var cls = p > 0 ? "pos" : (p < 0 ? "neg" : "zero");
+      html += '<td class="' + cls + '">' + fmt$(p) + "</td>";
+    });
+    html += "</tr>";
+  });
+  document.getElementById("sensitivity-matrix").innerHTML = html + "</tbody>";
+
+  var ex = document.getElementById("tbody-sens-extra");
+  ex.innerHTML = "";
+  s.rate.forEach(function (r) {
+    ex.innerHTML += "<tr><td>Interest rate " + (r.delta >= 0 ? "+" : "") + r.delta + " pt</td><td>" + fmt$(r.profit) + "</td></tr>";
+  });
+  s.timeline.forEach(function (r) {
+    ex.innerHTML += "<tr><td>Construction timeline " + (r.delta >= 0 ? "+" : "") + r.delta + " mo</td><td>" + fmt$(r.profit) + "</td></tr>";
+  });
+}
+
+/* ---------- Charts (plain canvas, no libraries) ---------- */
+function fitCanvas(c) {
+  var dpr = window.devicePixelRatio || 1;
+  var w = c.clientWidth || 340, h = Number(c.getAttribute("height")) || 220;
+  c.width = w * dpr; c.height = h * dpr;
+  var ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx: ctx, w: w, h: h };
+}
+var NAVY = "#001F3F", GOOD = "#0b7a3b", BAD = "#a61b1b", SLATE = "#607388", PALE = "#CCD2D9";
+
+function drawCashflow(months) {
+  var c = document.getElementById("chart-cashflow"), f = fitCanvas(c), ctx = f.ctx;
+  ctx.clearRect(0, 0, f.w, f.h);
+  if (!months.length) return;
+  var vals = months.map(function (m) { return m.net; });
+  var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+  var span = (max - min) || 1, pad = 26;
+  var bw = (f.w - pad * 2) / months.length;
+  ctx.strokeStyle = PALE; ctx.beginPath();
+  ctx.moveTo(pad, f.h - pad - (0 - min) / span * (f.h - pad * 2));
+  ctx.lineTo(f.w - pad, f.h - pad - (0 - min) / span * (f.h - pad * 2)); ctx.stroke();
+  months.forEach(function (m, ix) {
+    var x = pad + ix * bw, y = f.h - pad - (m.net - min) / span * (f.h - pad * 2);
+    var hgt = (m.net - Math.min(min, 0)) / span * (f.h - pad * 2);
+    var base = f.h - pad - (Math.min(min, 0) - min) / span * (f.h - pad * 2);
+    ctx.fillStyle = m.net >= 0 ? GOOD : BAD;
+    ctx.fillRect(x + 1, Math.min(y, base), bw - 2, Math.abs(y - base) || 1);
+  });
+  ctx.fillStyle = SLATE; ctx.font = "10px sans-serif";
+  ctx.fillText("months 1–" + months.length, pad, f.h - 6);
+  ctx.fillText(fmt$(max), pad, 12);
+  ctx.fillText(fmt$(min), f.w - pad - 60, f.h - 6);
+}
+
+function drawCosts(budget) {
+  var c = document.getElementById("chart-costs"), f = fitCanvas(c), ctx = f.ctx;
+  ctx.clearRect(0, 0, f.w, f.h);
+  var total = budget.reduce(function (a, b) { return a + b.amount; }, 0) || 1;
+  var colors = [NAVY, "#26415C", "#4C6279", "#607388", "#8C9AA9", "#A9B3BE", "#CCD2D9"];
+  var cx = f.w * 0.32, cy = f.h / 2, r = Math.min(cx, cy) - 12;
+  var a0 = -Math.PI / 2;
+  budget.forEach(function (b, ix) {
+    var a1 = a0 + (b.amount / total) * Math.PI * 2;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a0, a1); ctx.closePath();
+    ctx.fillStyle = colors[ix % colors.length]; ctx.fill();
+    a0 = a1;
+  });
+  var ly = 16;
+  ctx.font = "11px sans-serif";
+  budget.forEach(function (b, ix) {
+    ctx.fillStyle = colors[ix % colors.length]; ctx.fillRect(f.w * 0.62, ly - 8, 10, 10);
+    ctx.fillStyle = "#000000";
+    ctx.fillText(b.line.slice(0, 24) + " " + Math.round(b.amount / total * 100) + "%", f.w * 0.62 + 15, ly);
+    ly += 16;
+  });
+}
+
+function drawWaterfall(o) {
+  var c = document.getElementById("chart-waterfall"), f = fitCanvas(c), ctx = f.ctx;
+  ctx.clearRect(0, 0, f.w, f.h);
+  var bars = [
+    { label: "Gross revenue", v: o.grossRevenue },
+    { label: "− Sales costs", v: -o.salesCosts },
+    { label: "− Project cost", v: -o.totalCost },
+    { label: "Profit (modeled)", v: o.profit }
+  ];
+  var run = 0, cum = bars.map(function (b) { var s = run; run += b.v; return { start: s, end: run, label: b.label, v: b.v }; });
+  var max = Math.max.apply(null, cum.map(function (b) { return Math.max(b.start, b.end); }));
+  var min = Math.min(0, Math.min.apply(null, cum.map(function (b) { return Math.min(b.start, b.end); })));
+  var span = (max - min) || 1, pad = 30;
+  var bw = (f.w - pad * 2) / bars.length;
+  function y(v) { return f.h - pad - (v - min) / span * (f.h - pad * 2); }
+  ctx.strokeStyle = PALE; ctx.beginPath(); ctx.moveTo(pad, y(0)); ctx.lineTo(f.w - pad, y(0)); ctx.stroke();
+  cum.forEach(function (b, ix) {
+    var x = pad + ix * bw + bw * 0.15;
+    ctx.fillStyle = b.v >= 0 ? GOOD : BAD;
+    ctx.fillRect(x, y(Math.max(b.start, b.end)), bw * 0.7, Math.max(Math.abs(y(b.start) - y(b.end)), 2));
+    ctx.fillStyle = "#000000"; ctx.font = "9px sans-serif";
+    ctx.fillText(b.label, x - 4, f.h - 6);
+  });
+}
+
+/* ---------- Approval ---------- */
+function renderApproval() {
+  var banner = document.getElementById("draft-banner");
+  var statusEl = document.getElementById("approval-status");
+  if (state.approved) {
+    banner.className = "draft-banner approved";
+    banner.textContent = "APPROVED FOR PRESENTATION · review notes logged below";
+    statusEl.textContent = "Status: APPROVED (modeled figures still require licensed-professional review).";
+  } else {
+    banner.className = "draft-banner";
+    banner.textContent = "DRAFT — NOT APPROVED · Not for presentation as final until marked Approved below";
+    statusEl.textContent = "Status: DRAFT — not approved.";
+  }
+}
+
+/* ---------- Print ---------- */
+function buildPrint() {
+  var o = compute(state.inputs);
+  var status = state.approved ? '<span class="print-status ok">APPROVED FOR PRESENTATION</span>'
+    : '<span class="print-status draft">DRAFT — NOT APPROVED</span>';
+  var watermark = state.approved ? "" : '<div class="watermark"><span>DRAFT</span></div>';
+  function table(rows) {
+    return '<table class="tbl"><tbody>' + rows.map(function (r) {
+      return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>";
+    }).join("") + "</tbody></table>";
+  }
+  document.getElementById("print-content").innerHTML = watermark +
+    "<h1>Development Proforma — " + esc(state.inputs.projectName) + "</h1>" +
+    "<p>" + esc(state.inputs.location) + " · " + esc(state.inputs.productType) + " · " +
+    fmtNum(o.totalSqFt, 0) + " sq ft · " + esc(String(state.inputs.unitCount)) + " units · timeline " + o.timelineMonths + " months</p>" +
+    status +
+    "<h3>Summary</h3>" + table([
+      ["Total project cost", fmt$(o.totalCost)],
+      ["All-in basis / sq ft", o.totalSqFt > 0 ? fmt$(o.totalCost / o.totalSqFt) : "n/a"],
+      ["Gross revenue", fmt$(o.grossRevenue)],
+      ["Net proceeds", fmt$(o.netProceeds)],
+      ["Profit (modeled)", fmt$(o.profit)],
+      ["ROI on equity (modeled)", fmtPct(o.roi)],
+      ["Equity multiple (modeled)", o.equityMultiple != null ? fmtNum(o.equityMultiple, 2) + "x" : "n/a"],
+      ["IRR (simple approximation)", fmtPct(o.irrSimple)]
+    ]) +
+    "<h3>Development budget</h3>" + table(o.budget.map(function (b) { return [b.line, fmt$(b.amount)]; })
+      .concat([["Total", fmt$(o.totalCost)]])) +
+    "<h3>Financing</h3>" + table([
+      ["Loan amount", fmt$(o.loanAmount)], ["Equity required", fmt$(o.equity)],
+      ["Points / fees", fmt$(o.pointsFees)], ["Interest reserve (simple approx.)", fmt$(o.interestReserve)],
+      ["Total repayment", fmt$(o.financing.repayment)]]) +
+    "<h3>Returns (modeled, not promised)</h3>" + table([
+      ["LP preferred return (modeled)", fmt$(o.lpPrefDollars)],
+      ["Sponsor split of excess (modeled)", fmt$(o.sponsorShare)],
+      ["LP total share (modeled)", fmt$(o.lpShare)]]) +
+    '<p class="fine">Modeling / presentation tool only. All figures illustrative and dependent on user inputs. ' +
+    "Not a valuation, appraisal, or loan underwriting. Licensed-professional review required before reliance. " +
+    "Returns are not promised. Generated " + new Date().toLocaleString() + ". " +
+    (state.notes ? "Review notes: " + esc(state.notes) : "") + "</p>";
+}
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+
+/* ---------- Export ---------- */
+function download(name, content, mime) {
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+  a.download = name; a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+}
+function exportJSON() {
+  var payload = {
+    schemaVersion: "genii-proforma-export-v1",
+    label: "illustrative model — draft unless approved",
+    status: state.approved ? "APPROVED" : "DRAFT",
+    inputs: clone(state.inputs),
+    outputs: compute(state.inputs),
+    meta: { exportedAt: new Date().toISOString(), approved: state.approved, notes: state.notes }
+  };
+  download("genii-proforma.json", JSON.stringify(payload, null, 2), "application/json");
+}
+function exportCSV() {
+  var o = compute(state.inputs);
+  var rows = [["Genii Proforma Export (CSV)", "status: " + (state.approved ? "APPROVED" : "DRAFT — NOT APPROVED")],
+    ["label", "illustrative model — depends on inputs; not a valuation or underwriting"], []];
+  rows.push(["== Budget =="], ["Line", "Amount"]);
+  o.budget.forEach(function (b) { rows.push([b.line, String(Math.round(b.amount))]); });
+  rows.push(["Total project cost", String(Math.round(o.totalCost))], []);
+  rows.push(["== Financing =="], ["Item", "Value"],
+    ["Loan amount", String(Math.round(o.loanAmount))],
+    ["Equity required", String(Math.round(o.equity))],
+    ["Points / fees", String(Math.round(o.pointsFees))],
+    ["Interest reserve (simple approx.)", String(Math.round(o.interestReserve))],
+    ["Total repayment", String(Math.round(o.financing.repayment))], []);
+  rows.push(["== Returns =="], ["Item", "Value"],
+    ["Gross revenue", String(Math.round(o.grossRevenue))],
+    ["Sales costs", String(Math.round(o.salesCosts))],
+    ["Net proceeds", String(Math.round(o.netProceeds))],
+    ["Profit (modeled)", String(Math.round(o.profit))],
+    ["ROI on equity", fmtPct(o.roi)],
+    ["Equity multiple", o.equityMultiple != null ? fmtNum(o.equityMultiple, 2) : "n/a"],
+    ["IRR (simple approximation)", fmtPct(o.irrSimple)]);
+  var csv = rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+  download("genii-proforma.csv", csv, "text/csv");
+}
+function shareLink() {
+  var cfg = btoa(unescape(encodeURIComponent(JSON.stringify(state.inputs))))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  var url = location.href.split("#")[0] + "#cfg=" + cfg;
+  var status = document.getElementById("export-status");
+  function done(ok) {
+    status.textContent = ok ? "Share link copied — recipient sees this exact input set (snapshot; still labeled DRAFT/illustrative)."
+      : "Copy failed — copy this link manually: " + url;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); });
+  } else { window.prompt("Copy share link:", url); done(false); }
+}
+function loadFromHash() {
+  if (!location.hash || location.hash.indexOf("#cfg=") !== 0) return false;
+  try {
+    var b64 = location.hash.slice(5).replace(/-/g, "+").replace(/_/g, "/");
+    var inp = JSON.parse(decodeURIComponent(escape(atob(b64))));
+    if (inp && typeof inp === "object") { setInputs(Object.assign(clone(DEFAULTS), inp)); return true; }
+  } catch (e) {}
+  return false;
+}
+
+/* ---------- Presets ---------- */
+function applyPreset(name) {
+  var p = PRESETS[name]; if (!p) return;
+  var inp = clone(DEFAULTS);
+  Object.keys(p.mul).forEach(function (k) { inp[k] = Math.round(DEFAULTS[k] * p.mul[k] * 100) / 100; });
+  Object.keys(p.add).forEach(function (k) { inp[k] = Math.round((DEFAULTS[k] + p.add[k]) * 100) / 100; });
+  setInputs(inp);
+  document.querySelectorAll(".preset-btn").forEach(function (b) {
+    b.classList.toggle("active", b.getAttribute("data-preset") === name);
+  });
+  document.getElementById("preset-note").textContent = p.note;
+  render();
+  pushHistory("preset:" + name, p.note);
+}
+
+/* ---------- Wire-up ---------- */
+function bind() {
+  var form = document.getElementById("inputs-form");
+  var deb;
+  form.addEventListener("input", function () {
+    var b = document.getElementById("btn-revert");
+    if (state.approved) { state.approved = false; pushHistory("input-change", "edits after approval — status reset to DRAFT"); }
+    render();
+    clearTimeout(deb); deb = setTimeout(persist, 400);
+  });
+  document.querySelectorAll(".preset-btn").forEach(function (b) {
+    b.addEventListener("click", function () { applyPreset(b.getAttribute("data-preset")); });
+  });
+  document.getElementById("approve-notes").addEventListener("input", function () {
+    state.notes = document.getElementById("approve-notes").value; persist();
+  });
+  document.getElementById("btn-approve").addEventListener("click", function () {
+    if (!document.getElementById("approve-ready").checked) {
+      document.getElementById("approval-status").textContent = "Check 'Ready to present' before approving."; return;
+    }
+    state.approved = true; pushHistory("approved", state.notes); render();
+  });
+  document.getElementById("btn-revert").addEventListener("click", function () {
+    state.approved = false; document.getElementById("approve-ready").checked = false;
+    pushHistory("reverted", "back to DRAFT"); render();
+  });
+  document.getElementById("btn-version").addEventListener("click", function () {
+    pushHistory("version-saved", "manual snapshot"); render();
+  });
+  document.getElementById("btn-print").addEventListener("click", function () { buildPrint(); window.print(); });
+  document.getElementById("btn-csv").addEventListener("click", exportCSV);
+  document.getElementById("btn-json").addEventListener("click", exportJSON);
+  document.getElementById("btn-share").addEventListener("click", shareLink);
+  document.getElementById("btn-save").addEventListener("click", function () {
+    persist(); document.getElementById("export-status").textContent = "Saved to browser local storage.";
+  });
+  document.getElementById("btn-reset").addEventListener("click", function () {
+    setInputs(clone(DEFAULTS)); render();
+    pushHistory("reset", "demo defaults restored (illustrative)");
+  });
+  document.getElementById("file-import").addEventListener("change", function (ev) {
+    var f = ev.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var j = JSON.parse(String(r.result));
+        var inp = j.inputs ? j.inputs : j;
+        setInputs(Object.assign(clone(DEFAULTS), inp));
+        if (j.meta && j.meta.notes != null) { state.notes = j.meta.notes; document.getElementById("approve-notes").value = state.notes; }
+        render(); pushHistory("import", f.name);
+      } catch (e) { document.getElementById("export-status").textContent = "Import failed: not a valid proforma JSON."; }
+    };
+    r.readAsText(f);
+  });
+  window.addEventListener("resize", function () { render(); });
+}
+
+/* ---------- Init ---------- */
+(function init() {
+  bind();
+  var restored = restore();
+  if (restored) {
+    state.inputs = restored.inputs; state.approved = !!restored.approved;
+    state.notes = restored.notes || ""; state.versionHistory = restored.versionHistory || [];
+    setInputs(state.inputs);
+    document.getElementById("approve-notes").value = state.notes;
+    document.getElementById("approve-ready").checked = state.approved;
+  } else if (!loadFromHash()) {
+    setInputs(clone(DEFAULTS));
+  }
+  render();
+  pushHistory("opened", "session started");
+})();
+</script>
+</body>
+</html>
